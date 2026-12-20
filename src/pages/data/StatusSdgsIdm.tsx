@@ -17,7 +17,7 @@ export const StatusSdgsIdm: React.FC = () => {
       <div className="bg-desa-white p-6 rounded-card border border-slate-200 flex items-center justify-between gap-4 animate-fade-slide-up">
         <div className="space-y-2">
           <h2 className="font-heading text-[24px] font-bold text-desa-dark">Pencapaian 18 Tujuan SDGs</h2>
-          <p className="text-3xl font-bold text-desa-orange">
+          <p className="text-3xl font-bold text-desa-blueDeep">
             <AnimatedNumber value={sdgsScore} decimals={2} /> / 100
           </p>
           <p className="text-sm text-slate-600">Rata-rata pencapaian 18 indikator SDGs Desa tahun berjalan.</p>
@@ -31,7 +31,7 @@ export const StatusSdgsIdm: React.FC = () => {
               cy="44"
               r={radius}
               fill="none"
-              stroke="#E6600A"
+              className="animate-donut-draw stroke-desa-blueDeep"
               strokeWidth="9"
               strokeLinecap="round"
               style={
@@ -40,7 +40,6 @@ export const StatusSdgsIdm: React.FC = () => {
                   "--circ": `${circumference}`,
                 } as React.CSSProperties
               }
-              className="animate-donut-draw"
             />
           </svg>
           <span className="absolute text-xs font-extrabold text-desa-dark">{sdgsScore.toFixed(1)}%</span>
@@ -67,7 +66,7 @@ export const StatusSdgsIdm: React.FC = () => {
               cy="44"
               r={radius}
               fill="none"
-              stroke="#1154B4"
+              className="animate-donut-draw stroke-desa-blue"
               strokeWidth="9"
               strokeLinecap="round"
               style={
@@ -77,7 +76,6 @@ export const StatusSdgsIdm: React.FC = () => {
                   animationDelay: "120ms",
                 } as React.CSSProperties
               }
-              className="animate-donut-draw"
             />
           </svg>
           <span className="absolute text-xs font-extrabold text-desa-dark">{(idmScore * 100).toFixed(1)}%</span>

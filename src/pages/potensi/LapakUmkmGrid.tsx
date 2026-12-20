@@ -41,11 +41,8 @@ export const LapakUmkmGrid: React.FC = () => {
               key={cat}
               type="button"
               onClick={() => setKategoriFilter(cat)}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition ${
-                kategoriFilter === cat
-                  ? "bg-desa-blue text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-              }`}
+              aria-pressed={kategoriFilter === cat}
+              className="choice px-3 py-1.5 rounded-md text-xs"
             >
               {cat}
             </button>
@@ -73,7 +70,7 @@ export const LapakUmkmGrid: React.FC = () => {
                 <div className="p-5 space-y-1.5">
                   <p className="text-xs font-medium text-slate-500">{produk.kategori}</p>
                   <h3 className="font-heading text-lg font-bold text-desa-dark">{produk.nama}</h3>
-                  <p className="text-base font-bold text-desa-orange">{produk.harga}</p>
+                  <p className="text-base font-bold text-desa-blueDeep">{produk.harga}</p>
                   {produk.deskripsi && <p className="text-xs text-slate-600 line-clamp-2">{produk.deskripsi}</p>}
                   <p className="text-xs text-slate-500 pt-1">
                     Unit Usaha: <strong>{produk.penjual}</strong>

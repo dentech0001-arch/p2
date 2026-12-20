@@ -54,7 +54,7 @@ export const PetaDesaSection: React.FC = () => {
     <section className="bg-white p-6 rounded-card border border-slate-200 space-y-6">
       <div className="flex flex-wrap justify-between items-end gap-4 border-b border-slate-200 pb-4">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-desa-orange">
+          <span className="text-xs font-bold uppercase tracking-wider text-desa-blueDeep">
             Kewilayahan & Infrastruktur
           </span>
           <h2 className="font-heading text-[26px] font-bold text-desa-dark">
@@ -71,11 +71,8 @@ export const PetaDesaSection: React.FC = () => {
               key={d.id}
               type="button"
               onClick={() => setSelectedId(d.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                selectedId === d.id
-                  ? "bg-desa-blue text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-              }`}
+              aria-pressed={selectedId === d.id}
+              className="choice px-3 py-1.5 rounded-lg text-xs"
             >
               {d.nama}
             </button>
@@ -199,7 +196,7 @@ export const PetaDesaSection: React.FC = () => {
             </div>
 
             <div className="bg-white p-3.5 rounded-lg border border-slate-200 space-y-1">
-              <p className="text-caption font-bold uppercase text-desa-orange">Potensi Unggulan Wilayah</p>
+              <p className="text-caption font-bold uppercase text-desa-blueDeep">Potensi Unggulan Wilayah</p>
               <p className="text-sm font-semibold text-desa-dark">{activeDusun.potensi}</p>
             </div>
 

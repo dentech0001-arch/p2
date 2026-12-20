@@ -109,7 +109,7 @@ export const CrudUmkmView: React.FC = () => {
             >
               Batal
             </button>
-            <button type="submit" className="bg-desa-orange hover:bg-desa-orangeBright text-white px-4 py-2 rounded-md text-xs font-semibold">
+            <button type="submit" className="bg-desa-blue hover:bg-desa-blueDeep text-white px-4 py-2 rounded-md text-xs font-semibold">
               {editingId ? "Simpan Perubahan" : "Simpan Produk"}
             </button>
           </div>
@@ -132,14 +132,14 @@ export const CrudUmkmView: React.FC = () => {
                 <p className="font-semibold text-desa-dark">{u.nama}</p>
                 <span className="text-xs text-desa-blue font-semibold">{u.kategori}</span>
               </td>
-              <td className="p-3 font-bold text-desa-orange">{u.harga}</td>
+              <td className="p-3 font-bold text-desa-blueDeep">{u.harga}</td>
               <td className="p-3">
                 <p>{u.penjual}</p>
                 <p className="text-xs font-mono text-slate-500">{u.wa}</p>
               </td>
               <td className="p-3 text-right space-x-2 whitespace-nowrap">
                 <button onClick={() => handleEdit(u)} className="text-desa-blue text-xs font-semibold hover:underline">Edit</button>
-                <button onClick={() => hapusUmkm(u._id)} className="text-red-600 text-xs font-semibold hover:underline">Hapus</button>
+                <button onClick={() => hapusUmkm(u._id)} className="text-red-700 text-xs font-semibold hover:underline">Hapus</button>
               </td>
             </tr>
           ))}

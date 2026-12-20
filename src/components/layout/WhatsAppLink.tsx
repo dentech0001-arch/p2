@@ -14,7 +14,7 @@ export const WhatsAppLink: React.FC = () => {
       rel="noreferrer"
       aria-label="Hubungi desa lewat WhatsApp"
       title="WhatsApp Desa"
-      className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/30 hover:bg-white/15 focus-visible:outline-white"
+      className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-desa-blueSky text-desa-blue hover:bg-desa-blueLight"
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" className="w-6 h-6" aria-hidden="true">
         <path d="M21.5 11.8a9.4 9.4 0 0 1-14 8.2L2 21.5l1.5-5.3A9.4 9.4 0 1 1 21.5 11.8Z" />

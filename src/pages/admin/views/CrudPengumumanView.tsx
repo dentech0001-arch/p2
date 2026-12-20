@@ -120,7 +120,7 @@ export const CrudPengumumanView: React.FC = () => {
             >
               Batal
             </button>
-            <button type="submit" className="bg-desa-orange hover:bg-desa-orangeBright text-white px-4 py-2 rounded-md text-xs font-semibold">
+            <button type="submit" className="bg-desa-blue hover:bg-desa-blueDeep text-white px-4 py-2 rounded-md text-xs font-semibold">
               {editingId ? "Simpan Perubahan" : "Terbitkan Pengumuman"}
             </button>
           </div>
@@ -153,7 +153,7 @@ export const CrudPengumumanView: React.FC = () => {
               <button onClick={() => handleEdit(p)} className="text-desa-blue text-xs font-semibold hover:underline">
                 Edit
               </button>
-              <button onClick={() => hapusPengumuman(p._id)} className="text-red-600 text-xs font-semibold hover:underline">
+              <button onClick={() => hapusPengumuman(p._id)} className="text-red-700 text-xs font-semibold hover:underline">
                 Hapus
               </button>
             </div>

@@ -51,11 +51,7 @@ export const PortalWargaPage: React.FC = () => {
             key={item.id}
             aria-pressed={tab === item.id}
             onClick={() => openTab(item.id)}
-            className={`px-3 sm:px-4 py-2.5 rounded-md text-sm font-semibold transition ${
-              tab === item.id
-                ? "bg-desa-blue text-white"
-                : "text-slate-600 hover:text-desa-dark"
-            }`}
+            className="choice px-3 sm:px-4 py-2.5 rounded-md text-sm"
           >
             {item.label}
           </button>

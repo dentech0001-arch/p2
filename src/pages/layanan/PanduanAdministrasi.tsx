@@ -38,11 +38,8 @@ export const PanduanAdministrasi: React.FC = () => {
             <button
               key={cat}
               onClick={() => setFilterCat(cat)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                filterCat === cat
-                  ? "bg-desa-blue text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-              }`}
+              aria-pressed={filterCat === cat}
+              className="choice px-3 py-1.5 rounded-lg text-xs"
             >
               {cat}
             </button>
@@ -77,7 +74,7 @@ export const PanduanAdministrasi: React.FC = () => {
                     <span className="hidden sm:inline-block text-caption font-semibold text-slate-500">
                       {item.syarat.length} syarat
                     </span>
-                    <span className="text-xs font-bold text-desa-orange">
+                    <span className="text-xs font-bold text-desa-blue">
                       {isOpen ? "Tutup ▲" : "Syarat ▼"}
                     </span>
                   </div>
@@ -86,7 +83,7 @@ export const PanduanAdministrasi: React.FC = () => {
                 {isOpen && (
                   <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-end justify-between gap-4">
                     <div className="space-y-1.5">
-                      <p className="text-xs font-bold uppercase text-slate-400">
+                      <p className="text-xs font-bold uppercase text-slate-500">
                         Persyaratan ({item.kategori}):
                       </p>
                       <ul className="flex flex-wrap gap-2">
@@ -103,7 +100,7 @@ export const PanduanAdministrasi: React.FC = () => {
 
                     <Link
                       to={`${targetBase}?surat=${encodeURIComponent(item.kode)}`}
-                      className="bg-desa-orange hover:bg-desa-orangeBright text-white font-semibold px-4 py-2 rounded-lg text-xs transition shrink-0"
+                      className="action-surat px-4 py-2 rounded-lg text-xs transition shrink-0"
                     >
                       Ajukan Surat →
                     </Link>

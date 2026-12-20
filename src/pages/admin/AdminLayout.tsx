@@ -28,7 +28,7 @@ export const CmsPermissionGuard: React.FC<{
   if (!hasCmsPermission(role, menu)) {
     return (
       <div className="bg-white p-6 rounded-lg border border-red-200 max-w-lg mx-auto space-y-3">
-        <p className="text-xs font-bold uppercase text-red-600">Akses Ditolak (403)</p>
+        <p className="text-xs font-bold uppercase text-red-700">Akses Ditolak (403)</p>
         <h3 className="font-semibold text-lg text-desa-dark">
           Halaman Tidak Tersedia untuk {config.label}
         </h3>
@@ -108,7 +108,7 @@ export const AdminDashboardShell: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <span className={`hidden sm:block text-caption font-semibold px-2 py-0.5 rounded ${roleConfig.badgeClass}`}>
+            <span className="hidden sm:block text-caption font-semibold px-2 py-0.5 rounded status-info border">
               {roleConfig.label}
             </span>
             <button
@@ -144,7 +144,7 @@ export const AdminDashboardShell: React.FC = () => {
                   className={({ isActive }) =>
                     `w-full flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition ${
                       isActive
-                        ? "bg-white/10 text-white font-semibold border-l-2 border-desa-orangeAccent"
+                        ? "bg-desa-blue text-white font-semibold border-l-2 border-blue-200"
                         : "text-slate-300 hover:bg-slate-800 hover:text-white"
                     }`
                   }
@@ -170,7 +170,7 @@ export const AdminDashboardShell: React.FC = () => {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="px-3 py-1.5 rounded-md text-xs font-semibold bg-red-600 text-white"
+                className="px-3 py-1.5 rounded-md text-xs font-semibold bg-white/10 text-white border border-white/40"
               >
                 Keluar (Logout)
               </button>
@@ -185,7 +185,7 @@ export const AdminDashboardShell: React.FC = () => {
           <div className="p-4 border-b border-slate-800 space-y-2.5">
             <DesaLogo variant="light" size="sm" />
             <div className="pt-2 border-t border-slate-800 space-y-0.5">
-              <p className="text-caption font-semibold uppercase text-orange-200">
+              <p className="text-caption font-semibold uppercase text-blue-200">
                 {roleConfig.panelTitle}
               </p>
               <p className="text-xs font-medium text-white truncate">{session.staff.nama}</p>
@@ -205,7 +205,7 @@ export const AdminDashboardShell: React.FC = () => {
                   className={({ isActive }) =>
                     `w-full flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition ${
                       isActive
-                        ? "bg-white/10 text-white font-semibold border-l-2 border-desa-orangeAccent"
+                        ? "bg-desa-blue text-white font-semibold border-l-2 border-blue-200"
                         : "text-slate-300 hover:bg-slate-800 hover:text-white"
                     }`
                   }
@@ -231,7 +231,7 @@ export const AdminDashboardShell: React.FC = () => {
           </Link>
           <button
             onClick={handleLogout}
-            className="w-full text-left px-3 py-1.5 rounded-md text-red-300 hover:bg-red-950/60 hover:text-red-200 transition"
+            className="w-full text-left px-3 py-1.5 rounded-md text-slate-200 hover:bg-white/10 hover:text-white transition"
           >
             Keluar (Logout)
           </button>
@@ -248,7 +248,7 @@ export const AdminDashboardShell: React.FC = () => {
               {session.staff.jabatan} • NIP {session.staff.nip}
             </p>
           </div>
-          <span className={`hidden sm:inline-block text-xs font-semibold px-2.5 py-1 rounded ${roleConfig.badgeClass}`}>
+          <span className="hidden sm:inline-block text-xs font-semibold px-2.5 py-1 rounded status-info border">
             {roleConfig.label}
           </span>
         </header>

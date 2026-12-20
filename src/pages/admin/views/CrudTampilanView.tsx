@@ -187,7 +187,7 @@ export const CrudTampilanView: React.FC = () => {
             <button
               type="button"
               onClick={() => setField("logoUrl", "")}
-              className="text-red-600 font-semibold hover:underline"
+              className="text-red-700 font-semibold hover:underline"
             >
               Hapus Logo Kustom
             </button>

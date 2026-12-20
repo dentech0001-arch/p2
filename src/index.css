@@ -8,6 +8,62 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+@layer components {
+  /* Oranye solid dikhususkan untuk memulai atau mengirim pengajuan warga. */
+  .action-surat {
+    @apply bg-desa-orange text-desa-dark border border-desa-orangeEdge font-bold
+      hover:bg-desa-orangeHover active:bg-orange-400;
+  }
+
+  /* Hindari transisi serentak antara teks gelap/terang dan latarnya. */
+  .choice {
+    @apply bg-slate-100 text-slate-700 font-semibold;
+  }
+
+  .choice[aria-pressed="false"]:hover {
+    @apply bg-desa-blueLight text-desa-blueDeep;
+  }
+
+  .choice[aria-pressed="true"] {
+    @apply bg-desa-blue text-white underline underline-offset-4;
+  }
+
+  .status-info {
+    @apply bg-desa-blueLight border-desa-blueSky text-desa-blueDeep;
+  }
+
+  .status-success {
+    @apply bg-emerald-50 border-emerald-300 text-emerald-900;
+  }
+
+  .status-warning {
+    @apply bg-amber-50 border-amber-300 text-amber-950;
+  }
+
+  .status-error {
+    @apply bg-red-50 border-red-300 text-red-900;
+  }
+}
+
+/* Dua lapis agar fokus tetap tampak di atas permukaan terang dan gelap. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid theme(colors.desa.blueDeep);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+
+:is(input, textarea)::placeholder {
+  @apply text-slate-500 opacity-100;
+}
+
+:is(input:not([type="file"]), select, textarea):not(:disabled) {
+  @apply border-desa-field;
+}
+
+:is(input, select, textarea):focus-visible {
+  @apply border-desa-blue;
+}
+
 @keyframes fadeSlideUp {
   from {
     opacity: 0;

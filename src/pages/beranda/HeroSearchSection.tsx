@@ -32,17 +32,18 @@ export const HeroSearchSection: React.FC = () => {
             {desaSettings.heroSubjudul}
           </p>
 
-          <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-2 max-w-lg pt-1">
+          <form onSubmit={handleSearch} className="flex gap-2 max-w-lg pt-1">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari berita, pengumuman, atau informasi desa..."
-              className="flex-1 px-3.5 py-2.5 rounded-md border border-slate-300 bg-white text-desa-dark placeholder:text-slate-500 text-sm focus:outline-desa-blue"
+              placeholder="Cari berita desa…"
+              aria-label="Cari berita desa"
+              className="min-w-0 flex-1 px-3.5 py-2.5 rounded-md border border-slate-300 bg-white text-desa-dark placeholder:text-slate-500 text-sm focus:outline-desa-blue"
             />
             <button
               type="submit"
-              className="bg-desa-blueDeep hover:bg-desa-dark text-white font-semibold px-5 py-2.5 rounded-md text-sm transition shrink-0"
+              className="bg-desa-blue hover:bg-desa-blueDeep text-white font-semibold px-5 py-2.5 rounded-md text-sm transition shrink-0"
             >
               Cari
             </button>
@@ -51,13 +52,13 @@ export const HeroSearchSection: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3 pt-1 max-[359px]:[&>button]:w-full">
             <button
               onClick={() => navigate("/login")}
-              className="bg-desa-orangeAccent hover:bg-orange-300 text-desa-dark px-3 sm:px-4 py-2.5 rounded-md text-xs sm:text-sm font-bold transition"
+              className="action-surat px-3 sm:px-4 py-2.5 rounded-md text-xs sm:text-sm transition"
             >
               Ajukan Surat Online
             </button>
             <button
               onClick={() => navigate("/layanan")}
-              className="bg-white hover:bg-slate-50 text-desa-dark border border-slate-300 px-3 sm:px-4 py-2.5 rounded-md text-xs sm:text-sm font-bold transition"
+              className="bg-white hover:bg-desa-blueLight text-desa-blue border border-desa-blue px-3 sm:px-4 py-2.5 rounded-md text-xs sm:text-sm font-bold transition"
             >
               Panduan Syarat Surat
             </button>

@@ -152,7 +152,7 @@ export const CrudHukumView: React.FC = () => {
         {hukumList.map((h) => (
           <div key={h._id} className="py-3 flex justify-between items-start gap-4 text-sm">
             <div className="space-y-0.5 min-w-0">
-              <p className="text-xs font-bold text-desa-orange">
+              <p className="text-xs font-bold text-desa-blueDeep">
                 {h.kategori} • Tahun {h.tahun}
               </p>
               <p className="font-semibold text-desa-dark">{h.nomor}</p>
@@ -163,7 +163,7 @@ export const CrudHukumView: React.FC = () => {
               <button onClick={() => handleEdit(h)} className="text-desa-blue text-xs font-semibold hover:underline">
                 Edit
               </button>
-              <button onClick={() => hapusHukum(h._id)} className="text-red-600 text-xs font-semibold hover:underline">
+              <button onClick={() => hapusHukum(h._id)} className="text-red-700 text-xs font-semibold hover:underline">
                 Hapus
               </button>
             </div>

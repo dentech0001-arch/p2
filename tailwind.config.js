@@ -4,18 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
+        slate: { 500: "#52647A" },
         desa: {
           white: "#FFFFFF",
-          canvas: "#F5F8FD",
-          dark: "#102849",
-          blue: "#1154B4",
-          blueDeep: "#0A397F",
-          blueLight: "#EFF6FF",
-          blueSky: "#C6DCFA",
-          orange: "#B94306",
-          orangeBright: "#9C3504",
-          orangeAccent: "#FF923D",
-          orangeSoft: "#FFF4E9",
+          canvas: "#F5F8FC",
+          dark: "#102845",
+          blue: "#1255AF",
+          blueDeep: "#10396F",
+          blueLight: "#EBF4FF",
+          blueSky: "#BDD6F4",
+          field: "#77889D",
+          orange: "#FF952F",
+          orangeHover: "#FFAA55",
+          orangeEdge: "#B94B08",
         },
       },
       fontSize: {

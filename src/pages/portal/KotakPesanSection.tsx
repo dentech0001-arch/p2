@@ -1,7 +1,7 @@
 import React from "react";
 import { useAuth } from "../../context/AuthContext";
 import { useDesaData } from "../../context/DesaDataContext";
-import { TAHAP_LABELS } from "../../config/surat";
+import { statusClass, TAHAP_LABELS } from "../../config/surat";
 
 export const KotakPesanSection: React.FC = () => {
   const { session } = useAuth();
@@ -26,7 +26,7 @@ export const KotakPesanSection: React.FC = () => {
                   <p className="text-sm font-semibold text-desa-dark">
                     {s.jenisSurat} ({s.nomorTiket})
                   </p>
-                  <span className="text-xs font-medium text-desa-blue bg-desa-blueLight px-2 py-0.5 rounded">
+                  <span className={`text-xs font-semibold border px-2 py-0.5 rounded ${statusClass(s.tahap)}`}>
                     {typeof s.tahap === "number" ? `Tahap ${s.tahap} / 4` : TAHAP_LABELS[s.tahap]}
                   </span>
                 </div>

@@ -35,7 +35,7 @@ export const CrudAnggaranView: React.FC = () => {
           <div key={item._id} className="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-2.5">
             <div className="flex items-center justify-between">
               <p className="text-sm font-bold text-desa-blue">{item.title}</p>
-              <span className="text-caption font-mono text-slate-400">TA {item.tahun}</span>
+              <span className="text-caption font-mono text-slate-500">TA {item.tahun}</span>
             </div>
             {editingId === item._id ? (
               <div className="space-y-2">
@@ -47,7 +47,7 @@ export const CrudAnggaranView: React.FC = () => {
                       updateAnggaran(item._id, nominalInput, descInput);
                       setEditingId(null);
                     }}
-                    className="bg-emerald-600 text-white px-3 py-1.5 rounded-md text-xs font-semibold"
+                    className="bg-desa-blue hover:bg-desa-blueDeep text-white px-3 py-1.5 rounded-md text-xs font-semibold"
                   >
                     Simpan
                   </button>

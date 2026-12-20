@@ -38,12 +38,12 @@ export const StatistikKependudukan: React.FC = () => {
     <section className="bg-desa-white p-6 rounded-card border border-slate-200 space-y-6">
       <div className="flex flex-wrap justify-between items-center gap-4 border-b border-slate-200 pb-4">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-desa-orange">Basis Data Kependudukan</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-desa-blueDeep">Basis Data Kependudukan</span>
           <h2 className="font-heading text-[26px] font-bold text-desa-dark">Statistik Demografi Desa</h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200">
+          <div className="inline-flex flex-wrap rounded-lg bg-slate-100 p-1 border border-slate-200">
             {[
               { id: "batang", label: "Diagram Batang" },
               { id: "horizontal", label: "Grafik Baris" },
@@ -52,16 +52,13 @@ export const StatistikKependudukan: React.FC = () => {
             ].map((mode) => (
               <button
                 key={mode.id}
+                aria-pressed={chartMode === mode.id}
                 type="button"
                 onClick={() => {
                   setHoveredIdx(null);
                   setChartMode(mode.id as ChartMode);
                 }}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition ${
-                  chartMode === mode.id
-                    ? "bg-desa-white text-desa-blue shadow-xs border border-slate-200"
-                    : "text-slate-600 hover:text-desa-dark"
-                }`}
+                className="choice px-3 py-1.5 rounded-md text-xs"
               >
                 {mode.label}
               </button>
@@ -91,7 +88,6 @@ export const StatistikKependudukan: React.FC = () => {
           <div className="h-64 flex items-end justify-around gap-4 pt-8 px-4 border-b border-slate-300">
             {rows.map((r, idx) => {
               const heightPct = Math.max(12, Math.round((r.jumlah / maxJumlah) * 100));
-              const isOrange = idx % 2 === 1;
               const isHovered = hoveredIdx === idx;
               return (
                 <div
@@ -113,9 +109,7 @@ export const StatistikKependudukan: React.FC = () => {
                       height: `${heightPct}%`,
                       animationDelay: `${idx * 100}ms`,
                     }}
-                    className={`animate-chart-grow-y w-full rounded-t-md transition-all duration-200 ${
-                      isOrange ? "bg-desa-orange" : "bg-desa-blue"
-                    } ${isHovered ? "brightness-110 shadow-md" : ""}`}
+                    className={`animate-chart-grow-y w-full rounded-t-md transition-all duration-200 ${isHovered ? "bg-desa-blueDeep" : "bg-desa-blue"}`}
                   />
                 </div>
               );
@@ -139,7 +133,6 @@ export const StatistikKependudukan: React.FC = () => {
         <div key={chartAnimKey} className="space-y-4 bg-slate-50 p-6 rounded-card border border-slate-200">
           {rows.map((r, idx) => {
             const widthPct = Math.max(8, Math.round((r.jumlah / maxJumlah) * 100));
-            const isOrange = idx % 2 === 1;
             const isHovered = hoveredIdx === idx;
             return (
               <div
@@ -161,9 +154,7 @@ export const StatistikKependudukan: React.FC = () => {
                       width: `${widthPct}%`,
                       animationDelay: `${idx * 100}ms`,
                     }}
-                    className={`animate-chart-grow-x h-full transition-all duration-200 ${
-                      isOrange ? "bg-desa-orange" : "bg-desa-blue"
-                    } ${isHovered ? "brightness-110" : ""}`}
+                    className={`animate-chart-grow-x h-full transition-all duration-200 ${isHovered ? "bg-desa-blueDeep" : "bg-desa-blue"}`}
                   />
                 </div>
               </div>
@@ -288,10 +279,10 @@ export const StatistikKependudukan: React.FC = () => {
                               width: `${widthPct}%`,
                               animationDelay: `${idx * 90}ms`,
                             }}
-                            className="animate-chart-grow-x h-full bg-desa-orange"
+                            className="animate-chart-grow-x h-full bg-desa-blue"
                           />
                         </div>
-                        <span className="font-mono font-semibold text-desa-orange">{r.persen}</span>
+                        <span className="font-mono font-semibold text-desa-blueDeep">{r.persen}</span>
                       </div>
                     </td>
                   </tr>

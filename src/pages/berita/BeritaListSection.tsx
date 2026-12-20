@@ -27,11 +27,8 @@ export const BeritaListSection: React.FC = () => {
             <button
               key={kat}
               onClick={() => setKategoriFilter(kat)}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition ${
-                kategoriFilter === kat
-                  ? "bg-desa-blue text-white"
-                  : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50"
-              }`}
+              aria-pressed={kategoriFilter === kat}
+              className="choice px-3 py-1.5 rounded-md text-xs"
             >
               {kat}
             </button>
@@ -43,7 +40,7 @@ export const BeritaListSection: React.FC = () => {
             <span className="text-slate-500">Filter: "{query}"</span>
             <button
               onClick={() => setSearchParams({})}
-              className="font-semibold text-desa-orange hover:underline"
+              className="font-semibold text-desa-blue hover:underline"
             >
               Reset
             </button>

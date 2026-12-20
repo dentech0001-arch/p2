@@ -171,7 +171,7 @@ export const CrudPendudukView: React.FC = () => {
                 <button onClick={() => handleEditClick(w)} className="text-desa-blue font-semibold text-xs hover:underline">
                   Edit
                 </button>
-                <button onClick={() => hapusWarga(w.nik)} className="text-red-600 font-semibold text-xs hover:underline">
+                <button onClick={() => hapusWarga(w.nik)} className="text-red-700 font-semibold text-xs hover:underline">
                   Hapus
                 </button>
               </td>

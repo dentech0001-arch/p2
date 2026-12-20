@@ -5,18 +5,21 @@ export const PengumumanBanner: React.FC = () => {
   const { pengumumanText } = useDesaData();
 
   return (
-    <div className="bg-desa-orangeSoft border-b border-orange-200/80 py-2.5 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-sm">
+    <div className="bg-desa-blueLight border-b border-desa-blueSky py-2.5">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 text-sm">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="text-caption font-bold uppercase tracking-wide text-desa-dark bg-desa-orangeAccent px-2 py-0.5 rounded shrink-0">
-            Pengumuman
+          <span className="inline-flex items-center gap-2 text-xs font-bold text-desa-blueDeep shrink-0">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+              <path d="M3 9h5l10-5v16L8 15H3zM8 9v6m-3 0 2 6h3l-2-6m13-6v6"/>
+            </svg>
+            <span className="hidden sm:inline">Pengumuman</span>
           </span>
-          <p className="text-desa-dark font-medium text-xs sm:text-sm truncate">
+          <p className="text-desa-dark text-xs sm:text-sm line-clamp-2 sm:truncate sm:block">
             {pengumumanText}
           </p>
         </div>
         <a href="#highlight-desa" className="text-desa-blue font-semibold hover:underline text-xs shrink-0">
-          Lihat pengumuman ↓
+          Lihat<span className="max-sm:sr-only"> pengumuman</span> ↓
         </a>
       </div>
     </div>

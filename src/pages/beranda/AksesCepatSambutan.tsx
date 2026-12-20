@@ -52,7 +52,7 @@ export const AksesCepatSambutan: React.FC = () => {
 
         <button
           onClick={() => navigate(baseSuratRoute)}
-          className="w-full bg-desa-orange hover:bg-desa-orangeBright text-white font-semibold py-2.5 px-4 rounded-md text-sm transition"
+          className="w-full action-surat py-2.5 px-4 rounded-md text-sm transition"
         >
           Ajukan Surat Online
         </button>
