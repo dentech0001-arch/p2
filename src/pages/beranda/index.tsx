@@ -1,6 +1,6 @@
 import React from "react";
 import { PengumumanBanner } from "./PengumumanBanner";
-import { HeroSearchSection } from "./HeroSearchSection";
+import { HeroSection } from "./HeroSection";
 import { StatistikRingkasanSection } from "./StatistikRingkasanSection";
 import { HighlightInfoBeranda } from "./HighlightInfoBeranda";
 import { AksesCepatSambutan } from "./AksesCepatSambutan";
@@ -11,7 +11,7 @@ export const BerandaPage: React.FC = () => {
     <div className="space-y-10 lg:space-y-12 pb-8">
       <div>
         <PengumumanBanner />
-        <HeroSearchSection />
+        <HeroSection />
       </div>
       <StatistikRingkasanSection />
       <HighlightInfoBeranda />
