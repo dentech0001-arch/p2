@@ -27,7 +27,7 @@ export const BeritaListSection: React.FC = () => {
             <button
               key={kat}
               onClick={() => setKategoriFilter(kat)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition ${
                 kategoriFilter === kat
                   ? "bg-desa-blue text-white"
                   : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50"
@@ -52,7 +52,7 @@ export const BeritaListSection: React.FC = () => {
       </div>
 
       {filteredBerita.length === 0 ? (
-        <div className="bg-white p-6 rounded-card border border-slate-200 text-sm text-slate-600">
+        <div className="bg-white p-6 rounded-lg border border-slate-200 text-sm text-slate-600">
           Tidak ada berita yang cocok dengan pencarian Anda.
         </div>
       ) : (
@@ -60,35 +60,23 @@ export const BeritaListSection: React.FC = () => {
           {filteredBerita.map((b) => (
             <article
               key={b._id}
-              className="group bg-white rounded-card border border-slate-200 hover:border-desa-blue shadow-xs hover:shadow-md transition overflow-hidden flex flex-col justify-between"
+              className="bg-white rounded-lg border border-slate-200 hover:border-slate-300 transition overflow-hidden flex flex-col justify-between"
             >
               <div>
                 {b.gambar && (
-                  <div className="h-44 bg-slate-100 overflow-hidden relative">
-                    <img
-                      src={b.gambar}
-                      alt={b.judul}
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    />
-                    <span className="absolute top-3 left-3 bg-white/95 text-desa-blue text-[11px] font-bold px-2.5 py-0.5 rounded">
-                      {b.kategori}
-                    </span>
-                  </div>
+                  <img
+                    src={b.gambar}
+                    alt={b.judul}
+                    className="w-full h-44 object-cover bg-slate-100 border-b border-slate-100"
+                  />
                 )}
 
                 <div className="p-5 space-y-2">
-                  <div className="flex items-center gap-2 text-xs text-slate-400">
-                    {!b.gambar && <span className="font-bold text-desa-blue">{b.kategori}</span>}
-                    <span>{b.tanggal}</span>
-                    {b.penulis && (
-                      <>
-                        <span>•</span>
-                        <span>{b.penulis}</span>
-                      </>
-                    )}
-                  </div>
+                  <p className="text-xs text-slate-500">
+                    <span className="font-semibold text-desa-blue">{b.kategori}</span> • {b.tanggal}
+                  </p>
                   <h3 className="font-heading text-lg font-bold text-desa-dark leading-snug">
-                    <Link to={`/berita/${b._id}`} className="group-hover:text-desa-blue transition">
+                    <Link to={`/berita/${b._id}`} className="hover:text-desa-blue transition">
                       {b.judul}
                     </Link>
                   </h3>
@@ -97,7 +85,7 @@ export const BeritaListSection: React.FC = () => {
               </div>
 
               <div className="px-5 pb-4 pt-2 border-t border-slate-100">
-                <Link to={`/berita/${b._id}`} className="text-xs font-bold text-desa-orange hover:underline">
+                <Link to={`/berita/${b._id}`} className="text-xs font-semibold text-desa-blue hover:underline">
                   Baca selengkapnya →
                 </Link>
               </div>

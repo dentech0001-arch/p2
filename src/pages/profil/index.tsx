@@ -17,12 +17,12 @@ export const ProfilLembagaPage: React.FC = () => {
         subtitle="Informasi sejarah, visi misi, struktur pemerintahan, peta wilayah, serta lembaga mitra desa."
       />
 
-      <div className="inline-flex gap-1.5 bg-slate-100 p-1 rounded-card border border-slate-200">
+      <div className="inline-flex gap-1 bg-white p-1 rounded-lg border border-slate-200">
         <button
           onClick={() => setSubTab("profil")}
-          className={`px-4 py-2 rounded-lg font-semibold text-sm transition ${
+          className={`px-4 py-1.5 rounded-md font-semibold text-sm transition ${
             subTab === "profil"
-              ? "bg-desa-blue text-white shadow-xs"
+              ? "bg-desa-blue text-white"
               : "text-slate-600 hover:text-desa-dark"
           }`}
         >
@@ -30,9 +30,9 @@ export const ProfilLembagaPage: React.FC = () => {
         </button>
         <button
           onClick={() => setSubTab("lembaga")}
-          className={`px-4 py-2 rounded-lg font-semibold text-sm transition ${
+          className={`px-4 py-1.5 rounded-md font-semibold text-sm transition ${
             subTab === "lembaga"
-              ? "bg-desa-blue text-white shadow-xs"
+              ? "bg-desa-blue text-white"
               : "text-slate-600 hover:text-desa-dark"
           }`}
         >

@@ -13,7 +13,7 @@ export type UserRole =
 export type StaffRole = Exclude<UserRole, "warga">;
 
 export type CmsMenuKey =
-  | "ringkasan"
+  | "profil"
   | "tampilan"
   | "surat"
   | "penduduk"
@@ -23,8 +23,7 @@ export type CmsMenuKey =
   | "umkm"
   | "hukum"
   | "lembaga"
-  | "anggaran"
-  | "ekspor";
+  | "anggaran";
 
 /** Metadata dasar dokumen NoSQL (MongoDB / Firestore style) */
 export interface NoSqlDocument {

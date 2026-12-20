@@ -1,5 +1,5 @@
 /**
- * Utilitas ekspor data ke format NoSQL JSON (MongoDB/Firestore-ready) dan CSV.
+ * Utilitas ekspor dan impor data format CSV (kompatibel Microsoft Excel & Google Sheets).
  */
 
 function triggerDownload(blob: Blob, filename: string) {
@@ -11,41 +11,6 @@ function triggerDownload(blob: Blob, filename: string) {
   link.click();
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
-}
-
-/** Ekspor satu koleksi dokumen NoSQL (array JSON dengan _id, createdAt, updatedAt) */
-export function exportToNoSqlJson(collectionName: string, documents: unknown[]) {
-  const payload = {
-    schema: "nosql-document-v1",
-    collection: collectionName,
-    exportedAt: new Date().toISOString(),
-    totalDocuments: documents.length,
-    documents,
-  };
-  const json = JSON.stringify(payload, null, 2);
-  const blob = new Blob([json], { type: "application/json;charset=utf-8" });
-  const dateStr = new Date().toISOString().slice(0, 10);
-  triggerDownload(blob, `${collectionName}_nosql_${dateStr}.json`);
-}
-
-/** Ekspor seluruh koleksi database ke satu bundel NoSQL JSON */
-export function exportFullNoSqlDatabase(collections: Record<string, unknown[]>) {
-  const counts: Record<string, number> = {};
-  for (const [key, docs] of Object.entries(collections)) {
-    counts[key] = docs.length;
-  }
-
-  const payload = {
-    schema: "nosql-database-bundle-v1",
-    database: "desa_digital",
-    exportedAt: new Date().toISOString(),
-    counts,
-    collections,
-  };
-  const json = JSON.stringify(payload, null, 2);
-  const blob = new Blob([json], { type: "application/json;charset=utf-8" });
-  const dateStr = new Date().toISOString().slice(0, 10);
-  triggerDownload(blob, `desa_digital_nosql_backup_${dateStr}.json`);
 }
 
 function flattenValue(val: unknown): string {
@@ -61,7 +26,7 @@ function escapeCsvCell(text: string): string {
   return `"${clean}"`;
 }
 
-/** Ekspor koleksi dokumen ke format CSV (kompatibel Microsoft Excel / Google Sheets) */
+/** Ekspor koleksi data ke format CSV */
 export function exportToCsv(filenamePrefix: string, rows: Record<string, unknown>[]) {
   if (rows.length === 0) {
     const emptyBlob = new Blob(["\uFEFFTidak ada data"], { type: "text/csv;charset=utf-8;" });
@@ -86,4 +51,89 @@ export function exportToCsv(filenamePrefix: string, rows: Record<string, unknown
   const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
   const dateStr = new Date().toISOString().slice(0, 10);
   triggerDownload(blob, `${filenamePrefix}_${dateStr}.csv`);
+}
+
+/** Parse teks CSV menjadi array objek berdasarkan baris header */
+export function parseCsvText(rawText: string): Record<string, string>[] {
+  const text = rawText.replace(/^\uFEFF/, "").trim();
+  if (!text) return [];
+
+  const matrix: string[][] = [];
+  let row: string[] = [];
+  let cell = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const next = text[i + 1];
+
+    if (inQuotes) {
+      if (ch === '"' && next === '"') {
+        cell += '"';
+        i++;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        cell += ch;
+      }
+    } else {
+      if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ",") {
+        row.push(cell);
+        cell = "";
+      } else if (ch === "\r" && next === "\n") {
+        row.push(cell);
+        matrix.push(row);
+        row = [];
+        cell = "";
+        i++;
+      } else if (ch === "\n" || ch === "\r") {
+        row.push(cell);
+        matrix.push(row);
+        row = [];
+        cell = "";
+      } else {
+        cell += ch;
+      }
+    }
+  }
+
+  if (cell.length > 0 || row.length > 0) {
+    row.push(cell);
+    matrix.push(row);
+  }
+
+  if (matrix.length < 2) return [];
+
+  const headers = matrix[0].map((h) => h.trim());
+  const records: Record<string, string>[] = [];
+
+  for (let r = 1; r < matrix.length; r++) {
+    const values = matrix[r];
+    if (values.every((v) => !v.trim())) continue;
+    const obj: Record<string, string> = {};
+    headers.forEach((h, idx) => {
+      if (h) obj[h] = (values[idx] ?? "").trim();
+    });
+    records.push(obj);
+  }
+
+  return records;
+}
+
+export function readCsvFile(file: File): Promise<Record<string, string>[]> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const text = typeof reader.result === "string" ? reader.result : "";
+        resolve(parseCsvText(text));
+      } catch (err) {
+        reject(err);
+      }
+    };
+    reader.onerror = () => reject(new Error("Gagal membaca file CSV."));
+    reader.readAsText(file, "utf-8");
+  });
 }

@@ -13,56 +13,60 @@ export const StatistikRingkasanSection: React.FC = () => {
     <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
       <div className="flex flex-wrap justify-between items-end gap-2">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-desa-orange">Transparansi & Data</p>
-          <h2 className="font-heading text-2xl font-bold text-desa-dark">Ringkasan Statistik Desa</h2>
+          <h2 className="font-heading text-xl sm:text-2xl font-bold text-desa-dark">
+            Data Pokok Desa
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-500">
+            Ikhtisar kependudukan, anggaran, dan indeks pembangunan desa tahun berjalan.
+          </p>
         </div>
-        <Link to="/data" className="text-desa-blue font-semibold text-sm hover:underline">
-          Lihat semua grafik & tabel →
+        <Link to="/data" className="text-desa-blue font-semibold text-xs sm:text-sm hover:underline">
+          Selengkapnya di Data & APBDes →
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-        <div className="bg-white p-5 rounded-card border border-slate-200 border-t-4 border-t-desa-blue shadow-xs flex flex-col justify-between">
-          <p className="text-xs font-medium text-slate-500">Total Penduduk</p>
-          <p className="text-2xl font-extrabold text-desa-dark mt-1.5">
+      <div className="bg-white rounded-lg border border-slate-200 grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+        <div className="p-5 flex flex-col justify-between">
+          <p className="text-xs font-medium text-slate-500">Jumlah Penduduk</p>
+          <p className="text-2xl font-bold text-desa-dark mt-1.5">
             <AnimatedNumber value={totalPenduduk} />
           </p>
           <p className="text-[11px] text-slate-400 mt-1">Jiwa tercatat</p>
         </div>
 
-        <div className="bg-white p-5 rounded-card border border-slate-200 border-t-4 border-t-desa-orange shadow-xs flex flex-col justify-between">
+        <div className="p-5 flex flex-col justify-between">
           <p className="text-xs font-medium text-slate-500">Kepala Keluarga</p>
-          <p className="text-2xl font-extrabold text-desa-dark mt-1.5">
+          <p className="text-2xl font-bold text-desa-dark mt-1.5">
             <AnimatedNumber value={desaSettings.jumlahKkDasar} />
           </p>
-          <p className="text-[11px] text-slate-400 mt-1">KK aktif</p>
+          <p className="text-[11px] text-slate-400 mt-1">Kartu Keluarga aktif</p>
         </div>
 
-        <div className="bg-white p-5 rounded-card border border-slate-200 border-t-4 border-t-emerald-600 shadow-xs flex flex-col justify-between">
-          <p className="text-xs font-medium text-slate-500">Pagu APBDes</p>
-          <p className="text-base xl:text-lg font-extrabold text-desa-dark mt-1.5 leading-snug">
+        <div className="p-5 flex flex-col justify-between">
+          <p className="text-xs font-medium text-slate-500">Pagu APBDes 2026</p>
+          <p className="text-base xl:text-lg font-bold text-desa-dark mt-1.5 leading-snug">
             {apbdesItem ? apbdesItem.nominal : "Rp 1.850.000.000"}
           </p>
-          <p className="text-[11px] text-emerald-700 font-medium mt-1">Tahun Anggaran 2026</p>
+          <p className="text-[11px] text-slate-400 mt-1">Anggaran berjalan</p>
         </div>
 
-        <div className="bg-white p-5 rounded-card border border-slate-200 border-t-4 border-t-sky-600 shadow-xs flex flex-col justify-between">
+        <div className="p-5 flex flex-col justify-between">
           <p className="text-xs font-medium text-slate-500">Skor SDGs Desa</p>
-          <p className="text-2xl font-extrabold text-desa-dark mt-1.5">
+          <p className="text-2xl font-bold text-desa-dark mt-1.5">
             <AnimatedNumber value={desaSettings.skorSdgs} decimals={1} />
-            <span className="text-xs font-semibold text-slate-400"> / 100</span>
+            <span className="text-xs font-medium text-slate-400"> / 100</span>
           </p>
-          <p className="text-[11px] text-slate-400 mt-1">18 Indikator Desa</p>
+          <p className="text-[11px] text-slate-400 mt-1">18 indikator desa</p>
         </div>
 
-        <div className="col-span-2 lg:col-span-1 bg-slate-900 text-white p-5 rounded-card border border-slate-800 shadow-xs flex flex-col justify-between">
-          <p className="text-xs font-medium text-slate-300">Indeks Desa Membangun</p>
-          <p className="text-2xl font-extrabold text-amber-300 mt-1.5">
+        <div className="col-span-2 lg:col-span-1 p-5 flex flex-col justify-between bg-slate-50">
+          <p className="text-xs font-medium text-slate-500">Skor IDM</p>
+          <p className="text-2xl font-bold text-desa-blue mt-1.5">
             <AnimatedNumber value={desaSettings.skorIdm} decimals={4} />
           </p>
-          <span className="inline-block w-fit text-[11px] font-bold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded mt-1">
+          <p className="text-[11px] font-semibold text-emerald-700 mt-1">
             Status: {desaSettings.statusIdm}
-          </span>
+          </p>
         </div>
       </div>
     </section>

@@ -31,7 +31,7 @@ export const StatusSdgsIdm: React.FC = () => {
               cy="44"
               r={radius}
               fill="none"
-              stroke="#C2410C"
+              stroke="#B4690E"
               strokeWidth="9"
               strokeLinecap="round"
               style={
@@ -67,7 +67,7 @@ export const StatusSdgsIdm: React.FC = () => {
               cy="44"
               r={radius}
               fill="none"
-              stroke="#1E40AF"
+              stroke="#0F6E56"
               strokeWidth="9"
               strokeLinecap="round"
               style={

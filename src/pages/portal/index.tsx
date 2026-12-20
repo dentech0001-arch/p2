@@ -28,7 +28,7 @@ export const PortalWargaPage: React.FC = () => {
         subtitle="Layanan mandiri ajukan surat, tracking progres surat, cek bansos, biodata, dan kotak pesan."
       />
 
-      <div className="flex flex-wrap gap-2">
+      <div className="inline-flex flex-wrap gap-1 bg-white p-1 rounded-lg border border-slate-200">
         {[
           { id: "surat", label: "Ajukan Surat" },
           { id: "tracking", label: "Tracking Surat" },
@@ -39,10 +39,10 @@ export const PortalWargaPage: React.FC = () => {
           <button
             key={item.id}
             onClick={() => setTab(item.id as PortalTab)}
-            className={`px-4 py-2 rounded-card text-sm font-semibold transition ${
+            className={`px-4 py-1.5 rounded-md text-sm font-semibold transition ${
               tab === item.id
-                ? "bg-desa-orange text-white"
-                : "bg-desa-blueLight text-desa-dark hover:bg-blue-100"
+                ? "bg-desa-blue text-white"
+                : "text-slate-600 hover:text-desa-dark"
             }`}
           >
             {item.label}

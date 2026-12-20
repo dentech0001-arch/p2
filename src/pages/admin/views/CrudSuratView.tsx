@@ -5,10 +5,11 @@ import { DAFTAR_JENIS_SURAT_DESA } from "../../../data/jenisSuratList";
 import { StaffRole } from "../../../types/desa";
 import { STAFF_ROLE_CONFIG } from "../../../config/staffRoles";
 import { ExportButtons } from "../../../components/ui/ExportButtons";
+import { AddIconButton, AdminModal } from "../../../components/ui/AdminModal";
 
 export const CrudSuratView: React.FC = () => {
   const { session } = useAuth();
-  const { suratList, ajukanSuratBaru, updateTahapSurat, hapusSurat } = useDesaData();
+  const { suratList, ajukanSuratBaru, updateTahapSurat, hapusSurat, importCsvCollection } = useDesaData();
   const [search, setSearch] = useState("");
   const [showModal, setShowModal] = useState(false);
 
@@ -74,87 +75,87 @@ export const CrudSuratView: React.FC = () => {
   }));
 
   return (
-    <div className="bg-desa-white p-6 rounded-card border border-slate-200 space-y-4">
+    <div className="bg-white p-5 rounded-lg border border-slate-200 space-y-4">
       <div className="flex flex-wrap justify-between items-center gap-3">
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Cari No. Tiket, Nama Pemohon, atau Jenis Surat..."
-          className="px-4 py-2 border rounded-lg text-sm w-full sm:w-80"
+          className="px-3.5 py-2 border border-slate-300 rounded-md text-sm flex-1 min-w-[200px]"
         />
         <div className="flex flex-wrap items-center gap-2">
-          <ExportButtons collectionName="pengajuan_surat" documents={filtered} csvRows={csvRows} />
-          <button
-            onClick={() => setShowModal(true)}
-            className="bg-desa-blue hover:bg-blue-800 text-white px-4 py-2 rounded-card text-sm font-semibold"
-          >
-            + Input Surat Walk-In (Loket)
-          </button>
+          <ExportButtons
+            collectionName="pengajuan_surat"
+            csvRows={csvRows}
+            onImportRows={(rows) => importCsvCollection("pengajuan_surat", rows)}
+          />
+          <AddIconButton onClick={() => setShowModal(true)} title="Input Pengajuan Surat Baru" />
         </div>
       </div>
 
-      {showModal && (
-        <form onSubmit={handleCreate} className="p-4 bg-desa-blueLight rounded-card border border-blue-200 space-y-3">
-          <div className="flex justify-between items-center">
-            <h3 className="font-bold text-desa-dark">Tambah Pengajuan Surat (Loket Desa)</h3>
-            <button type="button" onClick={() => setShowModal(false)} className="text-xs font-bold text-red-600">
-              Tutup ✕
+      <AdminModal open={showModal} title="Input Pengajuan Surat (Loket)" onClose={() => setShowModal(false)}>
+        <form onSubmit={handleCreate} className="space-y-3">
+          <input
+            value={pemohonNama}
+            onChange={(e) => setPemohonNama(e.target.value)}
+            placeholder="Nama Pemohon"
+            className="w-full p-2.5 border border-slate-300 rounded-md text-sm"
+            required
+          />
+          <input
+            value={pemohonNik}
+            maxLength={16}
+            onChange={(e) => setPemohonNik(e.target.value)}
+            placeholder="NIK (16 Digit)"
+            className="w-full p-2.5 border border-slate-300 rounded-md text-sm font-mono"
+            required
+          />
+          <select
+            value={selectedKode}
+            onChange={(e) => setSelectedKode(e.target.value)}
+            className="w-full p-2.5 border border-slate-300 rounded-md text-sm bg-white"
+          >
+            {categories.map((cat) => (
+              <optgroup key={cat} label={`— ${cat} —`}>
+                {DAFTAR_JENIS_SURAT_DESA.filter((item) => item.kategori === cat).map((item) => (
+                  <option key={item.kode} value={item.kode}>
+                    [{item.kode}] {item.nama}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+          <input
+            value={keperluan}
+            onChange={(e) => setKeperluan(e.target.value)}
+            placeholder="Keperluan surat..."
+            className="w-full p-2.5 border border-slate-300 rounded-md text-sm"
+            required
+          />
+          <div className="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() => setShowModal(false)}
+              className="px-4 py-2 rounded-md border border-slate-300 text-xs font-semibold text-slate-600"
+            >
+              Batal
+            </button>
+            <button type="submit" className="bg-desa-blue hover:bg-desa-blueDeep text-white px-4 py-2 rounded-md text-xs font-semibold">
+              Simpan ke Antrean
             </button>
           </div>
-          <div className="grid sm:grid-cols-2 gap-3">
-            <input
-              value={pemohonNama}
-              onChange={(e) => setPemohonNama(e.target.value)}
-              placeholder="Nama Pemohon"
-              className="p-2.5 border rounded-lg text-sm bg-white"
-              required
-            />
-            <input
-              value={pemohonNik}
-              maxLength={16}
-              onChange={(e) => setPemohonNik(e.target.value)}
-              placeholder="NIK (16 Digit)"
-              className="p-2.5 border rounded-lg text-sm bg-white font-mono"
-              required
-            />
-            <select
-              value={selectedKode}
-              onChange={(e) => setSelectedKode(e.target.value)}
-              className="p-2.5 border rounded-lg text-sm bg-white"
-            >
-              {categories.map((cat) => (
-                <optgroup key={cat} label={`— ${cat} —`}>
-                  {DAFTAR_JENIS_SURAT_DESA.filter((item) => item.kategori === cat).map((item) => (
-                    <option key={item.kode} value={item.kode}>
-                      [{item.kode}] {item.nama}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-            <input
-              value={keperluan}
-              onChange={(e) => setKeperluan(e.target.value)}
-              placeholder="Keperluan surat..."
-              className="p-2.5 border rounded-lg text-sm bg-white"
-              required
-            />
-          </div>
-          <button type="submit" className="bg-desa-orange text-white px-4 py-2 rounded-lg text-sm font-semibold">
-            Simpan ke Antrean
-          </button>
         </form>
-      )}
+      </AdminModal>
 
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
-            <tr className="bg-desa-blueLight text-desa-dark">
+            <tr className="bg-slate-50 text-slate-700 border-y border-slate-200 text-xs uppercase">
               <th className="p-3">Tiket & Tanggal</th>
               <th className="p-3">Pemohon</th>
-              <th className="p-3">Jenis, Syarat & Detail</th>
-              <th className="p-3">Ubah Tahap</th>
+              <th className="p-3">Jenis & Rincian</th>
+              <th className="p-3">Tahap</th>
               <th className="p-3 text-right">Aksi</th>
             </tr>
           </thead>
@@ -162,45 +163,41 @@ export const CrudSuratView: React.FC = () => {
             {filtered.map((s) => (
               <tr key={s._id} className="hover:bg-slate-50 align-top">
                 <td className="p-3">
-                  <p className="font-bold">{s.nomorTiket}</p>
+                  <p className="font-bold text-desa-dark">{s.nomorTiket}</p>
                   <p className="text-xs text-slate-500">{s.tanggal}</p>
-                  <p className="text-[10px] font-mono text-slate-400 mt-1">{s._id}</p>
                 </td>
                 <td className="p-3">
-                  <p className="font-semibold">{s.pemohon.nama}</p>
+                  <p className="font-semibold text-desa-dark">{s.pemohon.nama}</p>
                   <p className="text-xs font-mono text-slate-500">{s.pemohon.nik}</p>
                 </td>
-                <td className="p-3 space-y-1.5">
+                <td className="p-3 space-y-1">
                   <p className="font-semibold text-desa-blue">
                     [{s.kodeSurat}] {s.jenisSurat}
                   </p>
-                  <p className="text-xs text-slate-600">Keperluan: {s.keperluan}</p>
-                  {Object.keys(s.dataTambahan).length > 0 && (
-                    <div className="text-[11px] bg-slate-100 rounded p-2 space-y-0.5">
-                      {Object.entries(s.dataTambahan).map(([k, v]) => (
-                        <p key={k}>
-                          <span className="font-semibold text-slate-700">{k}:</span> {v}
-                        </p>
+                  <p className="text-xs text-slate-600">{s.keperluan}</p>
+                  {s.dokumenSyarat.length > 0 && (
+                    <div className="flex flex-wrap gap-1 pt-0.5">
+                      {s.dokumenSyarat.map((dok) => (
+                        <span
+                          key={dok.namaSyarat}
+                          className={`inline-block border text-[10px] px-2 py-0.5 rounded ${
+                            dok.terpenuhi
+                              ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                              : "bg-slate-50 text-slate-500 border-slate-200"
+                          }`}
+                          title={dok.namaFile}
+                        >
+                          {dok.terpenuhi ? `✓ ${dok.namaSyarat}` : dok.namaSyarat}
+                        </span>
                       ))}
                     </div>
                   )}
-                  <div className="flex flex-wrap gap-1 pt-0.5">
-                    {s.dokumenSyarat.map((dok) => (
-                      <span
-                        key={dok.namaSyarat}
-                        className="inline-block bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] px-2 py-0.5 rounded"
-                        title={dok.namaFile}
-                      >
-                        ✓ {dok.namaSyarat}
-                      </span>
-                    ))}
-                  </div>
                 </td>
                 <td className="p-3">
                   <select
                     value={s.tahap}
                     onChange={(e) => updateTahapSurat(s._id, Number(e.target.value) as 1 | 2 | 3 | 4, actorLabel)}
-                    className="p-2 border rounded-lg text-xs font-semibold bg-white"
+                    className="p-2 border border-slate-300 rounded-md text-xs font-semibold bg-white"
                   >
                     <option value={1}>{labelTahap[1]}</option>
                     <option value={2}>{labelTahap[2]}</option>
@@ -216,7 +213,7 @@ export const CrudSuratView: React.FC = () => {
                       onClick={() => updateTahapSurat(s._id, 4, actorLabel)}
                       className="bg-emerald-600 text-white px-2.5 py-1 rounded text-xs font-semibold"
                     >
-                      ✓ ACC Kades
+                      ACC Kades
                     </button>
                   )}
                   <button

@@ -95,7 +95,8 @@ interface DesaDataContextType {
   updateDesaSettings: (updated: UpdateDoc<DesaSettings>) => void;
   resetDesaSettings: () => void;
 
-  // NoSQL Snapshot
+  // Impor CSV & Snapshot Data
+  importCsvCollection: (collectionName: string, rows: Record<string, string>[]) => number;
   getNoSqlCollections: () => Record<string, unknown[]>;
 }
 
@@ -382,6 +383,243 @@ export const DesaDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     localStorage.removeItem(SETTINGS_STORAGE_KEY);
   };
 
+  const importCsvCollection = (collectionName: string, rows: Record<string, string>[]): number => {
+    if (rows.length === 0) return 0;
+    const now = new Date().toISOString();
+
+    if (collectionName === "warga") {
+      const valid = rows.filter((r) => r.nama && r.nik);
+      if (valid.length === 0) return 0;
+      setWargaList((prev) => {
+        const next = [...prev];
+        for (const r of valid) {
+          const idx = next.findIndex((w) => w.nik === r.nik);
+          if (idx >= 0) {
+            next[idx] = {
+              ...next[idx],
+              nama: r.nama || next[idx].nama,
+              noKk: r.noKk || next[idx].noKk,
+              alamat: r.alamat || next[idx].alamat,
+              rtRw: r.rtRw || next[idx].rtRw,
+              dusun: r.dusun || next[idx].dusun,
+              noHp: r.noHp || next[idx].noHp,
+              updatedAt: now,
+            };
+          } else {
+            next.unshift({
+              _id: r._id || generateObjectId("warga"),
+              nik: r.nik,
+              noKk: r.noKk || r.nik,
+              nama: r.nama,
+              alamat: r.alamat || "-",
+              rtRw: r.rtRw || "RT 01 / RW 01",
+              dusun: r.dusun || "Dusun I",
+              noHp: r.noHp || "-",
+              statusBansos: r.statusBansos || "Tidak Terdaftar (Mandiri)",
+              anggotaKeluarga: [
+                { nama: r.nama, nik: r.nik, hubungan: "Kepala Keluarga", pekerjaan: "Wiraswasta" },
+              ],
+              createdAt: now,
+              updatedAt: now,
+            });
+          }
+        }
+        return next;
+      });
+      return valid.length;
+    }
+
+    if (collectionName === "bansos_warga") {
+      let updatedCount = 0;
+      setWargaList((prev) =>
+        prev.map((w) => {
+          const match = rows.find((r) => r.nik === w.nik || r._id === w._id);
+          if (match && match.statusBansos) {
+            updatedCount++;
+            return { ...w, statusBansos: match.statusBansos, updatedAt: now };
+          }
+          return w;
+        })
+      );
+      return updatedCount || rows.length;
+    }
+
+    if (collectionName === "berita_desa") {
+      const valid = rows.filter((r) => r.judul);
+      if (valid.length === 0) return 0;
+      const added: BeritaItem[] = valid.map((r) => ({
+        _id: r._id || generateObjectId("berita"),
+        slug: r.slug || toSlug(r.judul),
+        judul: r.judul,
+        kategori: r.kategori || "Pemerintahan",
+        penulis: r.penulis || "Admin Pemerintah Desa",
+        tanggal: r.tanggal || formatTodayId(),
+        ringkasan: r.ringkasan || r.judul,
+        isi: [r.ringkasan || r.judul],
+        createdAt: now,
+        updatedAt: now,
+      }));
+      setBeritaList((prev) => {
+        const existingIds = new Set(prev.map((b) => b._id));
+        const fresh = added.filter((a) => !existingIds.has(a._id));
+        return [...fresh, ...prev];
+      });
+      return valid.length;
+    }
+
+    if (collectionName === "pengumuman_desa") {
+      const valid = rows.filter((r) => r.judul && r.isi);
+      if (valid.length === 0) return 0;
+      const added: PengumumanItem[] = valid.map((r) => ({
+        _id: r._id || generateObjectId("pengumuman"),
+        judul: r.judul,
+        isi: r.isi,
+        tanggal: r.tanggal || formatTodayId(),
+        aktif: r.aktif === "Ya" || r.aktif === "true" || r.aktifDiBanner === "Ya",
+        createdAt: now,
+        updatedAt: now,
+      }));
+      setPengumumanList((prev) => {
+        const existingIds = new Set(prev.map((p) => p._id));
+        return [...added.filter((a) => !existingIds.has(a._id)), ...prev];
+      });
+      return valid.length;
+    }
+
+    if (collectionName === "produk_umkm") {
+      const valid = rows.filter((r) => r.nama && r.harga);
+      if (valid.length === 0) return 0;
+      const added: ProdukUMKM[] = valid.map((r) => ({
+        _id: r._id || generateObjectId("umkm"),
+        nama: r.nama,
+        harga: r.harga,
+        penjual: r.penjual || "Pelaku UMKM",
+        wa: r.wa || desaSettings.noWa,
+        kategori: r.kategori || "Kuliner",
+        deskripsi: r.deskripsi && r.deskripsi !== "-" ? r.deskripsi : undefined,
+        createdAt: now,
+        updatedAt: now,
+      }));
+      setUmkmList((prev) => {
+        const existingIds = new Set(prev.map((u) => u._id));
+        return [...added.filter((a) => !existingIds.has(a._id)), ...prev];
+      });
+      return valid.length;
+    }
+
+    if (collectionName === "produk_hukum") {
+      const valid = rows.filter((r) => r.nomor && r.judul);
+      if (valid.length === 0) return 0;
+      const added: ProdukHukum[] = valid.map((r) => ({
+        _id: r._id || generateObjectId("hukum"),
+        kategori: (r.kategori as ProdukHukum["kategori"]) || "Peraturan Desa",
+        nomor: r.nomor,
+        judul: r.judul,
+        tahun: r.tahun || "2026",
+        ringkasan: r.ringkasan && r.ringkasan !== "-" ? r.ringkasan : undefined,
+        createdAt: now,
+        updatedAt: now,
+      }));
+      setHukumList((prev) => {
+        const existingIds = new Set(prev.map((h) => h._id));
+        return [...added.filter((a) => !existingIds.has(a._id)), ...prev];
+      });
+      return valid.length;
+    }
+
+    if (collectionName === "lembaga_desa") {
+      const valid = rows.filter((r) => r.nama && r.ketua);
+      if (valid.length === 0) return 0;
+      const added: LembagaDesa[] = valid.map((r) => ({
+        _id: r._id || generateObjectId("lembaga"),
+        slug: r.slug || toSlug(r.nama),
+        nama: r.nama,
+        kepanjangan: r.kepanjangan || r.nama,
+        ketua: r.ketua,
+        sekretaris: r.sekretaris || "-",
+        bendahara: r.bendahara || "-",
+        jumlahAnggota: Number(r.jumlahAnggota) || 10,
+        tahunBerdiri: r.tahunBerdiri || "2020",
+        alamatSekretariat: r.alamatSekretariat || "Balai Desa",
+        deskripsi: `${r.nama} (${r.kepanjangan || r.nama}) merupakan lembaga mitra desa.`,
+        tugasPokok: ["Membantu pelaksanaan program pemberdayaan warga desa"],
+        programKerja: ["Rapat koordinasi rutin bersama pemerintah desa"],
+        createdAt: now,
+        updatedAt: now,
+      }));
+      setLembagaList((prev) => {
+        const existingIds = new Set(prev.map((l) => l._id));
+        return [...prev, ...added.filter((a) => !existingIds.has(a._id))];
+      });
+      return valid.length;
+    }
+
+    if (collectionName === "anggaran_desa") {
+      setAnggaranList((prev) =>
+        prev.map((a) => {
+          const match = rows.find((r) => r._id === a._id || r.title === a.title);
+          if (match) {
+            return {
+              ...a,
+              nominal: match.nominal || a.nominal,
+              desc: match.desc || a.desc,
+              updatedAt: now,
+            };
+          }
+          return a;
+        })
+      );
+      return rows.length;
+    }
+
+    if (collectionName === "pengajuan_surat") {
+      const valid = rows.filter((r) => (r.pemohonNama || r.nama) && r.jenisSurat);
+      if (valid.length === 0) return 0;
+      const added: PengajuanSurat[] = valid.map((r) => ({
+        _id: r._id || generateObjectId("surat"),
+        nomorTiket: r.nomorTiket || `SRT-2026-${Math.floor(100 + Math.random() * 900)}`,
+        pemohon: {
+          nama: r.pemohonNama || r.nama,
+          nik: r.pemohonNik || r.nik || "-",
+        },
+        kodeSurat: r.kodeSurat || "SKD",
+        jenisSurat: r.jenisSurat,
+        kategoriSurat: "Kependudukan",
+        keperluan: r.keperluan || "Keperluan Administrasi",
+        dataTambahan: { sumber: "Impor CSV" },
+        dokumenSyarat: [],
+        tanggal: r.tanggal || formatTodayId(),
+        tahap: 1,
+        riwayatTahap: [{ tahap: 1, label: TAHAP_LABELS[1], oleh: "Impor CSV", waktu: now }],
+        createdAt: now,
+        updatedAt: now,
+      }));
+      setSuratList((prev) => {
+        const existingIds = new Set(prev.map((s) => s._id));
+        return [...added.filter((a) => !existingIds.has(a._id)), ...prev];
+      });
+      return valid.length;
+    }
+
+    if (collectionName === "pengaturan_desa" && rows[0]) {
+      const r = rows[0];
+      updateDesaSettings({
+        namaDesa: r.namaDesa || desaSettings.namaDesa,
+        kecamatan: r.kecamatan || desaSettings.kecamatan,
+        kabupaten: r.kabupaten || desaSettings.kabupaten,
+        noWa: r.noWa || desaSettings.noWa,
+        noHotlineDisplay: r.noHotlineDisplay || desaSettings.noHotlineDisplay,
+        alamatKantor: r.alamatKantor || desaSettings.alamatKantor,
+        namaKades: r.namaKades || desaSettings.namaKades,
+        skorIdm: r.skorIdm ? Number(r.skorIdm) : desaSettings.skorIdm,
+        skorSdgs: r.skorSdgs ? Number(r.skorSdgs) : desaSettings.skorSdgs,
+      });
+      return 1;
+    }
+
+    return 0;
+  };
+
   const getNoSqlCollections = () => ({
     pengaturan_desa: [desaSettings],
     pengajuan_surat: suratList,
@@ -432,6 +670,7 @@ export const DesaDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         updateAnggaran,
         updateDesaSettings,
         resetDesaSettings,
+        importCsvCollection,
         getNoSqlCollections,
       }}
     >

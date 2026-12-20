@@ -5,17 +5,17 @@ export default {
     extend: {
       colors: {
         desa: {
-          orange: "#C2410C",       // Terracotta / Oranye Hangat (nyaman di mata, tidak silau)
-          orangeBright: "#EA580C", // Oranye Aksi Utama
-          orangeSoft: "#FFF7ED",   // Aksen Latar Sangat Lembut
-          blueLight: "#F0F5FA",    // Biru Abu Muda (tenang, sangat nyaman dibaca)
-          blueSky: "#DCE6F2",      // Garis pembatas lembut
-          blue: "#1E40AF",         // Biru Tenang (tautan & data utama)
-          blueDeep: "#1E3A8A",     // Biru Tua Elegan
+          orange: "#B4690E",       // Emas Hangat / Sovereign Gold-Amber
+          orangeBright: "#D97706", // Amber Hover Cerah
+          orangeSoft: "#FEF7E6",   // Krem Emas Lembut
+          blueLight: "#EDF5F2",    // Hijau Sage Muda (tenang & bersih)
+          blueSky: "#C5DFD5",      // Garis pembatas sage lembut
+          blue: "#0F6E56",         // Hijau Zamrud Nusantara (warna utama)
+          blueDeep: "#0A4F3E",     // Hijau Zamrud Gelap (hover utama)
           white: "#FFFFFF",        // Putih Bersih
-          canvas: "#F8FAFC",       // Latar Belakang Utama
-          dark: "#0F172A",         // Biru Gelap (teks utama)
-          gold: "#B45309",         // Emas Tua (tombol login warga)
+          canvas: "#F5F7F6",       // Latar Belakang Utama
+          dark: "#0E2233",         // Biru Navy Gelap (teks utama)
+          gold: "#B4690E",         // Emas Tua
         },
       },
       fontFamily: {

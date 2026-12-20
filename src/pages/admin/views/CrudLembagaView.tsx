@@ -2,10 +2,12 @@ import React, { useState } from "react";
 import { useDesaData } from "../../../context/DesaDataContext";
 import { LembagaDesa } from "../../../types/desa";
 import { ExportButtons } from "../../../components/ui/ExportButtons";
+import { AddIconButton, AdminModal } from "../../../components/ui/AdminModal";
 
 export const CrudLembagaView: React.FC = () => {
-  const { lembagaList, tambahLembaga, editLembaga, hapusLembaga } = useDesaData();
+  const { lembagaList, tambahLembaga, editLembaga, hapusLembaga, importCsvCollection } = useDesaData();
 
+  const [modalOpen, setModalOpen] = useState(false);
   const [editLembagaId, setEditLembagaId] = useState<string | null>(null);
   const [namaLembaga, setNamaLembaga] = useState("");
   const [kepanjangan, setKepanjangan] = useState("");
@@ -34,6 +36,11 @@ export const CrudLembagaView: React.FC = () => {
     setProgramText("");
   };
 
+  const openAddModal = () => {
+    resetForm();
+    setModalOpen(true);
+  };
+
   const handleEdit = (l: LembagaDesa) => {
     setEditLembagaId(l._id);
     setNamaLembaga(l.nama);
@@ -47,6 +54,7 @@ export const CrudLembagaView: React.FC = () => {
     setDeskripsi(l.deskripsi);
     setTugasText(l.tugasPokok.join("\n"));
     setProgramText(l.programKerja.join("\n"));
+    setModalOpen(true);
   };
 
   const handleSaveLembaga = (e: React.FormEvent) => {
@@ -73,6 +81,7 @@ export const CrudLembagaView: React.FC = () => {
     } else {
       tambahLembaga(payload);
     }
+    setModalOpen(false);
     resetForm();
   };
 
@@ -91,71 +100,86 @@ export const CrudLembagaView: React.FC = () => {
   }));
 
   return (
-    <div className="grid lg:grid-cols-3 gap-6">
-      <form onSubmit={handleSaveLembaga} className="bg-desa-white p-6 rounded-card border border-slate-200 space-y-2.5 h-fit">
-        <div className="flex justify-between items-center">
-          <h3 className="font-heading text-xl font-bold text-desa-dark">
-            {editLembagaId ? "Edit Lembaga Desa" : "Tambah Lembaga Desa"}
-          </h3>
-          {editLembagaId && (
-            <button type="button" onClick={resetForm} className="text-xs text-slate-500 underline">
+    <div className="bg-white p-5 rounded-lg border border-slate-200 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="font-semibold text-base text-desa-dark">
+          Daftar Lembaga Desa ({lembagaList.length})
+        </h3>
+        <div className="flex flex-wrap items-center gap-2">
+          <ExportButtons
+            collectionName="lembaga_desa"
+            csvRows={csvRows}
+            onImportRows={(rows) => importCsvCollection("lembaga_desa", rows)}
+          />
+          <AddIconButton onClick={openAddModal} title="Tambah Lembaga Desa" />
+        </div>
+      </div>
+
+      <AdminModal
+        open={modalOpen}
+        title={editLembagaId ? "Edit Lembaga Desa" : "Tambah Lembaga Desa"}
+        onClose={() => {
+          setModalOpen(false);
+          resetForm();
+        }}
+      >
+        <form onSubmit={handleSaveLembaga} className="space-y-2.5">
+          <input value={namaLembaga} onChange={(e) => setNamaLembaga(e.target.value)} placeholder="Singkatan (mis: BPD / PKK)" className="w-full p-2.5 border border-slate-300 rounded-md text-sm" required />
+          <input value={kepanjangan} onChange={(e) => setKepanjangan(e.target.value)} placeholder="Kepanjangan Lembaga" className="w-full p-2.5 border border-slate-300 rounded-md text-sm" required />
+          <input value={ketua} onChange={(e) => setKetua(e.target.value)} placeholder="Nama Ketua" className="w-full p-2.5 border border-slate-300 rounded-md text-sm" required />
+          <div className="grid grid-cols-2 gap-2">
+            <input value={sekretaris} onChange={(e) => setSekretaris(e.target.value)} placeholder="Sekretaris" className="w-full p-2.5 border border-slate-300 rounded-md text-sm" />
+            <input value={bendahara} onChange={(e) => setBendahara(e.target.value)} placeholder="Bendahara" className="w-full p-2.5 border border-slate-300 rounded-md text-sm" />
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <input type="number" value={jumlahAnggota} onChange={(e) => setJumlahAnggota(e.target.value)} placeholder="Jml Anggota" className="w-full p-2.5 border border-slate-300 rounded-md text-sm" />
+            <input value={tahunBerdiri} onChange={(e) => setTahunBerdiri(e.target.value)} placeholder="Thn Berdiri" className="w-full p-2.5 border border-slate-300 rounded-md text-sm" />
+          </div>
+          <input value={alamatSekretariat} onChange={(e) => setAlamatSekretariat(e.target.value)} placeholder="Lokasi Sekretariat" className="w-full p-2.5 border border-slate-300 rounded-md text-sm" />
+          <textarea value={deskripsi} onChange={(e) => setDeskripsi(e.target.value)} rows={2} placeholder="Deskripsi profil lembaga..." className="w-full p-2.5 border border-slate-300 rounded-md text-sm" />
+          <textarea value={tugasText} onChange={(e) => setTugasText(e.target.value)} rows={2} placeholder="Tugas pokok (1 baris per poin)" className="w-full p-2.5 border border-slate-300 rounded-md text-sm" />
+          <textarea value={programText} onChange={(e) => setProgramText(e.target.value)} rows={2} placeholder="Program kerja (1 baris per poin)" className="w-full p-2.5 border border-slate-300 rounded-md text-sm" />
+
+          <div className="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() => {
+                setModalOpen(false);
+                resetForm();
+              }}
+              className="px-4 py-2 rounded-md border border-slate-300 text-xs font-semibold text-slate-600"
+            >
               Batal
             </button>
-          )}
-        </div>
+            <button type="submit" className="bg-desa-orange hover:bg-desa-orangeBright text-white px-4 py-2 rounded-md text-xs font-semibold">
+              {editLembagaId ? "Update Lembaga" : "Simpan Lembaga"}
+            </button>
+          </div>
+        </form>
+      </AdminModal>
 
-        <input value={namaLembaga} onChange={(e) => setNamaLembaga(e.target.value)} placeholder="Singkatan (mis: BPD / PKK)" className="w-full p-2.5 border rounded-lg text-sm" required />
-        <input value={kepanjangan} onChange={(e) => setKepanjangan(e.target.value)} placeholder="Kepanjangan Lembaga" className="w-full p-2.5 border rounded-lg text-sm" required />
-        <input value={ketua} onChange={(e) => setKetua(e.target.value)} placeholder="Nama Ketua" className="w-full p-2.5 border rounded-lg text-sm" required />
-        <div className="grid grid-cols-2 gap-2">
-          <input value={sekretaris} onChange={(e) => setSekretaris(e.target.value)} placeholder="Sekretaris" className="w-full p-2.5 border rounded-lg text-sm" />
-          <input value={bendahara} onChange={(e) => setBendahara(e.target.value)} placeholder="Bendahara" className="w-full p-2.5 border rounded-lg text-sm" />
-        </div>
-        <div className="grid grid-cols-2 gap-2">
-          <input type="number" value={jumlahAnggota} onChange={(e) => setJumlahAnggota(e.target.value)} placeholder="Jml Anggota" className="w-full p-2.5 border rounded-lg text-sm" />
-          <input value={tahunBerdiri} onChange={(e) => setTahunBerdiri(e.target.value)} placeholder="Thn Berdiri" className="w-full p-2.5 border rounded-lg text-sm" />
-        </div>
-        <input value={alamatSekretariat} onChange={(e) => setAlamatSekretariat(e.target.value)} placeholder="Lokasi Sekretariat" className="w-full p-2.5 border rounded-lg text-sm" />
-        <textarea value={deskripsi} onChange={(e) => setDeskripsi(e.target.value)} rows={2} placeholder="Deskripsi profil lembaga..." className="w-full p-2.5 border rounded-lg text-sm" />
-        <textarea value={tugasText} onChange={(e) => setTugasText(e.target.value)} rows={2} placeholder="Tugas pokok (1 baris per poin)" className="w-full p-2.5 border rounded-lg text-sm" />
-        <textarea value={programText} onChange={(e) => setProgramText(e.target.value)} rows={2} placeholder="Program kerja (1 baris per poin)" className="w-full p-2.5 border rounded-lg text-sm" />
-
-        <button type="submit" className="w-full bg-desa-orange text-white px-4 py-2.5 rounded-card text-sm font-semibold">
-          {editLembagaId ? "Update Lembaga" : "+ Tambah Lembaga"}
-        </button>
-      </form>
-
-      <div className="lg:col-span-2 bg-desa-white p-6 rounded-card border border-slate-200 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="font-heading text-xl font-bold text-desa-dark">
-            Daftar Lembaga Desa ({lembagaList.length})
-          </h3>
-          <ExportButtons collectionName="lembaga_desa" documents={lembagaList} csvRows={csvRows} />
-        </div>
-
-        <div className="divide-y divide-slate-200">
-          {lembagaList.map((l) => (
-            <div key={l._id} className="py-3 flex justify-between items-start gap-4 text-sm">
-              <div className="space-y-0.5">
-                <p className="font-bold text-desa-dark">
-                  {l.nama} <span className="font-normal text-slate-500">({l.kepanjangan})</span>
-                </p>
-                <p className="text-xs text-slate-600">
-                  Ketua: {l.ketua} • Anggota: {l.jumlahAnggota} • Berdiri: {l.tahunBerdiri}
-                </p>
-                <p className="text-xs text-slate-500">{l.alamatSekretariat}</p>
-              </div>
-              <div className="space-x-2 whitespace-nowrap">
-                <button onClick={() => handleEdit(l)} className="text-desa-blue text-xs font-semibold hover:underline">
-                  Edit
-                </button>
-                <button onClick={() => hapusLembaga(l._id)} className="text-red-600 text-xs font-semibold hover:underline">
-                  Hapus
-                </button>
-              </div>
+      <div className="divide-y divide-slate-200">
+        {lembagaList.map((l) => (
+          <div key={l._id} className="py-3 flex justify-between items-start gap-4 text-sm">
+            <div className="space-y-0.5 min-w-0">
+              <p className="font-semibold text-desa-dark">
+                {l.nama} <span className="font-normal text-slate-500">({l.kepanjangan})</span>
+              </p>
+              <p className="text-xs text-slate-600">
+                Ketua: {l.ketua} • Anggota: {l.jumlahAnggota} • Berdiri: {l.tahunBerdiri}
+              </p>
+              <p className="text-xs text-slate-500">{l.alamatSekretariat}</p>
             </div>
-          ))}
-        </div>
+            <div className="space-x-2 whitespace-nowrap">
+              <button onClick={() => handleEdit(l)} className="text-desa-blue text-xs font-semibold hover:underline">
+                Edit
+              </button>
+              <button onClick={() => hapusLembaga(l._id)} className="text-red-600 text-xs font-semibold hover:underline">
+                Hapus
+              </button>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

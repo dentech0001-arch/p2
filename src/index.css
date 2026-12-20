@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 body {
-  background-color: #F8FAFC;
-  color: #0F172A;
+  background-color: #F5F7F6;
+  color: #0E2233;
   font-family: "Public Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
 }

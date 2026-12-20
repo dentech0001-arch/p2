@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useDesaData } from "../../context/DesaDataContext";
@@ -39,7 +39,7 @@ export const CmsPermissionGuard: React.FC<{
           to={STAFF_DASHBOARD_PATH}
           className="inline-block bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-md"
         >
-          Kembali ke Ringkasan
+          Kembali ke Profil Saya
         </Link>
       </div>
     );
@@ -61,6 +61,7 @@ export const AdminDashboardShell: React.FC = () => {
   } = useDesaData();
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   if (!session || session.role === "warga" || !session.staff) {
     return <Navigate to={STAFF_LOGIN_PATH} replace />;
@@ -89,16 +90,97 @@ export const AdminDashboardShell: React.FC = () => {
       const slug = CMS_MENU_META[key].slug;
       const target = slug ? `${STAFF_DASHBOARD_PATH}/${slug}` : STAFF_DASHBOARD_PATH;
       return pathname === target;
-    }) || "ringkasan";
+    }) || "profil";
 
   const handleLogout = () => {
+    setMobileNavOpen(false);
     logout();
     navigate(STAFF_LOGIN_PATH);
   };
 
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col lg:flex-row">
-      <aside className="lg:w-60 bg-slate-900 text-slate-200 flex flex-col justify-between shrink-0">
+      {/* Top Navbar khusus Mode Android / Mobile (< lg) */}
+      <header className="lg:hidden sticky top-0 z-40 bg-[#0F2437] text-white border-b border-white/10">
+        <div className="px-4 h-14 flex items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <DesaLogo variant="light" size="sm" />
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <span className={`text-[11px] font-semibold px-2 py-0.5 rounded ${roleConfig.badgeClass}`}>
+              {roleConfig.label}
+            </span>
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen((v) => !v)}
+              aria-label="Menu Admin"
+              className="px-2.5 py-1.5 rounded-md border border-slate-700 bg-slate-800 text-xs font-semibold text-white flex items-center gap-1.5"
+            >
+              <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4" aria-hidden="true">
+                {mobileNavOpen ? (
+                  <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                ) : (
+                  <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                )}
+              </svg>
+              <span>{mobileNavOpen ? "Tutup" : "Menu"}</span>
+            </button>
+          </div>
+        </div>
+
+        {mobileNavOpen && (
+          <div className="bg-slate-900 border-t border-slate-800 px-3 py-3 space-y-1 max-h-[75vh] overflow-y-auto">
+            {roleConfig.permissions.map((key) => {
+              const meta = CMS_MENU_META[key];
+              const to = meta.slug ? `${STAFF_DASHBOARD_PATH}/${meta.slug}` : STAFF_DASHBOARD_PATH;
+              const badge = badgeCounts[key];
+              return (
+                <NavLink
+                  key={key}
+                  to={to}
+                  end={key === "profil"}
+                  onClick={() => setMobileNavOpen(false)}
+                  className={({ isActive }) =>
+                    `w-full flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition ${
+                      isActive
+                        ? "bg-white/10 text-white font-semibold border-l-2 border-desa-orange"
+                        : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                    }`
+                  }
+                >
+                  <span>{meta.label}</span>
+                  {typeof badge === "number" && (
+                    <span className="text-[11px] bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded font-mono">
+                      {badge}
+                    </span>
+                  )}
+                </NavLink>
+              );
+            })}
+
+            <div className="pt-2 mt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+              <Link
+                to="/"
+                onClick={() => setMobileNavOpen(false)}
+                className="px-3 py-1.5 rounded-md text-xs text-slate-300 hover:bg-slate-800"
+              >
+                Website Publik
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="px-3 py-1.5 rounded-md text-xs font-semibold bg-red-600 text-white"
+              >
+                Keluar (Logout)
+              </button>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* Sidebar Kiri khusus Desktop (lg ke atas) */}
+      <aside className="hidden lg:flex lg:w-60 bg-[#0F2437] text-slate-200 flex-col justify-between shrink-0">
         <div>
           <div className="p-4 border-b border-slate-800 space-y-2.5">
             <DesaLogo variant="light" size="sm" />
@@ -119,7 +201,7 @@ export const AdminDashboardShell: React.FC = () => {
                 <NavLink
                   key={key}
                   to={to}
-                  end={key === "ringkasan"}
+                  end={key === "profil"}
                   className={({ isActive }) =>
                     `w-full flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition ${
                       isActive
@@ -157,21 +239,21 @@ export const AdminDashboardShell: React.FC = () => {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="bg-white border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <header className="bg-white border-b border-slate-200 px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-semibold text-lg text-desa-dark">
+            <h2 className="font-semibold text-base sm:text-lg text-desa-dark">
               {CMS_MENU_META[activeMenu].label}
             </h2>
             <p className="text-xs text-slate-500">
               {session.staff.jabatan} • NIP {session.staff.nip}
             </p>
           </div>
-          <span className={`text-xs font-semibold px-2.5 py-1 rounded ${roleConfig.badgeClass}`}>
+          <span className={`hidden sm:inline-block text-xs font-semibold px-2.5 py-1 rounded ${roleConfig.badgeClass}`}>
             {roleConfig.label}
           </span>
         </header>
 
-        <main className="p-5 max-w-7xl w-full mx-auto space-y-5">
+        <main className="p-4 sm:p-5 max-w-7xl w-full mx-auto space-y-5">
           <Outlet />
         </main>
       </div>

@@ -13,7 +13,7 @@ export const StatistikKependudukan: React.FC = () => {
   const totalJiwa = rows.reduce((acc, r) => acc + r.jumlah, 0);
   const maxJumlah = Math.max(...rows.map((r) => r.jumlah), 1);
 
-  const segmentColors = ["#1E40AF", "#EA580C", "#3B82F6", "#F97316", "#1E3A8A"];
+  const segmentColors = ["#0F6E56", "#B4690E", "#1E4B6E", "#D97706", "#0A4F3E"];
 
   const radius = 78;
   const circumference = 2 * Math.PI * radius;

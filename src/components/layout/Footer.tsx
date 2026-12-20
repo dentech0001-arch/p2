@@ -22,8 +22,8 @@ export const Footer: React.FC = () => {
   }
 
   return (
-    <footer className="bg-slate-900 text-slate-300 pt-12 pb-7 px-4 sm:px-6 mt-16 border-t-4 border-desa-orange">
-      <div className="max-w-6xl mx-auto space-y-10">
+    <footer className="bg-[#0F2437] text-slate-300 pt-11 pb-7 px-4 sm:px-6 mt-14 border-t-2 border-desa-blue">
+      <div className="max-w-6xl mx-auto space-y-8">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
           <div className="space-y-3 lg:col-span-1">
             <DesaLogo variant="light" />
@@ -36,37 +36,37 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="font-heading font-bold text-sm text-white">Pemerintahan</h3>
+            <h3 className="font-heading font-semibold text-sm text-white">Pemerintahan</h3>
             <ul className="space-y-1.5 text-xs text-slate-400">
-              <li><Link to="/profil" className="hover:text-white transition">Profil & Sejarah Desa</Link></li>
+              <li><Link to="/profil" className="hover:text-white transition">Profil & Lembaga Desa</Link></li>
               <li><Link to="/data" className="hover:text-white transition">Data Demografi & APBDes</Link></li>
               <li><Link to="/layanan" className="hover:text-white transition">Produk Hukum (JDIH)</Link></li>
-              <li><Link to="/berita" className="hover:text-white transition">Berita & Pengumuman</Link></li>
+              <li><Link to="/berita" className="hover:text-white transition">Berita & Dokumentasi</Link></li>
             </ul>
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="font-heading font-bold text-sm text-white">Layanan Warga</h3>
+            <h3 className="font-heading font-semibold text-sm text-white">Layanan Publik</h3>
             <ul className="space-y-1.5 text-xs text-slate-400">
-              <li><Link to="/login" className="hover:text-white transition">Pengajuan Surat Online</Link></li>
-              <li><Link to="/layanan" className="hover:text-white transition">Cek Syarat Administrasi</Link></li>
-              <li><Link to="/potensi" className="hover:text-white transition">Lapak UMKM Desa</Link></li>
+              <li><Link to="/login" className="hover:text-white transition">Portal Layanan Warga</Link></li>
+              <li><Link to="/layanan" className="hover:text-white transition">Panduan Syarat Surat</Link></li>
+              <li><Link to="/potensi" className="hover:text-white transition">Potensi & Lapak UMKM</Link></li>
               <li><Link to="/admin" className="hover:text-white transition">Portal Perangkat Desa</Link></li>
             </ul>
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="font-heading font-bold text-sm text-white">Jam Pelayanan</h3>
+            <h3 className="font-heading font-semibold text-sm text-white">Kontak & Jam Layanan</h3>
             <div className="text-xs text-slate-400 space-y-1.5">
               <p>{desaSettings.jamPelayanan}</p>
-              <p>Jumat: <span className="text-slate-200 font-medium">{desaSettings.jamJumat}</span></p>
-              <p>Hotline WA: <span className="text-amber-300 font-medium">{desaSettings.noHotlineDisplay}</span></p>
+              <p>Jumat: <span className="text-slate-200">{desaSettings.jamJumat}</span></p>
+              <p>Hotline: <span className="text-white font-medium">{desaSettings.noHotlineDisplay}</span></p>
             </div>
           </div>
         </div>
 
-        <div className="pt-6 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} Pemerintah {desaSettings.namaDesa}. Seluruh hak cipta dilindungi.</p>
+        <div className="pt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+          <p>© {new Date().getFullYear()} Pemerintah {desaSettings.namaDesa}.</p>
           <p className="text-slate-500">{desaSettings.kecamatan} • {desaSettings.kabupaten}</p>
         </div>
       </div>

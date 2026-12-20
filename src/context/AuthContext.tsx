@@ -1,12 +1,11 @@
 import React, { createContext, useContext, useState } from "react";
-import { AuthSession, UserRole } from "../types/desa";
+import { AuthSession } from "../types/desa";
 import { demoWargaUsers, demoStaffUsers } from "../data/mockData";
 
 interface AuthContextType {
   session: AuthSession | null;
   loginWarga: (nik: string, pin: string) => { ok: boolean; message?: string };
   loginStaff: (username: string, password: string) => { ok: boolean; message?: string };
-  quickLogin: (role: UserRole) => void;
   logout: () => void;
 }
 
@@ -37,7 +36,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!found) {
       return {
         ok: false,
-        message: "NIK atau PIN salah. Demo Warga: NIK 3204123456780001 | PIN 123456",
+        message: "NIK atau PIN tidak sesuai. Silakan periksa kembali atau hubungi kantor desa.",
       };
     }
     saveSession({ role: "warga", warga: found.profile });
@@ -53,28 +52,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!found) {
       return {
         ok: false,
-        message: "Username atau kata sandi perangkat desa tidak valid.",
+        message: "Username atau kata sandi tidak sesuai.",
       };
     }
     saveSession({ role: found.profile.role, staff: found.profile });
     return { ok: true };
   };
 
-  const quickLogin = (role: UserRole) => {
-    if (role === "warga") {
-      saveSession({ role: "warga", warga: demoWargaUsers[0].profile });
-      return;
-    }
-    const staffUser = demoStaffUsers.find((s) => s.profile.role === role);
-    if (staffUser) {
-      saveSession({ role: staffUser.profile.role, staff: staffUser.profile });
-    }
-  };
-
   const logout = () => saveSession(null);
 
   return (
-    <AuthContext.Provider value={{ session, loginWarga, loginStaff, quickLogin, logout }}>
+    <AuthContext.Provider value={{ session, loginWarga, loginStaff, logout }}>
       {children}
     </AuthContext.Provider>
   );

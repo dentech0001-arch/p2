@@ -21,7 +21,7 @@ const DUSUN_DATA: WilayahDusun[] = [
     potensi: "Sentra Padi Organik & Kuliner UMKM",
     fasilitas: ["Balai Desa & Kantor Pelayanan", "Puskesmas Pembantu", "2 SD Negeri", "Pasar Desa"],
     koordinatLabel: "Sektor Utara",
-    color: "#1E40AF",
+    color: "#0F6E56",
   },
   {
     id: "dusun-2",
@@ -31,7 +31,7 @@ const DUSUN_DATA: WilayahDusun[] = [
     potensi: "Sentra Perdagangan & Kerajinan Bambu",
     fasilitas: ["Gerai BUMDes & KOPDes", "1 SMP Negeri & 1 SD", "4 Posyandu", "Lapangan Olahraga"],
     koordinatLabel: "Sektor Tengah",
-    color: "#C2410C",
+    color: "#B4690E",
   },
   {
     id: "dusun-3",
@@ -41,7 +41,7 @@ const DUSUN_DATA: WilayahDusun[] = [
     potensi: "Perkebunan Madu Hutan & Agro-Wisata",
     fasilitas: ["Sentra Tani Hutan", "1 SD & 2 PAUD", "4 Posyandu", "Embung Irigasi Desa"],
     koordinatLabel: "Sektor Selatan",
-    color: "#0F766E",
+    color: "#0F2437",
   },
 ];
 
@@ -100,18 +100,18 @@ export const PetaDesaSection: React.FC = () => {
               <g onClick={() => setSelectedId("dusun-1")} className="cursor-pointer">
                 <path
                   d="M24,24 L310,24 L290,155 L24,155 Z"
-                  fill={selectedId === "dusun-1" ? "#DBEAFE" : "#EFF6FF"}
-                  stroke={selectedId === "dusun-1" ? "#1E40AF" : "#93C5FD"}
+                  fill={selectedId === "dusun-1" ? "#D5ECE3" : "#EDF5F2"}
+                  stroke={selectedId === "dusun-1" ? "#0F6E56" : "#86C2AE"}
                   strokeWidth={selectedId === "dusun-1" ? 3 : 1.5}
                 />
-                <text x="50" y="62" fill="#1E3A8A" fontSize="14" fontWeight="700">
+                <text x="50" y="62" fill="#0A4F3E" fontSize="14" fontWeight="700">
                   Dusun I Sukamaju
                 </text>
                 <text x="50" y="82" fill="#475569" fontSize="11">
                   RW 01–04 • Balai Desa & Pasar
                 </text>
-                <circle cx="195" cy="118" r="7" fill="#1E40AF" />
-                <text x="208" y="122" fill="#0F172A" fontSize="10" fontWeight="600">
+                <circle cx="195" cy="118" r="7" fill="#0F6E56" />
+                <text x="208" y="122" fill="#0E2233" fontSize="10" fontWeight="600">
                   Balai Desa
                 </text>
               </g>
@@ -120,18 +120,18 @@ export const PetaDesaSection: React.FC = () => {
               <g onClick={() => setSelectedId("dusun-2")} className="cursor-pointer">
                 <path
                   d="M318,24 L576,24 L576,210 L300,210 L298,155 Z"
-                  fill={selectedId === "dusun-2" ? "#FFEDD5" : "#FFF7ED"}
-                  stroke={selectedId === "dusun-2" ? "#C2410C" : "#FDBA74"}
+                  fill={selectedId === "dusun-2" ? "#FDECC8" : "#FEF7E6"}
+                  stroke={selectedId === "dusun-2" ? "#B4690E" : "#E5B769"}
                   strokeWidth={selectedId === "dusun-2" ? 3 : 1.5}
                 />
-                <text x="345" y="70" fill="#9A3412" fontSize="14" fontWeight="700">
+                <text x="345" y="70" fill="#8A4F09" fontSize="14" fontWeight="700">
                   Dusun II Mekarsari
                 </text>
                 <text x="345" y="90" fill="#475569" fontSize="11">
                   RW 05–08 • Sentra UMKM & BUMDes
                 </text>
-                <circle cx="435" cy="140" r="7" fill="#C2410C" />
-                <text x="448" y="144" fill="#0F172A" fontSize="10" fontWeight="600">
+                <circle cx="435" cy="140" r="7" fill="#B4690E" />
+                <text x="448" y="144" fill="#0E2233" fontSize="10" fontWeight="600">
                   Gerai BUMDes
                 </text>
               </g>
@@ -140,18 +140,18 @@ export const PetaDesaSection: React.FC = () => {
               <g onClick={() => setSelectedId("dusun-3")} className="cursor-pointer">
                 <path
                   d="M24,163 L292,163 L295,218 L576,218 L576,296 L24,296 Z"
-                  fill={selectedId === "dusun-3" ? "#CCFBF1" : "#F0FDFA"}
-                  stroke={selectedId === "dusun-3" ? "#0F766E" : "#5EEAD4"}
+                  fill={selectedId === "dusun-3" ? "#DCE7F2" : "#EFF4F9"}
+                  stroke={selectedId === "dusun-3" ? "#0F2437" : "#94B0C7"}
                   strokeWidth={selectedId === "dusun-3" ? 3 : 1.5}
                 />
-                <text x="50" y="232" fill="#115E59" fontSize="14" fontWeight="700">
+                <text x="50" y="232" fill="#0F2437" fontSize="14" fontWeight="700">
                   Dusun III Harapan
                 </text>
                 <text x="50" y="252" fill="#475569" fontSize="11">
                   RW 09–12 • Agro-Wisata & Perkebunan
                 </text>
-                <circle cx="385" cy="256" r="7" fill="#0F766E" />
-                <text x="398" y="260" fill="#0F172A" fontSize="10" fontWeight="600">
+                <circle cx="385" cy="256" r="7" fill="#0F2437" />
+                <text x="398" y="260" fill="#0E2233" fontSize="10" fontWeight="600">
                   Embung & Agro-Wisata
                 </text>
               </g>

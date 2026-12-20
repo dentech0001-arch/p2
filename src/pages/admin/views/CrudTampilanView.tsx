@@ -5,7 +5,7 @@ import { DesaLogo } from "../../../components/brand/DesaLogo";
 import { DesaSettings } from "../../../types/desa";
 
 export const CrudTampilanView: React.FC = () => {
-  const { desaSettings, updateDesaSettings, resetDesaSettings } = useDesaData();
+  const { desaSettings, updateDesaSettings, resetDesaSettings, importCsvCollection } = useDesaData();
   const [form, setForm] = useState<DesaSettings>(desaSettings);
   const [misiText, setMisiText] = useState(desaSettings.misiDesa.join("\n"));
   const [savedNotice, setSavedNotice] = useState(false);
@@ -77,7 +77,11 @@ export const CrudTampilanView: React.FC = () => {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <ExportButtons collectionName="pengaturan_desa" documents={[desaSettings]} csvRows={csvRows} />
+          <ExportButtons
+            collectionName="pengaturan_desa"
+            csvRows={csvRows}
+            onImportRows={(rows) => importCsvCollection("pengaturan_desa", rows)}
+          />
           <button
             type="button"
             onClick={() => {

@@ -17,7 +17,7 @@ import { LoginPage } from "./pages/login";
 import { PortalWargaPage } from "./pages/portal";
 import { StaffLoginPage } from "./pages/staff/StaffLoginPage";
 import { AdminDashboardShell, CmsPermissionGuard } from "./pages/admin/AdminLayout";
-import { CmsRingkasanView } from "./pages/admin/views/CmsRingkasanView";
+import { AdminProfilView } from "./pages/admin/views/AdminProfilView";
 import { CrudTampilanView } from "./pages/admin/views/CrudTampilanView";
 import { CrudSuratView } from "./pages/admin/views/CrudSuratView";
 import { CrudPendudukView } from "./pages/admin/views/CrudPendudukView";
@@ -28,7 +28,6 @@ import { CrudUmkmView } from "./pages/admin/views/CrudUmkmView";
 import { CrudHukumView } from "./pages/admin/views/CrudHukumView";
 import { CrudLembagaView } from "./pages/admin/views/CrudLembagaView";
 import { CrudAnggaranView } from "./pages/admin/views/CrudAnggaranView";
-import { ExportDataView } from "./pages/admin/views/ExportDataView";
 
 const RouteEffects: React.FC = () => {
   const { pathname, hash } = useLocation();
@@ -53,7 +52,7 @@ const RouteEffects: React.FC = () => {
 };
 
 const PublicLayout: React.FC = () => (
-  <div className="min-h-screen bg-slate-50 font-sans text-desa-dark flex flex-col">
+  <div className="min-h-screen bg-[#F5F7F6] font-sans text-desa-dark flex flex-col">
     <Navbar />
     <main className="flex-1">
       <Outlet />
@@ -87,7 +86,7 @@ export function App() {
             {/* Satu Portal Login & CMS Perangkat Desa (Hak Akses Otomatis Sesuai Akun) */}
             <Route path="/admin" element={<StaffLoginPage />} />
             <Route path="/admin/dashboard" element={<AdminDashboardShell />}>
-              <Route index element={<CmsRingkasanView />} />
+              <Route index element={<AdminProfilView />} />
               <Route
                 path="tampilan"
                 element={
@@ -165,14 +164,6 @@ export function App() {
                 element={
                   <CmsPermissionGuard menu="anggaran">
                     <CrudAnggaranView />
-                  </CmsPermissionGuard>
-                }
-              />
-              <Route
-                path="ekspor"
-                element={
-                  <CmsPermissionGuard menu="ekspor">
-                    <ExportDataView />
                   </CmsPermissionGuard>
                 }
               />
