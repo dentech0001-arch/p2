@@ -10,7 +10,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({ title, subtitle, badge }
   return (
     <div className="bg-gradient-to-r from-desa-blueLight to-white p-6 rounded-lg border border-desa-blueSky border-l-4 border-l-desa-blue space-y-1.5">
       {badge && (
-        <p className="text-[11px] font-bold uppercase tracking-wider text-desa-orange">
+        <p className="text-caption font-bold uppercase tracking-wider text-desa-orange">
           {badge}
         </p>
       )}

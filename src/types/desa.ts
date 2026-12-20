@@ -88,8 +88,11 @@ export interface DokumenSyaratSurat {
   terpenuhi: boolean;
 }
 
+export type TahapSurat = 1 | 2 | 3 | 4 | "perbaikan" | "ditolak";
+
 export interface RiwayatTahapSurat {
-  tahap: 1 | 2 | 3 | 4;
+  alasan?: string;
+  tahap: TahapSurat;
   label: string;
   oleh: string;
   waktu: string;
@@ -109,7 +112,7 @@ export interface PengajuanSurat extends NoSqlDocument {
   dataTambahan: Record<string, string>;
   dokumenSyarat: DokumenSyaratSurat[];
   tanggal: string;
-  tahap: 1 | 2 | 3 | 4;
+  tahap: TahapSurat;
   riwayatTahap: RiwayatTahapSurat[];
 }
 

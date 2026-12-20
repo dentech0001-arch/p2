@@ -1,6 +1,7 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import {
   PengajuanSurat,
+  TahapSurat,
   BeritaItem,
   PengumumanItem,
   ProdukUMKM,
@@ -22,6 +23,7 @@ import {
   initialLembagaDesaList,
   initialDesaSettings,
 } from "../data/mockData";
+import { TAHAP_LABELS, labelTahap } from "../config/surat";
 
 export interface AjukanSuratInput {
   pemohon: {
@@ -53,8 +55,8 @@ interface DesaDataContextType {
   pengumumanText: string;
 
   // CRUD Surat
-  ajukanSuratBaru: (item: AjukanSuratInput) => void;
-  updateTahapSurat: (_id: string, nextTahap: 1 | 2 | 3 | 4, oleh?: string) => void;
+  ajukanSuratBaru: (item: AjukanSuratInput) => string;
+  updateTahapSurat: (_id: string, nextTahap: TahapSurat, oleh: string, alasan?: string) => void;
   hapusSurat: (_id: string) => void;
 
   // CRUD Penduduk
@@ -119,15 +121,42 @@ const toSlug = (text: string) =>
 const formatTodayId = () =>
   new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" });
 
-const TAHAP_LABELS: Record<1 | 2 | 3 | 4, string> = {
-  1: "Diajukan Warga",
-  2: "Diverifikasi Petugas",
-  3: "Diproses Kepala Desa",
-  4: "Selesai / Siap Diambil",
-};
+// Demo tanpa API: pertahankan surat hanya selama tab ini terbuka.
+const SURAT_STORAGE_KEY = "desa_digital_surat_v1";
+
+function loadSurat(): PengajuanSurat[] {
+  try {
+    const data = sessionStorage.getItem(SURAT_STORAGE_KEY);
+    if (data) {
+      const list = JSON.parse(data);
+      if (Array.isArray(list)) return list;
+    }
+  } catch {
+    // Mode privat tertentu tidak menyediakan penyimpanan sesi.
+  }
+  return initialRiwayatSurat;
+}
+
+function buatNomorTiket(terpakai: Set<string>) {
+  const tahun = new Date().getFullYear();
+  let nomor: string;
+  do {
+    const acak = crypto.getRandomValues(new Uint32Array(1))[0];
+    nomor = `SRT-${tahun}-${acak.toString(16).toUpperCase().padStart(8, "0")}`;
+  } while (terpakai.has(nomor));
+  return nomor;
+}
 
 export const DesaDataProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [suratList, setSuratList] = useState<PengajuanSurat[]>(initialRiwayatSurat);
+  const [suratList, setSuratList] = useState<PengajuanSurat[]>(loadSurat);
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(SURAT_STORAGE_KEY, JSON.stringify(suratList));
+    } catch {
+      // Jika kuota habis, data tetap tersedia di memori.
+    }
+  }, [suratList]);
+
   const [beritaList, setBeritaList] = useState<BeritaItem[]>(initialBeritaDesa);
   const [pengumumanList, setPengumumanList] = useState<PengumumanItem[]>(initialPengumumanList);
   const [umkmList, setUmkmList] = useState<ProdukUMKM[]>(initialProdukUMKM);
@@ -152,7 +181,7 @@ export const DesaDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     const now = new Date().toISOString();
     const baru: PengajuanSurat = {
       _id: generateObjectId("surat"),
-      nomorTiket: `SRT-2026-${Math.floor(100 + Math.random() * 900)}`,
+      nomorTiket: buatNomorTiket(new Set(suratList.map((s) => s.nomorTiket))),
       pemohon: item.pemohon,
       kodeSurat: item.kodeSurat,
       jenisSurat: item.jenisSurat,
@@ -169,9 +198,12 @@ export const DesaDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       updatedAt: now,
     };
     setSuratList((prev) => [baru, ...prev]);
+    return baru.nomorTiket;
   };
 
-  const updateTahapSurat = (_id: string, nextTahap: 1 | 2 | 3 | 4, oleh = "Petugas Desa") => {
+  const updateTahapSurat = (_id: string, nextTahap: TahapSurat, oleh: string, alasan?: string) => {
+    const catatan = typeof nextTahap === "string" ? alasan?.trim() : undefined;
+    if (typeof nextTahap === "string" && !catatan) return;
     const now = new Date().toISOString();
     setSuratList((prev) =>
       prev.map((s) =>
@@ -182,7 +214,7 @@ export const DesaDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
               updatedAt: now,
               riwayatTahap: [
                 ...s.riwayatTahap,
-                { tahap: nextTahap, label: TAHAP_LABELS[nextTahap], oleh, waktu: now },
+                { tahap: nextTahap, label: TAHAP_LABELS[nextTahap], oleh, waktu: now, alasan: catatan },
               ],
             }
           : s
@@ -575,30 +607,43 @@ export const DesaDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     if (collectionName === "pengajuan_surat") {
       const valid = rows.filter((r) => (r.pemohonNama || r.nama) && r.jenisSurat);
       if (valid.length === 0) return 0;
-      const added: PengajuanSurat[] = valid.map((r) => ({
-        _id: r._id || generateObjectId("surat"),
-        nomorTiket: r.nomorTiket || `SRT-2026-${Math.floor(100 + Math.random() * 900)}`,
-        pemohon: {
-          nama: r.pemohonNama || r.nama,
-          nik: r.pemohonNik || r.nik || "-",
-        },
-        kodeSurat: r.kodeSurat || "SKD",
-        jenisSurat: r.jenisSurat,
-        kategoriSurat: "Kependudukan",
-        keperluan: r.keperluan || "Keperluan Administrasi",
-        dataTambahan: { sumber: "Impor CSV" },
-        dokumenSyarat: [],
-        tanggal: r.tanggal || formatTodayId(),
-        tahap: 1,
-        riwayatTahap: [{ tahap: 1, label: TAHAP_LABELS[1], oleh: "Impor CSV", waktu: now }],
-        createdAt: now,
-        updatedAt: now,
-      }));
-      setSuratList((prev) => {
-        const existingIds = new Set(prev.map((s) => s._id));
-        return [...added.filter((a) => !existingIds.has(a._id)), ...prev];
-      });
-      return valid.length;
+      const ids = new Set(suratList.map((s) => s._id));
+      const tickets = new Set(suratList.map((s) => s.nomorTiket));
+      const added: PengajuanSurat[] = [];
+      for (const r of valid) {
+        const _id = r._id || generateObjectId("surat");
+        if (ids.has(_id)) continue;
+        const nomorTiket = r.nomorTiket || buatNomorTiket(tickets);
+        if (tickets.has(nomorTiket)) continue;
+        // Impor loket tidak boleh memberikan persetujuan akhir atas nama Kades.
+        const tahap = r.tahap === labelTahap("perbaikan") ? "perbaikan"
+          : r.tahap === labelTahap("ditolak") ? "ditolak" : 1;
+        const alasan = tahap === 1 ? undefined : r.alasan?.trim();
+        if (tahap !== 1 && !alasan) continue;
+        ids.add(_id);
+        tickets.add(nomorTiket);
+        added.push({
+          _id,
+          nomorTiket,
+          pemohon: {
+            nama: r.pemohonNama || r.nama,
+            nik: r.pemohonNik || r.nik || "-",
+          },
+          kodeSurat: r.kodeSurat || "SKD",
+          jenisSurat: r.jenisSurat,
+          kategoriSurat: "Kependudukan",
+          keperluan: r.keperluan || "Keperluan Administrasi",
+          dataTambahan: { sumber: "Impor CSV" },
+          dokumenSyarat: [],
+          tanggal: r.tanggal || formatTodayId(),
+          tahap,
+          riwayatTahap: [{ tahap, label: TAHAP_LABELS[tahap], oleh: "Impor CSV", waktu: now, alasan }],
+          createdAt: now,
+          updatedAt: now,
+        });
+      }
+      setSuratList((prev) => [...added, ...prev]);
+      return added.length;
     }
 
     if (collectionName === "pengaturan_desa" && rows[0]) {

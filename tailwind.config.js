@@ -5,18 +5,22 @@ export default {
     extend: {
       colors: {
         desa: {
-          orange: "#B4690E",       // Emas Hangat / Sovereign Gold-Amber
-          orangeBright: "#D97706", // Amber Hover Cerah
-          orangeSoft: "#FEF7E6",   // Krem Emas Lembut
-          blueLight: "#EDF5F2",    // Hijau Sage Muda (tenang & bersih)
-          blueSky: "#C5DFD5",      // Garis pembatas sage lembut
-          blue: "#0F6E56",         // Hijau Zamrud Nusantara (warna utama)
-          blueDeep: "#0A4F3E",     // Hijau Zamrud Gelap (hover utama)
-          white: "#FFFFFF",        // Putih Bersih
-          canvas: "#F5F7F6",       // Latar Belakang Utama
-          dark: "#0E2233",         // Biru Navy Gelap (teks utama)
-          gold: "#B4690E",         // Emas Tua
+          white: "#FFFFFF",
+          canvas: "#F5F8FD",
+          dark: "#102849",
+          blue: "#1154B4",
+          blueDeep: "#0A397F",
+          blueLight: "#EFF6FF",
+          blueSky: "#C6DCFA",
+          orange: "#B94306",
+          orangeBright: "#9C3504",
+          orangeAccent: "#FF923D",
+          orangeSoft: "#FFF4E9",
         },
+      },
+      fontSize: {
+        caption: ["0.75rem", "1.1rem"],
+        xs: ["0.8125rem", "1.2rem"],
       },
       fontFamily: {
         heading: ['"Bricolage Grotesque"', "sans-serif"],

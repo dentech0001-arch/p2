@@ -31,7 +31,7 @@ export const ProdukHukumList: React.FC = () => {
         {filtered.map((hukum) => (
           <div key={hukum._id} className="p-4 sm:px-5 flex flex-wrap justify-between items-center gap-4">
             <div className="space-y-0.5 max-w-2xl">
-              <span className="text-[11px] font-bold uppercase text-desa-orange">
+              <span className="text-caption font-bold uppercase text-desa-orange">
                 {hukum.kategori} • {hukum.tahun}
               </span>
               <h3 className="font-bold text-desa-dark text-sm sm:text-base">

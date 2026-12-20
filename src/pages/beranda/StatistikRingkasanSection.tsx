@@ -31,7 +31,7 @@ export const StatistikRingkasanSection: React.FC = () => {
           <p className="text-2xl font-bold text-desa-dark mt-1.5">
             <AnimatedNumber value={totalPenduduk} />
           </p>
-          <p className="text-[11px] text-slate-400 mt-1">Jiwa tercatat</p>
+          <p className="text-caption text-slate-500 mt-1">Jiwa tercatat</p>
         </div>
 
         <div className="p-5 flex flex-col justify-between">
@@ -39,7 +39,7 @@ export const StatistikRingkasanSection: React.FC = () => {
           <p className="text-2xl font-bold text-desa-dark mt-1.5">
             <AnimatedNumber value={desaSettings.jumlahKkDasar} />
           </p>
-          <p className="text-[11px] text-slate-400 mt-1">Kartu Keluarga aktif</p>
+          <p className="text-caption text-slate-500 mt-1">Kartu Keluarga aktif</p>
         </div>
 
         <div className="p-5 flex flex-col justify-between">
@@ -47,16 +47,16 @@ export const StatistikRingkasanSection: React.FC = () => {
           <p className="text-base xl:text-lg font-bold text-desa-dark mt-1.5 leading-snug">
             {apbdesItem ? apbdesItem.nominal : "Rp 1.850.000.000"}
           </p>
-          <p className="text-[11px] text-slate-400 mt-1">Anggaran berjalan</p>
+          <p className="text-caption text-slate-500 mt-1">Anggaran berjalan</p>
         </div>
 
         <div className="p-5 flex flex-col justify-between">
           <p className="text-xs font-medium text-slate-500">Skor SDGs Desa</p>
           <p className="text-2xl font-bold text-desa-dark mt-1.5">
             <AnimatedNumber value={desaSettings.skorSdgs} decimals={1} />
-            <span className="text-xs font-medium text-slate-400"> / 100</span>
+            <span className="text-xs font-medium text-slate-500"> / 100</span>
           </p>
-          <p className="text-[11px] text-slate-400 mt-1">18 indikator desa</p>
+          <p className="text-caption text-slate-500 mt-1">18 indikator desa</p>
         </div>
 
         <div className="col-span-2 lg:col-span-1 p-5 flex flex-col justify-between bg-slate-50">
@@ -64,7 +64,7 @@ export const StatistikRingkasanSection: React.FC = () => {
           <p className="text-2xl font-bold text-desa-blue mt-1.5">
             <AnimatedNumber value={desaSettings.skorIdm} decimals={4} />
           </p>
-          <p className="text-[11px] font-semibold text-emerald-700 mt-1">
+          <p className="text-caption font-semibold text-desa-blueDeep mt-1">
             Status: {desaSettings.statusIdm}
           </p>
         </div>

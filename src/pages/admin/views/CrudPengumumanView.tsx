@@ -133,13 +133,13 @@ export const CrudPengumumanView: React.FC = () => {
             <div className="space-y-1 min-w-0">
               <div className="flex items-center gap-2">
                 {p.aktif ? (
-                  <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold px-2 py-0.5 rounded">
+                  <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 text-caption font-bold px-2 py-0.5 rounded">
                     Aktif di Banner
                   </span>
                 ) : (
                   <button
                     onClick={() => setPengumumanAktif(p._id)}
-                    className="text-[11px] font-semibold text-desa-blue hover:underline"
+                    className="text-caption font-semibold text-desa-blue hover:underline"
                   >
                     Jadikan Banner Aktif
                   </button>

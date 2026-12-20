@@ -64,15 +64,15 @@ export const DesaLogo: React.FC<LogoProps> = ({
 
       <div className="leading-tight min-w-0">
         <span
-          className={`block font-heading font-bold tracking-tight truncate ${titleSizeClass} ${
+          className={`block font-heading font-bold tracking-tight [overflow-wrap:anywhere] ${titleSizeClass} ${
             isLight ? "text-white" : "text-desa-dark"
           }`}
         >
           {resolvedNama}
         </span>
         <span
-          className={`block text-[11px] truncate ${
-            isLight ? "text-white/75" : "text-slate-500"
+          className={`${size === "sm" ? "hidden sm:block" : "block"} text-caption [overflow-wrap:anywhere] ${
+            isLight ? "text-white/90" : "text-slate-500"
           }`}
         >
           {resolvedSubtitle}

@@ -13,7 +13,7 @@ export const StatistikKependudukan: React.FC = () => {
   const totalJiwa = rows.reduce((acc, r) => acc + r.jumlah, 0);
   const maxJumlah = Math.max(...rows.map((r) => r.jumlah), 1);
 
-  const segmentColors = ["#0F6E56", "#B4690E", "#1E4B6E", "#D97706", "#0A4F3E"];
+  const segmentColors = ["#1154B4", "#E6600A", "#529CF1", "#FFAA62", "#0A397F"];
 
   const radius = 78;
   const circumference = 2 * Math.PI * radius;
@@ -214,7 +214,7 @@ export const StatistikKependudukan: React.FC = () => {
               </svg>
 
               <div className="absolute w-32 h-32 rounded-full bg-desa-white flex flex-col items-center justify-center text-center border border-slate-200 px-2 pointer-events-none transition-all duration-300">
-                <span className="text-[10px] font-semibold uppercase text-slate-500 line-clamp-1">
+                <span className="text-caption font-semibold uppercase text-slate-500 line-clamp-1">
                   {activeSegment ? activeSegment.label : "Total Tercatat"}
                 </span>
                 <span className="text-xl font-extrabold text-desa-dark">
@@ -224,7 +224,7 @@ export const StatistikKependudukan: React.FC = () => {
                     <AnimatedNumber value={totalJiwa} />
                   )}
                 </span>
-                <span className="text-[11px] text-desa-blue font-semibold">
+                <span className="text-caption text-desa-blue font-semibold">
                   {activeSegment ? activeSegment.persen : "Jiwa"}
                 </span>
               </div>

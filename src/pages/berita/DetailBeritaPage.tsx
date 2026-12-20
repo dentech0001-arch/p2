@@ -157,7 +157,7 @@ export const DetailBeritaPage: React.FC = () => {
                   key={item._id}
                   className="py-3 first:pt-0 last:pb-0 space-y-1"
                 >
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-caption text-slate-500">
                     <span className="text-desa-blue font-medium">
                       {item.kategori}
                     </span>{" "}

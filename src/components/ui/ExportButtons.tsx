@@ -41,7 +41,7 @@ export const ExportButtons: React.FC<ExportButtonsProps> = ({
   return (
     <div className="flex flex-wrap items-center gap-2">
       {importMsg && (
-        <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">
+        <span className="text-caption font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">
           {importMsg}
         </span>
       )}

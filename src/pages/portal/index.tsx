@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useSearchParams } from "react-router-dom";
 import { PageHeader } from "../../components/ui/PageHeader";
 import { useAuth } from "../../context/AuthContext";
 import { SuratOnlineSection } from "./SuratOnlineSection";
@@ -8,11 +8,28 @@ import { CekBansosSection } from "./CekBansosSection";
 import { BiodataKkSection } from "./BiodataKkSection";
 import { KotakPesanSection } from "./KotakPesanSection";
 
-type PortalTab = "surat" | "tracking" | "bansos" | "biodata" | "pesan";
+const tabs = [
+  { id: "surat", label: "Ajukan Surat" },
+  { id: "tracking", label: "Tracking Surat" },
+  { id: "bansos", label: "Cek Status Bantuan" },
+  { id: "biodata", label: "Biodata & KK Digital" },
+  { id: "pesan", label: "Kotak Pesan" },
+] as const;
+
+type PortalTab = typeof tabs[number]["id"];
 
 export const PortalWargaPage: React.FC = () => {
   const { session } = useAuth();
-  const [tab, setTab] = useState<PortalTab>("surat");
+  const [params, setParams] = useSearchParams();
+  const [tiketBaru, setTiketBaru] = useState<string>();
+  const tab = tabs.find((item) => item.id === params.get("tab"))?.id ?? "surat";
+
+  const openTab = (id: PortalTab, tiket?: string) => {
+    setTiketBaru(tiket);
+    const next = new URLSearchParams(params);
+    next.set("tab", id);
+    setParams(next, { replace: true });
+  };
 
   if (!session || session.role !== "warga" || !session.warga) {
     return <Navigate to="/login" replace />;
@@ -29,17 +46,12 @@ export const PortalWargaPage: React.FC = () => {
       />
 
       <div className="inline-flex flex-wrap gap-1 bg-white p-1 rounded-lg border border-slate-200">
-        {[
-          { id: "surat", label: "Ajukan Surat" },
-          { id: "tracking", label: "Tracking Surat" },
-          { id: "bansos", label: "Cek Status Bantuan" },
-          { id: "biodata", label: "Biodata & KK Digital" },
-          { id: "pesan", label: "Kotak Pesan" },
-        ].map((item) => (
+        {tabs.map((item) => (
           <button
             key={item.id}
-            onClick={() => setTab(item.id as PortalTab)}
-            className={`px-4 py-1.5 rounded-md text-sm font-semibold transition ${
+            aria-pressed={tab === item.id}
+            onClick={() => openTab(item.id)}
+            className={`px-3 sm:px-4 py-2.5 rounded-md text-sm font-semibold transition ${
               tab === item.id
                 ? "bg-desa-blue text-white"
                 : "text-slate-600 hover:text-desa-dark"
@@ -50,8 +62,8 @@ export const PortalWargaPage: React.FC = () => {
         ))}
       </div>
 
-      {tab === "surat" && <SuratOnlineSection onGoTracking={() => setTab("tracking")} />}
-      {tab === "tracking" && <TrackingSuratSection />}
+      {tab === "surat" && <SuratOnlineSection onGoTracking={(tiket) => openTab("tracking", tiket)} />}
+      {tab === "tracking" && <TrackingSuratSection tiketBaru={tiketBaru} />}
       {tab === "bansos" && <CekBansosSection />}
       {tab === "biodata" && <BiodataKkSection />}
       {tab === "pesan" && <KotakPesanSection />}

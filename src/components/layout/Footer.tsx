@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
   }
 
   return (
-    <footer className="bg-[#0F2437] text-slate-300 pt-11 pb-7 px-4 sm:px-6 mt-14 border-t-2 border-desa-blue">
+    <footer className="bg-desa-dark text-slate-300 pt-11 pb-7 px-4 sm:px-6 mt-14 border-t-2 border-desa-blue">
       <div className="max-w-6xl mx-auto space-y-8">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
           <div className="space-y-3 lg:col-span-1">

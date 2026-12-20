@@ -36,7 +36,7 @@ export const GaleriFotoSection: React.FC = () => {
               <img src={item.foto} alt={item.judul} className="w-full h-full object-cover" />
             </div>
             <figcaption className="p-3.5 space-y-1">
-              <p className="text-[11px] text-slate-500">{item.tanggal}</p>
+              <p className="text-caption text-slate-500">{item.tanggal}</p>
               <p className="font-heading font-bold text-sm text-desa-dark leading-snug">{item.judul}</p>
             </figcaption>
           </figure>

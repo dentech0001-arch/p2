@@ -1,50 +1,65 @@
 import React from "react";
+import { TAHAP_LABELS, TAHAP_NORMAL } from "../../config/surat";
+import type { PengajuanSurat } from "../../types/desa";
+import { NomorTiket } from "./NomorTiket";
 
 interface TrackingProps {
-  judulSurat: string;
-  tanggal?: string;
-  currentStep: 1 | 2 | 3 | 4;
+  surat: PengajuanSurat;
+  receiptRef?: React.Ref<HTMLDivElement>;
 }
 
-export const TrackingSurat: React.FC<TrackingProps> = ({ judulSurat, tanggal, currentStep }) => {
-  const steps = [
-    "Diajukan",
-    "Diverifikasi petugas",
-    "Diproses kepala desa",
-    "Selesai / siap diambil",
-  ];
+export const TrackingSurat: React.FC<TrackingProps> = ({ surat, receiptRef }) => {
+  const { tahap, riwayatTahap } = surat;
+  const latest = riwayatTahap[riwayatTahap.length - 1];
 
   return (
-    <div className="bg-desa-white p-6 rounded-card border border-slate-200">
-      <div className="mb-4">
-        <h3 className="font-heading text-xl font-bold text-desa-dark">{judulSurat}</h3>
-        {tanggal && <p className="text-xs text-slate-500 mt-0.5">{tanggal}</p>}
+    <div className="bg-white p-4 sm:p-6 rounded-card border border-slate-200 space-y-4">
+      {receiptRef ? (
+        <div
+          ref={receiptRef}
+          tabIndex={-1}
+          role="status"
+          className="-mx-4 -mt-4 sm:-mx-6 sm:-mt-6 rounded-t-card bg-desa-blueLight border-t-4 border-desa-orangeAccent p-4 sm:p-6 space-y-2 focus:outline-none"
+        >
+          <h2 className="font-heading text-xl font-bold text-desa-blueDeep">Pengajuan berhasil dikirim!</h2>
+          <p className="text-sm text-slate-700">Simpan nomor tiket ini untuk melacak pengajuan Anda.</p>
+          <NomorTiket nomor={surat.nomorTiket} />
+        </div>
+      ) : (
+        <NomorTiket nomor={surat.nomorTiket} />
+      )}
+      <div>
+        <h3 className="font-heading text-lg font-bold text-desa-dark">{surat.jenisSurat}</h3>
+        <p className="text-sm text-slate-600 mt-1">{surat.tanggal} • {surat.keperluan}</p>
       </div>
-      <div className="space-y-3">
-        {steps.map((label, idx) => {
-          const stepNum = idx + 1;
-          const isDone = stepNum < currentStep;
-          const isCurrent = stepNum === currentStep;
-
-          return (
-            <div
-              key={label}
-              className={`flex items-center gap-3 p-3 rounded-lg border ${
-                isCurrent
-                  ? "bg-desa-blueLight border-desa-blue font-semibold text-desa-dark"
-                  : isDone
-                  ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                  : "bg-slate-50 border-slate-200 text-slate-400"
+      {typeof tahap === "string" ? (
+        <div className={`rounded-lg p-4 border ${
+          tahap === "ditolak" ? "bg-red-50 border-red-200 text-red-900" : "bg-desa-orangeSoft border-orange-200 text-orange-950"
+        }`}>
+          <h4 className="font-bold">{TAHAP_LABELS[tahap]}</h4>
+          <p className="text-sm mt-2 whitespace-pre-wrap"><strong>Alasan petugas:</strong> {latest.alasan}</p>
+          <p className="text-xs mt-2">{latest.oleh} • {new Date(latest.waktu).toLocaleDateString("id-ID")}</p>
+        </div>
+      ) : (
+        <ol className="space-y-2">
+          {TAHAP_NORMAL.map((step) => (
+            <li
+              key={step}
+              aria-current={step === tahap ? "step" : undefined}
+              className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm ${
+                step === tahap ? "bg-desa-blueLight text-desa-blueDeep font-bold" : "text-slate-600"
               }`}
             >
-              <span className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-white border">
-                {isDone ? "✓" : stepNum}
+              <span className={`w-7 h-7 shrink-0 rounded-full grid place-items-center font-bold ${
+                step <= tahap ? "bg-desa-blue text-white" : "bg-slate-100"
+              }`}>
+                {step < tahap || tahap === 4 ? "✓" : step}
               </span>
-              <span>{label}</span>
-            </div>
-          );
-        })}
-      </div>
+              {TAHAP_LABELS[step]}
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
   );
 };
