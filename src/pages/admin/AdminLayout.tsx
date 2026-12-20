@@ -101,14 +101,14 @@ export const AdminDashboardShell: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col lg:flex-row">
       {/* Top Navbar khusus Mode Android / Mobile (< lg) */}
-      <header className="lg:hidden sticky top-0 z-40 bg-[#0F2437] text-white border-b border-white/10">
-        <div className="px-4 h-14 flex items-center justify-between gap-3">
+      <header className="lg:hidden sticky top-0 z-40 bg-desa-dark text-white border-b border-white/10">
+        <div className="px-4 min-h-16 py-2 flex items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
             <DesaLogo variant="light" size="sm" />
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <span className={`text-[11px] font-semibold px-2 py-0.5 rounded ${roleConfig.badgeClass}`}>
+            <span className={`hidden sm:block text-caption font-semibold px-2 py-0.5 rounded ${roleConfig.badgeClass}`}>
               {roleConfig.label}
             </span>
             <button
@@ -144,14 +144,14 @@ export const AdminDashboardShell: React.FC = () => {
                   className={({ isActive }) =>
                     `w-full flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition ${
                       isActive
-                        ? "bg-white/10 text-white font-semibold border-l-2 border-desa-orange"
+                        ? "bg-white/10 text-white font-semibold border-l-2 border-desa-orangeAccent"
                         : "text-slate-300 hover:bg-slate-800 hover:text-white"
                     }`
                   }
                 >
                   <span>{meta.label}</span>
                   {typeof badge === "number" && (
-                    <span className="text-[11px] bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded font-mono">
+                    <span className="text-caption bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded font-mono">
                       {badge}
                     </span>
                   )}
@@ -180,12 +180,12 @@ export const AdminDashboardShell: React.FC = () => {
       </header>
 
       {/* Sidebar Kiri khusus Desktop (lg ke atas) */}
-      <aside className="hidden lg:flex lg:w-60 bg-[#0F2437] text-slate-200 flex-col justify-between shrink-0">
+      <aside className="hidden lg:flex lg:w-60 bg-desa-dark text-slate-200 flex-col justify-between shrink-0">
         <div>
           <div className="p-4 border-b border-slate-800 space-y-2.5">
             <DesaLogo variant="light" size="sm" />
             <div className="pt-2 border-t border-slate-800 space-y-0.5">
-              <p className="text-[11px] font-semibold uppercase text-amber-300">
+              <p className="text-caption font-semibold uppercase text-orange-200">
                 {roleConfig.panelTitle}
               </p>
               <p className="text-xs font-medium text-white truncate">{session.staff.nama}</p>
@@ -205,14 +205,14 @@ export const AdminDashboardShell: React.FC = () => {
                   className={({ isActive }) =>
                     `w-full flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition ${
                       isActive
-                        ? "bg-white/10 text-white font-semibold border-l-2 border-desa-orange"
+                        ? "bg-white/10 text-white font-semibold border-l-2 border-desa-orangeAccent"
                         : "text-slate-300 hover:bg-slate-800 hover:text-white"
                     }`
                   }
                 >
                   <span>{meta.label}</span>
                   {typeof badge === "number" && (
-                    <span className="text-[11px] bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded font-mono">
+                    <span className="text-caption bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded font-mono">
                       {badge}
                     </span>
                   )}

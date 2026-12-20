@@ -64,19 +64,19 @@ export const DetailLembagaPage: React.FC = () => {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-3 border-t border-slate-100">
           <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200/80">
-            <p className="text-[11px] font-bold uppercase text-slate-400">Ketua</p>
+            <p className="text-caption font-bold uppercase text-slate-400">Ketua</p>
             <p className="text-sm font-bold text-desa-dark mt-0.5">{lembaga.ketua}</p>
           </div>
           <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200/80">
-            <p className="text-[11px] font-bold uppercase text-slate-400">Sekretaris</p>
+            <p className="text-caption font-bold uppercase text-slate-400">Sekretaris</p>
             <p className="text-sm font-bold text-desa-dark mt-0.5">{lembaga.sekretaris}</p>
           </div>
           <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200/80">
-            <p className="text-[11px] font-bold uppercase text-slate-400">Bendahara</p>
+            <p className="text-caption font-bold uppercase text-slate-400">Bendahara</p>
             <p className="text-sm font-bold text-desa-dark mt-0.5">{lembaga.bendahara}</p>
           </div>
           <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200/80">
-            <p className="text-[11px] font-bold uppercase text-slate-400">Sekretariat</p>
+            <p className="text-caption font-bold uppercase text-slate-400">Sekretariat</p>
             <p className="text-sm font-semibold text-desa-dark mt-0.5">{lembaga.alamatSekretariat}</p>
           </div>
         </div>

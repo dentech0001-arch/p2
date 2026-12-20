@@ -3,8 +3,7 @@
 @tailwind utilities;
 
 body {
-  background-color: #F5F7F6;
-  color: #0E2233;
+  @apply bg-desa-canvas text-desa-dark;
   font-family: "Public Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
 }

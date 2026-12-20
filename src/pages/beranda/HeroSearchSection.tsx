@@ -5,7 +5,10 @@ import { useDesaData } from "../../context/DesaDataContext";
 export const HeroSearchSection: React.FC = () => {
   const navigate = useNavigate();
   const { desaSettings } = useDesaData();
+  const [failedPhoto, setFailedPhoto] = useState<string>();
   const [searchQuery, setSearchQuery] = useState("");
+
+  const showPhoto = desaSettings.heroFotoUrl && failedPhoto !== desaSettings.heroFotoUrl;
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -15,13 +18,13 @@ export const HeroSearchSection: React.FC = () => {
 
   return (
     <section className="bg-white border-b border-slate-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 md:py-14 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <div className="lg:col-span-7 space-y-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-desa-blue">
+          <p className="text-xs font-semibold uppercase tracking-wide text-balance text-desa-blue">
             Portal Resmi Pemerintah {desaSettings.namaDesa} • {desaSettings.kecamatan}, {desaSettings.kabupaten}
           </p>
 
-          <h1 className="font-heading text-3xl sm:text-4xl leading-[1.18] font-bold tracking-tight text-desa-dark">
+          <h1 className="font-heading text-balance text-3xl sm:text-4xl leading-[1.18] font-bold tracking-tight text-desa-dark">
             {desaSettings.heroJudul}
           </h1>
 
@@ -35,26 +38,26 @@ export const HeroSearchSection: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari berita, pengumuman, atau informasi desa..."
-              className="flex-1 px-3.5 py-2.5 rounded-md border border-slate-300 bg-white text-desa-dark placeholder:text-slate-400 text-sm focus:outline-desa-blue"
+              className="flex-1 px-3.5 py-2.5 rounded-md border border-slate-300 bg-white text-desa-dark placeholder:text-slate-500 text-sm focus:outline-desa-blue"
             />
             <button
               type="submit"
-              className="bg-[#0F2437] hover:bg-slate-800 text-white font-semibold px-5 py-2.5 rounded-md text-sm transition shrink-0"
+              className="bg-desa-blueDeep hover:bg-desa-dark text-white font-semibold px-5 py-2.5 rounded-md text-sm transition shrink-0"
             >
               Cari
             </button>
           </form>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-3 pt-1 max-[359px]:[&>button]:w-full">
             <button
               onClick={() => navigate("/login")}
-              className="bg-desa-blue hover:bg-desa-blueDeep text-white px-4 py-2.5 rounded-md text-xs sm:text-sm font-semibold transition"
+              className="bg-desa-orangeAccent hover:bg-orange-300 text-desa-dark px-3 sm:px-4 py-2.5 rounded-md text-xs sm:text-sm font-bold transition"
             >
               Ajukan Surat Online
             </button>
             <button
               onClick={() => navigate("/layanan")}
-              className="bg-white hover:bg-slate-50 text-desa-dark border border-slate-300 px-4 py-2.5 rounded-md text-xs sm:text-sm font-semibold transition"
+              className="bg-white hover:bg-slate-50 text-desa-dark border border-slate-300 px-3 sm:px-4 py-2.5 rounded-md text-xs sm:text-sm font-bold transition"
             >
               Panduan Syarat Surat
             </button>
@@ -70,8 +73,9 @@ export const HeroSearchSection: React.FC = () => {
         <div className="lg:col-span-5">
           <figure className="rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
             <img
-              src={desaSettings.heroFotoUrl}
-              alt={`Wilayah ${desaSettings.namaDesa}`}
+              src={showPhoto ? desaSettings.heroFotoUrl : "/desa.svg"}
+              onError={() => setFailedPhoto(desaSettings.heroFotoUrl)}
+              alt={showPhoto ? `Wilayah ${desaSettings.namaDesa}` : "Ilustrasi desa"}
               className="w-full h-64 sm:h-72 lg:h-80 object-cover"
             />
             <figcaption className="px-4 py-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2 text-xs">

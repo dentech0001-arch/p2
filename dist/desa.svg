@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440">
+  <title>Desa di kaki pegunungan</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#bedcff"/><stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <g id="house">
+      <path fill="white" d="M0 0h88v45H0z"/>
+      <path fill="#b0cff7" d="M55 0h33v45H55z"/>
+      <path fill="#ff923d" d="M-9 2 9-25h70L61 2Z"/>
+      <path fill="#d45312" d="m61 2 18-27L99 2Z"/>
+      <path fill="#0a397f" d="M10 45V16h13v29zm23-29h12v12H33zm34 0h10v12H67z"/>
+    </g>
+    <g id="tree">
+      <path stroke="#102849" stroke-width="5" d="M0 0v-50"/>
+      <path fill="#0a397f" d="M0-95C-9-94-38-16 0-16S10-95 0-95"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v440H0z"/>
+  <circle fill="#ff923d" cx="456" cy="124" r="62"/>
+  <path fill="white" d="M50 83q5-16 27-15 23-59 70-8 36-5 43 23zm432 52q9-20 39-21 31-59 71 2 19 1 26 19z"/>
+  <path fill="none" stroke="#1154b4" stroke-width="3" stroke-linecap="round" d="M302 69q10 0 16 9 4-9 16-9m-71 22q8 0 12 7 4-7 12-7"/>
+  <path fill="#91bdf5" d="M0 183 90 127 197 194 364 99 563 235 640 194V340H0Z"/>
+  <path fill="#5694e2" d="M0 223 202 101 440 245 640 150V343H0Z"/>
+  <path fill="#377ada" d="m202 101 36 68-18 9 60 70H0v-25Z"/>
+  <path fill="#1154b4" d="M0 201q103-12 244 54t396-54v164H0Z"/>
+  <use href="#tree" x="60" y="281"/><use href="#tree" x="99" y="302"/>
+  <use href="#house" transform="translate(125 245) scale(.85)"/>
+  <use href="#tree" x="356" y="303"/><use href="#tree" x="381" y="314"/>
+  <use href="#house" transform="translate(239 232) scale(1.16)"/>
+  <use href="#house" transform="translate(402 264) scale(.8)"/>
+  <use href="#tree" x="551" y="300"/><use href="#tree" x="585" y="272"/>
+  <path fill="#ffb466" d="M0 282q355-7 640 96v62H0Z"/>
+  <path fill="#ff923d" d="M640 278Q302 288 0 406v34h640Z"/>
+  <path fill="#fff4e9" d="M267 297q270 32 54 70-208 37-88 73h142q-182-28 9-68 176-51-117-75"/>
+  <path fill="#0a397f" d="M0 310q135 23 214 81L0 440Zm640 6q-147 27-224 124h224Z"/>
+  <path fill="#102849" d="M0 361q132 31 191 79H0Zm640 17q-78 8-166 62h166Z"/>
+</svg>

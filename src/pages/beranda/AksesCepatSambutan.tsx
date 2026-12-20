@@ -17,7 +17,7 @@ export const AksesCepatSambutan: React.FC = () => {
   ];
 
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-6 items-stretch">
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       <div className="lg:col-span-5 bg-white p-6 rounded-lg border border-slate-200 flex flex-col justify-between space-y-4">
         <div className="space-y-3">
           <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
@@ -34,17 +34,17 @@ export const AksesCepatSambutan: React.FC = () => {
                 className="w-full py-2.5 text-left flex items-center justify-between gap-3 group transition"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="font-mono text-[11px] font-semibold bg-slate-100 border border-slate-200 text-desa-dark px-2 py-0.5 rounded shrink-0">
+                  <span className="font-mono text-caption font-semibold bg-slate-100 border border-slate-200 text-desa-dark px-2 py-0.5 rounded shrink-0">
                     {item.kode}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-desa-dark group-hover:text-desa-blue truncate transition">
+                    <p className="text-sm font-semibold text-desa-dark group-hover:text-desa-blue transition">
                       {item.label}
                     </p>
-                    <p className="text-[11px] text-slate-500 truncate">{item.desc}</p>
+                    <p className="text-caption text-slate-500">{item.desc}</p>
                   </div>
                 </div>
-                <span className="text-slate-400 group-hover:text-desa-blue text-sm">→</span>
+                <span className="text-slate-500 group-hover:text-desa-blue text-sm">→</span>
               </button>
             ))}
           </div>

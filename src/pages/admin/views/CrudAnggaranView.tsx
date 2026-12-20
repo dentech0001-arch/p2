@@ -35,7 +35,7 @@ export const CrudAnggaranView: React.FC = () => {
           <div key={item._id} className="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-2.5">
             <div className="flex items-center justify-between">
               <p className="text-sm font-bold text-desa-blue">{item.title}</p>
-              <span className="text-[11px] font-mono text-slate-400">TA {item.tahun}</span>
+              <span className="text-caption font-mono text-slate-400">TA {item.tahun}</span>
             </div>
             {editingId === item._id ? (
               <div className="space-y-2">

@@ -46,7 +46,7 @@ export const HighlightInfoBeranda: React.FC = () => {
           {aktifPengumuman && (
             <div className="bg-white p-6 rounded-lg border border-slate-200 border-l-4 border-l-desa-orange space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wide text-desa-orange">
+                <span className="text-caption font-bold uppercase tracking-wide text-desa-orange">
                   Pengumuman Resmi
                 </span>
                 <span className="text-xs text-slate-500">{aktifPengumuman.tanggal}</span>
@@ -72,7 +72,7 @@ export const HighlightInfoBeranda: React.FC = () => {
                   <div key={item._id} className="py-2.5 first:pt-0 last:pb-0 space-y-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h4 className="font-semibold text-sm text-desa-dark">{item.judul}</h4>
-                      <span className="text-[11px] text-slate-400">{item.tanggal}</span>
+                      <span className="text-caption text-slate-500">{item.tanggal}</span>
                     </div>
                     <p className="text-xs text-slate-600 leading-relaxed">{item.isi}</p>
                   </div>
@@ -94,7 +94,7 @@ export const HighlightInfoBeranda: React.FC = () => {
             <div className="divide-y divide-slate-100">
               {agendaList.map((ag) => (
                 <div key={ag.kegiatan} className="py-2.5 first:pt-0 last:pb-0 flex items-start gap-3">
-                  <span className="bg-slate-100 border border-slate-200 text-desa-dark text-[11px] font-semibold px-2.5 py-1 rounded shrink-0">
+                  <span className="bg-slate-100 border border-slate-200 text-desa-dark text-caption font-semibold px-2.5 py-1 rounded shrink-0">
                     {ag.tanggal}
                   </span>
                   <div className="min-w-0">
@@ -131,7 +131,7 @@ export const HighlightInfoBeranda: React.FC = () => {
               {realisasiAnggaran && (
                 <div className="pt-3 space-y-1">
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-emerald-700">{realisasiAnggaran.title}</span>
+                    <span className="font-semibold text-desa-blueDeep">{realisasiAnggaran.title}</span>
                     <Link to="/data" className="text-desa-blue font-semibold hover:underline">
                       Detail APBDes →
                     </Link>

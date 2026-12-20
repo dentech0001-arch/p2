@@ -5,7 +5,7 @@ import { useDesaData } from "../../context/DesaDataContext";
 import { DAFTAR_JENIS_SURAT_DESA } from "../../data/jenisSuratList";
 
 interface SuratOnlineSectionProps {
-  onGoTracking?: () => void;
+  onGoTracking: (nomorTiket: string) => void;
 }
 
 export const SuratOnlineSection: React.FC<SuratOnlineSectionProps> = ({ onGoTracking }) => {
@@ -23,8 +23,6 @@ export const SuratOnlineSection: React.FC<SuratOnlineSectionProps> = ({ onGoTrac
   const [keperluan, setKeperluan] = useState("");
   const [fieldValues, setFieldValues] = useState<Record<string, string>>({});
   const [syaratFiles, setSyaratFiles] = useState<Record<string, string>>({});
-  const [submittedAlert, setSubmittedAlert] = useState(false);
-  const [formKey, setFormKey] = useState(0);
 
   const warga = session?.warga;
   const selectedSuratMeta =
@@ -61,7 +59,7 @@ export const SuratOnlineSection: React.FC<SuratOnlineSectionProps> = ({ onGoTrac
       };
     });
 
-    ajukanSuratBaru({
+    const nomorTiket = ajukanSuratBaru({
       pemohon: {
         nama: warga.nama,
         nik: warga.nik,
@@ -75,19 +73,14 @@ export const SuratOnlineSection: React.FC<SuratOnlineSectionProps> = ({ onGoTrac
       dokumenSyarat,
     });
 
-    setKeperluan("");
-    setFieldValues({});
-    setSyaratFiles({});
-    setFormKey((k) => k + 1);
-    setSubmittedAlert(true);
+    onGoTracking(nomorTiket);
   };
 
   return (
     <div className="max-w-3xl">
       <form
-        key={formKey}
         onSubmit={handleAjukan}
-        className="bg-white p-6 rounded-card border border-slate-200 shadow-xs space-y-5"
+        className="bg-white p-4 sm:p-6 rounded-card border border-slate-200 shadow-xs space-y-5"
       >
         <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div>
@@ -98,23 +91,6 @@ export const SuratOnlineSection: React.FC<SuratOnlineSectionProps> = ({ onGoTrac
             {selectedSuratMeta.kode}
           </span>
         </div>
-
-        {submittedAlert && (
-          <div className="p-3.5 bg-emerald-50 border border-emerald-300 text-emerald-800 rounded-lg text-sm flex flex-wrap items-center justify-between gap-2">
-            <span className="font-semibold">
-              Pengajuan berhasil dikirim! Berkas masuk ke antrean Perangkat Desa.
-            </span>
-            {onGoTracking && (
-              <button
-                type="button"
-                onClick={onGoTracking}
-                className="text-xs font-bold text-emerald-900 underline"
-              >
-                Pantau di Tracking Surat →
-              </button>
-            )}
-          </div>
-        )}
 
         <div>
           <label className="block text-sm font-semibold mb-1">Pilih Jenis Surat Administrasi</label>
@@ -138,11 +114,11 @@ export const SuratOnlineSection: React.FC<SuratOnlineSectionProps> = ({ onGoTrac
         {warga && (
           <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-600 grid sm:grid-cols-2 gap-2">
             <div>
-              <span className="text-slate-400 block">Nama Pemohon</span>
+              <span className="text-slate-600 block">Nama Pemohon</span>
               <strong className="text-desa-dark">{warga.nama}</strong>
             </div>
             <div>
-              <span className="text-slate-400 block">NIK</span>
+              <span className="text-slate-600 block">NIK</span>
               <strong className="font-mono text-desa-dark">{warga.nik}</strong>
             </div>
           </div>
@@ -195,7 +171,7 @@ export const SuratOnlineSection: React.FC<SuratOnlineSectionProps> = ({ onGoTrac
           </div>
         </div>
 
-        <div className="p-4 bg-desa-blueLight rounded-lg border border-desa-blueSky space-y-3">
+        <div key={kodeSurat} className="p-4 bg-desa-blueLight rounded-lg border border-desa-blueSky space-y-3">
           <p className="text-xs font-bold text-desa-blue uppercase">
             Upload Dokumen Persyaratan ({selectedSuratMeta.syarat.length} Berkas)
           </p>
@@ -207,7 +183,7 @@ export const SuratOnlineSection: React.FC<SuratOnlineSectionProps> = ({ onGoTrac
                 <label className="block text-xs font-semibold text-desa-dark">
                   {index + 1}. {syaratLabel}{" "}
                   {opsional ? (
-                    <span className="text-[11px] font-medium text-slate-400">(Tidak wajib)</span>
+                    <span className="text-caption font-medium text-slate-600">(Tidak wajib)</span>
                   ) : (
                     <span className="text-red-500">*</span>
                   )}
@@ -220,8 +196,8 @@ export const SuratOnlineSection: React.FC<SuratOnlineSectionProps> = ({ onGoTrac
                   required={!opsional}
                 />
                 {syaratFiles[syaratLabel] && (
-                  <p className="text-[11px] text-emerald-700 font-medium">
-                    Terunggah: {syaratFiles[syaratLabel]}
+                  <p className="text-xs text-desa-blue [overflow-wrap:anywhere] font-medium">
+                    File dipilih: {syaratFiles[syaratLabel]}
                   </p>
                 )}
               </div>
@@ -231,7 +207,7 @@ export const SuratOnlineSection: React.FC<SuratOnlineSectionProps> = ({ onGoTrac
 
         <button
           type="submit"
-          className="w-full bg-desa-orange hover:bg-desa-orangeBright text-white px-5 py-3 rounded-card font-semibold transition shadow-xs"
+          className="w-full bg-desa-orangeAccent hover:bg-orange-300 text-desa-dark px-5 py-3 rounded-card font-semibold transition shadow-xs"
         >
           Kirim Pengajuan Surat
         </button>

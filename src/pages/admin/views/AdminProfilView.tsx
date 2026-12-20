@@ -29,7 +29,7 @@ export const AdminProfilView: React.FC = () => {
             {initials}
           </div>
           <div className="space-y-1 min-w-0 flex-1">
-            <span className={`inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded ${config.badgeClass}`}>
+            <span className={`inline-block text-caption font-semibold px-2.5 py-0.5 rounded ${config.badgeClass}`}>
               {config.label}
             </span>
             <h3 className="font-heading text-xl font-bold text-desa-dark">{staff.nama}</h3>

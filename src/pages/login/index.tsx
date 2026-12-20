@@ -32,12 +32,12 @@ export const LoginPage: React.FC = () => {
   return (
     <div className="min-h-[calc(100vh-180px)] py-12 px-4 flex items-center justify-center">
       <div className="max-w-4xl w-full grid md:grid-cols-2 bg-white rounded-lg border border-slate-200 overflow-hidden">
-        <div className="bg-[#0F2437] text-white p-8 flex flex-col justify-between space-y-6">
+        <div className="bg-desa-dark text-white p-8 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="pb-4 border-b border-white/15">
               <DesaLogo variant="light" size="lg" />
             </div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+            <p className="text-caption font-bold uppercase tracking-wider text-orange-200">
               Layanan Mandiri Warga
             </p>
             <h1 className="font-heading text-2xl sm:text-3xl leading-tight font-bold">
@@ -56,7 +56,7 @@ export const LoginPage: React.FC = () => {
               <li>Informasi kepesertaan bantuan sosial</li>
               <li>Salinan Kartu Keluarga digital</li>
             </ul>
-            <p className="pt-1 text-[11px] text-slate-400">
+            <p className="pt-1 text-caption text-slate-400">
               Belum memiliki PIN atau lupa PIN? Hubungi operator pelayanan di {desaSettings.noHotlineDisplay}.
             </p>
           </div>

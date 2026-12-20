@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { useDesaData } from "../../../context/DesaDataContext";
 import { useAuth } from "../../../context/AuthContext";
 import { DAFTAR_JENIS_SURAT_DESA } from "../../../data/jenisSuratList";
-import { StaffRole } from "../../../types/desa";
+import { labelTahap, TAHAP_LABELS, TAHAP_NORMAL } from "../../../config/surat";
+import { PengajuanSurat, StaffRole } from "../../../types/desa";
 import { STAFF_ROLE_CONFIG } from "../../../config/staffRoles";
 import { ExportButtons } from "../../../components/ui/ExportButtons";
 import { AddIconButton, AdminModal } from "../../../components/ui/AdminModal";
@@ -22,11 +23,29 @@ export const CrudSuratView: React.FC = () => {
   const canApproveFinal = STAFF_ROLE_CONFIG[role].canApproveFinalSurat;
   const actorLabel = session?.staff ? `${session.staff.jabatan} (${session.staff.nama})` : STAFF_ROLE_CONFIG[role].label;
 
-  const labelTahap: Record<1 | 2 | 3 | 4, string> = {
-    1: "1. Diajukan Warga",
-    2: "2. Diverifikasi Petugas",
-    3: "3. Diproses Kepala Desa",
-    4: "4. Selesai / Siap Diambil",
+  const [decision, setDecision] = useState<{
+    surat: PengajuanSurat;
+    tahap: "perbaikan" | "ditolak";
+    alasan: string;
+  } | null>(null);
+
+  const changeStatus = (surat: PengajuanSurat, value: string) => {
+    if (value === "perbaikan" || value === "ditolak") {
+      const latest = surat.riwayatTahap[surat.riwayatTahap.length - 1];
+      setDecision({ surat, tahap: value, alasan: surat.tahap === value ? latest.alasan ?? "" : "" });
+      return;
+    }
+    const tahap = TAHAP_NORMAL.find((step) => String(step) === value);
+    if (tahap && (tahap !== 4 || canApproveFinal)) {
+      updateTahapSurat(surat._id, tahap, actorLabel);
+    }
+  };
+
+  const saveDecision = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!decision?.alasan.trim()) return;
+    updateTahapSurat(decision.surat._id, decision.tahap, actorLabel, decision.alasan);
+    setDecision(null);
   };
 
   const categories = ["Kependudukan", "Usaha & Ekonomi", "Sosial & Kesejahteraan", "Pertanahan & Umum"] as const;
@@ -69,7 +88,8 @@ export const CrudSuratView: React.FC = () => {
     jenisSurat: s.jenisSurat,
     keperluan: s.keperluan,
     tanggal: s.tanggal,
-    tahap: labelTahap[s.tahap],
+    tahap: labelTahap(s.tahap),
+    alasan: s.riwayatTahap[s.riwayatTahap.length - 1]?.alasan ?? "",
     syaratTerpenuhi: s.dokumenSyarat.length,
     updatedAt: s.updatedAt,
   }));
@@ -148,6 +168,38 @@ export const CrudSuratView: React.FC = () => {
         </form>
       </AdminModal>
 
+      {decision && (
+        <AdminModal open title={TAHAP_LABELS[decision.tahap]} onClose={() => setDecision(null)}>
+          <form className="space-y-4" onSubmit={saveDecision}>
+            <p className="text-sm text-slate-600">
+              <strong className="text-desa-blue">{decision.surat.nomorTiket}</strong> • {decision.surat.jenisSurat}
+            </p>
+            <label className="block text-sm font-semibold">
+              Alasan petugas (wajib)
+              <textarea
+                autoFocus
+                required
+                rows={4}
+                maxLength={600}
+                placeholder={decision.tahap === "perbaikan" ? "Jelaskan apa yang perlu diperbaiki warga." : "Jelaskan mengapa pengajuan ditolak."}
+                value={decision.alasan}
+                onChange={(e) => setDecision({ ...decision, alasan: e.target.value })}
+                className="block mt-2 w-full p-3 border border-slate-300 rounded-lg font-normal focus:outline-desa-blue"
+              />
+            </label>
+            <p className="text-xs text-slate-600">Warga dapat membaca alasan ini di Tracking Surat dan Kotak Pesan.</p>
+            <div className="flex justify-end gap-3 text-sm font-semibold">
+              <button type="button" onClick={() => setDecision(null)} className="px-4 py-2 text-slate-600">
+                Batal
+              </button>
+              <button type="submit" disabled={!decision.alasan.trim()} className="rounded-lg px-4 py-2.5 bg-desa-blue text-white hover:bg-desa-blueDeep disabled:opacity-50">
+                Simpan Status
+              </button>
+            </div>
+          </form>
+        </AdminModal>
+      )}
+
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
@@ -180,7 +232,7 @@ export const CrudSuratView: React.FC = () => {
                       {s.dokumenSyarat.map((dok) => (
                         <span
                           key={dok.namaSyarat}
-                          className={`inline-block border text-[10px] px-2 py-0.5 rounded ${
+                          className={`inline-block border text-caption px-2 py-0.5 rounded ${
                             dok.terpenuhi
                               ? "bg-emerald-50 text-emerald-800 border-emerald-200"
                               : "bg-slate-50 text-slate-500 border-slate-200"
@@ -195,17 +247,29 @@ export const CrudSuratView: React.FC = () => {
                 </td>
                 <td className="p-3">
                   <select
+                    aria-label={`Status surat ${s.nomorTiket}`}
                     value={s.tahap}
-                    onChange={(e) => updateTahapSurat(s._id, Number(e.target.value) as 1 | 2 | 3 | 4, actorLabel)}
+                    onChange={(e) => changeStatus(s, e.target.value)}
                     className="p-2 border border-slate-300 rounded-md text-xs font-semibold bg-white"
                   >
-                    <option value={1}>{labelTahap[1]}</option>
-                    <option value={2}>{labelTahap[2]}</option>
-                    <option value={3}>{labelTahap[3]}</option>
-                    <option value={4} disabled={!canApproveFinal && s.tahap < 4}>
-                      {labelTahap[4]} {!canApproveFinal ? "(Otoritas Kades)" : ""}
-                    </option>
+                    {TAHAP_NORMAL.map((step) => (
+                      <option key={step} value={step} disabled={step === 4 && !canApproveFinal}>
+                        {labelTahap(step)}{step === 4 && !canApproveFinal ? " (Otoritas Kades)" : ""}
+                      </option>
+                    ))}
+                    <option value="perbaikan">{TAHAP_LABELS.perbaikan}</option>
+                    <option value="ditolak">{TAHAP_LABELS.ditolak}</option>
                   </select>
+                  {typeof s.tahap === "string" && (
+                    <div className="mt-2 text-xs text-slate-700 max-w-xs">
+                      <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">
+                        <strong>Alasan:</strong> {s.riwayatTahap[s.riwayatTahap.length - 1].alasan}
+                      </p>
+                      <button onClick={() => changeStatus(s, String(s.tahap))} className="py-1 text-desa-blue underline">
+                        Ubah alasan
+                      </button>
+                    </div>
+                  )}
                 </td>
                 <td className="p-3 text-right space-x-2 whitespace-nowrap">
                   {canApproveFinal && s.tahap === 3 && (

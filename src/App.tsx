@@ -4,7 +4,6 @@ import { AuthProvider } from "./context/AuthContext";
 import { DesaDataProvider, useDesaData } from "./context/DesaDataContext";
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
-import { FloatingWA } from "./components/layout/FloatingWA";
 import { BerandaPage } from "./pages/beranda";
 import { ProfilLembagaPage } from "./pages/profil";
 import { DetailLembagaPage } from "./pages/profil/DetailLembagaPage";
@@ -52,13 +51,12 @@ const RouteEffects: React.FC = () => {
 };
 
 const PublicLayout: React.FC = () => (
-  <div className="min-h-screen bg-[#F5F7F6] font-sans text-desa-dark flex flex-col">
+  <div className="min-h-screen bg-desa-canvas font-sans text-desa-dark flex flex-col">
     <Navbar />
     <main className="flex-1">
       <Outlet />
     </main>
     <Footer />
-    <FloatingWA />
   </div>
 );
 

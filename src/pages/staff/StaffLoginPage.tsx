@@ -25,9 +25,9 @@ export const StaffLoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7F6] flex items-center justify-center px-4 py-10">
+    <div className="min-h-screen bg-desa-canvas flex items-center justify-center px-4 py-10">
       <div className="max-w-md w-full bg-white rounded-lg border border-slate-200 overflow-hidden shadow-xs">
-        <div className="bg-[#0F2437] p-6 text-white space-y-3 border-b-2 border-desa-blue">
+        <div className="bg-desa-dark p-6 text-white space-y-3 border-b-2 border-desa-blue">
           <DesaLogo variant="light" size="md" />
           <div className="pt-2 space-y-1">
             <h1 className="font-heading text-lg font-bold">Portal Administrasi Perangkat Desa</h1>

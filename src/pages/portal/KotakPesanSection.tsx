@@ -1,6 +1,7 @@
 import React from "react";
 import { useAuth } from "../../context/AuthContext";
 import { useDesaData } from "../../context/DesaDataContext";
+import { TAHAP_LABELS } from "../../config/surat";
 
 export const KotakPesanSection: React.FC = () => {
   const { session } = useAuth();
@@ -26,12 +27,17 @@ export const KotakPesanSection: React.FC = () => {
                     {s.jenisSurat} ({s.nomorTiket})
                   </p>
                   <span className="text-xs font-medium text-desa-blue bg-desa-blueLight px-2 py-0.5 rounded">
-                    Tahap {s.tahap} / 4
+                    {typeof s.tahap === "number" ? `Tahap ${s.tahap} / 4` : TAHAP_LABELS[s.tahap]}
                   </span>
                 </div>
                 <p className="text-xs text-slate-600">
-                  Status terkini: <strong>{latest?.label}</strong> oleh {latest?.oleh} ({s.tanggal}).
+                  Status terkini: <strong>{latest?.label}</strong> oleh {latest?.oleh} ({new Date(latest.waktu).toLocaleDateString("id-ID")}).
                 </p>
+                {latest?.alasan && (
+                  <p className="text-sm whitespace-pre-wrap [overflow-wrap:anywhere]">
+                    <strong>Alasan petugas:</strong> {latest.alasan}
+                  </p>
+                )}
               </div>
             );
           })}
