@@ -20,21 +20,15 @@ export const ProfilLembagaPage: React.FC = () => {
       <div className="inline-flex gap-1 bg-white p-1 rounded-lg border border-slate-200">
         <button
           onClick={() => setSubTab("profil")}
-          className={`px-4 py-1.5 rounded-md font-semibold text-sm transition ${
-            subTab === "profil"
-              ? "bg-desa-blue text-white"
-              : "text-slate-600 hover:text-desa-dark"
-          }`}
+          aria-pressed={subTab === "profil"}
+          className="choice px-4 py-1.5 rounded-md  text-sm"
         >
           Profil Desa
         </button>
         <button
           onClick={() => setSubTab("lembaga")}
-          className={`px-4 py-1.5 rounded-md font-semibold text-sm transition ${
-            subTab === "lembaga"
-              ? "bg-desa-blue text-white"
-              : "text-slate-600 hover:text-desa-dark"
-          }`}
+          aria-pressed={subTab === "lembaga"}
+          className="choice px-4 py-1.5 rounded-md  text-sm"
         >
           Lembaga Desa ({lembagaList.length})
         </button>

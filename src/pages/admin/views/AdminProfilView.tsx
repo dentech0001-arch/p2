@@ -29,7 +29,7 @@ export const AdminProfilView: React.FC = () => {
             {initials}
           </div>
           <div className="space-y-1 min-w-0 flex-1">
-            <span className={`inline-block text-caption font-semibold px-2.5 py-0.5 rounded ${config.badgeClass}`}>
+            <span className="inline-block text-caption font-semibold px-2.5 py-0.5 rounded status-info border">
               {config.label}
             </span>
             <h3 className="font-heading text-xl font-bold text-desa-dark">{staff.nama}</h3>
@@ -70,7 +70,7 @@ export const AdminProfilView: React.FC = () => {
                 <Link
                   key={key}
                   to={`${STAFF_DASHBOARD_PATH}/${meta.slug}`}
-                  className="text-xs font-semibold bg-desa-blueLight hover:bg-desa-blue text-desa-blue hover:text-white px-3 py-1.5 rounded-md transition"
+                  className="text-xs font-semibold bg-desa-blueLight hover:bg-blue-100 text-desa-blue hover:text-desa-blueDeep px-3 py-1.5 rounded-md transition"
                 >
                   {meta.label}
                 </Link>

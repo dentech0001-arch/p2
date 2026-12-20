@@ -92,7 +92,7 @@ export const DetailBeritaPage: React.FC = () => {
               {berita.judul}
             </h1>
 
-            <p className="text-[16px] text-slate-600 leading-relaxed border-l-4 border-desa-orange pl-4 bg-desa-canvas py-2.5 pr-3 rounded-r-lg">
+            <p className="text-[16px] text-slate-600 leading-relaxed border-l-4 border-desa-blue pl-4 bg-desa-canvas py-2.5 pr-3 rounded-r-lg">
               {berita.ringkasan}
             </p>
           </div>
@@ -136,7 +136,7 @@ export const DetailBeritaPage: React.FC = () => {
                   )}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-3.5 py-1.5 rounded-lg bg-desa-orange hover:bg-desa-orangeBright text-white text-xs font-medium transition"
+                  className="px-3.5 py-1.5 rounded-lg bg-desa-blue hover:bg-desa-blueDeep text-white text-xs font-medium transition"
                 >
                   Bagikan ke WhatsApp
                 </a>
@@ -174,7 +174,7 @@ export const DetailBeritaPage: React.FC = () => {
             </div>
             <Link
               to="/#highlight-desa"
-              className="block text-center bg-desa-blueLight hover:bg-desa-blue text-desa-blue hover:text-white font-semibold py-2 rounded-lg text-xs transition"
+              className="block text-center bg-desa-blueLight hover:bg-blue-100 text-desa-blue hover:text-desa-blueDeep font-semibold py-2 rounded-lg text-xs transition"
             >
               Lihat Pengumuman & Agenda di Beranda →
             </Link>

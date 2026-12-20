@@ -37,7 +37,7 @@ export const LoginPage: React.FC = () => {
             <div className="pb-4 border-b border-white/15">
               <DesaLogo variant="light" size="lg" />
             </div>
-            <p className="text-caption font-bold uppercase tracking-wider text-orange-200">
+            <p className="text-caption font-bold uppercase tracking-wider text-blue-200">
               Layanan Mandiri Warga
             </p>
             <h1 className="font-heading text-2xl sm:text-3xl leading-tight font-bold">

@@ -94,7 +94,7 @@ export const BeritaLapakPreview: React.FC = () => {
                 <div className="p-5 space-y-1.5">
                   <p className="text-xs font-medium text-slate-500">{produk.kategori}</p>
                   <h3 className="font-heading text-base font-bold text-desa-dark">{produk.nama}</h3>
-                  <p className="text-desa-orange font-bold text-base">{produk.harga}</p>
+                  <p className="text-desa-blueDeep font-bold text-base">{produk.harga}</p>
                   <p className="text-xs text-slate-500">Penjual: {produk.penjual}</p>
                 </div>
               </div>

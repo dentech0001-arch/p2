@@ -67,11 +67,7 @@ export const TrackingSuratSection: React.FC<{ tiketBaru?: string }> = ({ tiketBa
               aria-pressed={filterTahap === id}
               type="button"
               onClick={() => setFilterTahap(id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                filterTahap === id
-                  ? "bg-desa-blue text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-              }`}
+              className="choice px-3 py-1.5 rounded-lg text-xs"
             >
               {filters[id]} ({suratMilikWarga.filter((s) => matches(id, s.tahap)).length})
             </button>

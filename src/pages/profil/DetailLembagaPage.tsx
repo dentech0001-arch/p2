@@ -55,7 +55,7 @@ export const DetailLembagaPage: React.FC = () => {
           <h1 className="font-heading text-[30px] sm:text-[36px] font-bold text-desa-dark leading-tight">
             {lembaga.nama}
           </h1>
-          <p className="text-base font-medium text-desa-orange">{lembaga.kepanjangan}</p>
+          <p className="text-base font-medium text-desa-blueDeep">{lembaga.kepanjangan}</p>
         </div>
 
         <p className="text-[15px] text-slate-700 leading-relaxed max-w-3xl">
@@ -64,19 +64,19 @@ export const DetailLembagaPage: React.FC = () => {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-3 border-t border-slate-100">
           <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200/80">
-            <p className="text-caption font-bold uppercase text-slate-400">Ketua</p>
+            <p className="text-caption font-bold uppercase text-slate-500">Ketua</p>
             <p className="text-sm font-bold text-desa-dark mt-0.5">{lembaga.ketua}</p>
           </div>
           <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200/80">
-            <p className="text-caption font-bold uppercase text-slate-400">Sekretaris</p>
+            <p className="text-caption font-bold uppercase text-slate-500">Sekretaris</p>
             <p className="text-sm font-bold text-desa-dark mt-0.5">{lembaga.sekretaris}</p>
           </div>
           <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200/80">
-            <p className="text-caption font-bold uppercase text-slate-400">Bendahara</p>
+            <p className="text-caption font-bold uppercase text-slate-500">Bendahara</p>
             <p className="text-sm font-bold text-desa-dark mt-0.5">{lembaga.bendahara}</p>
           </div>
           <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200/80">
-            <p className="text-caption font-bold uppercase text-slate-400">Sekretariat</p>
+            <p className="text-caption font-bold uppercase text-slate-500">Sekretariat</p>
             <p className="text-sm font-semibold text-desa-dark mt-0.5">{lembaga.alamatSekretariat}</p>
           </div>
         </div>
@@ -107,7 +107,7 @@ export const DetailLembagaPage: React.FC = () => {
             <ul className="space-y-2 text-sm text-slate-700">
               {lembaga.programKerja.map((prog, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <span className="text-desa-orange font-bold mt-0.5">•</span>
+                  <span className="text-desa-blueDeep font-bold mt-0.5">•</span>
                   <span>{prog}</span>
                 </li>
               ))}
@@ -135,7 +135,7 @@ export const DetailLembagaPage: React.FC = () => {
           </div>
           <Link
             to="/profil"
-            className="block text-center bg-desa-blueLight hover:bg-desa-blue text-desa-blue hover:text-white font-semibold py-2 rounded-lg text-xs transition"
+            className="block text-center bg-desa-blueLight hover:bg-blue-100 text-desa-blue hover:text-desa-blueDeep font-semibold py-2 rounded-lg text-xs transition"
           >
             ← Semua Profil & Lembaga
           </Link>

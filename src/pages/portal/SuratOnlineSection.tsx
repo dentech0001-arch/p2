@@ -132,7 +132,7 @@ export const SuratOnlineSection: React.FC<SuratOnlineSectionProps> = ({ onGoTrac
           {selectedSuratMeta.fieldTambahan.map((field) => (
             <div key={field.key}>
               <label className="block text-xs font-semibold text-desa-dark mb-1">
-                {field.label} {field.required && <span className="text-red-500">*</span>}
+                {field.label} {field.required && <span className="text-red-700">*</span>}
               </label>
               {field.type === "textarea" ? (
                 <textarea
@@ -158,7 +158,7 @@ export const SuratOnlineSection: React.FC<SuratOnlineSectionProps> = ({ onGoTrac
 
           <div>
             <label className="block text-xs font-semibold text-desa-dark mb-1">
-              Keperluan / Keterangan Tambahan <span className="text-red-500">*</span>
+              Keperluan / Keterangan Tambahan <span className="text-red-700">*</span>
             </label>
             <input
               type="text"
@@ -185,7 +185,7 @@ export const SuratOnlineSection: React.FC<SuratOnlineSectionProps> = ({ onGoTrac
                   {opsional ? (
                     <span className="text-caption font-medium text-slate-600">(Tidak wajib)</span>
                   ) : (
-                    <span className="text-red-500">*</span>
+                    <span className="text-red-700">*</span>
                   )}
                 </label>
                 <input
@@ -207,7 +207,7 @@ export const SuratOnlineSection: React.FC<SuratOnlineSectionProps> = ({ onGoTrac
 
         <button
           type="submit"
-          className="w-full bg-desa-orangeAccent hover:bg-orange-300 text-desa-dark px-5 py-3 rounded-card font-semibold transition shadow-xs"
+          className="w-full action-surat px-5 py-3 rounded-card transition shadow-xs"
         >
           Kirim Pengajuan Surat
         </button>

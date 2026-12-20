@@ -9,9 +9,6 @@ export interface StaffRoleConfig {
   panelTitle: string;
   loginPath: string;
   dashboardPath: string;
-  badgeClass: string;
-  headerBgClass: string;
-  buttonClass: string;
   description: string;
   permissions: CmsMenuKey[];
   canApproveFinalSurat: boolean;
@@ -24,9 +21,6 @@ export const STAFF_ROLE_CONFIG: Record<StaffRole, StaffRoleConfig> = {
     panelTitle: "Admin IT Desa",
     loginPath: STAFF_LOGIN_PATH,
     dashboardPath: STAFF_DASHBOARD_PATH,
-    badgeClass: "bg-violet-700 text-white",
-    headerBgClass: "bg-violet-900",
-    buttonClass: "bg-violet-700 hover:bg-violet-800 text-white",
     description: "Pengelolaan tampilan website desa: identitas, logo, nomor WA, alamat kantor, hero, dan profil desa.",
     permissions: [
       "profil",
@@ -44,9 +38,6 @@ export const STAFF_ROLE_CONFIG: Record<StaffRole, StaffRoleConfig> = {
     panelTitle: "Kepala Desa",
     loginPath: STAFF_LOGIN_PATH,
     dashboardPath: STAFF_DASHBOARD_PATH,
-    badgeClass: "bg-amber-700 text-white",
-    headerBgClass: "bg-slate-900 border-b-4 border-amber-600",
-    buttonClass: "bg-slate-900 hover:bg-slate-800 text-white",
     description: "Pengesahan akhir surat (ACC Kades), pengawasan APBDes, regulasi, dan seluruh data desa.",
     permissions: [
       "profil",
@@ -69,9 +60,6 @@ export const STAFF_ROLE_CONFIG: Record<StaffRole, StaffRoleConfig> = {
     panelTitle: "Sekretaris Desa",
     loginPath: STAFF_LOGIN_PATH,
     dashboardPath: STAFF_DASHBOARD_PATH,
-    badgeClass: "bg-desa-blue text-white",
-    headerBgClass: "bg-desa-blue",
-    buttonClass: "bg-desa-blue hover:bg-desa-blueDeep text-white",
     description: "Koordinasi administrasi desa, verifikasi surat, kependudukan, bansos, regulasi, dan APBDes.",
     permissions: [
       "profil",
@@ -93,9 +81,6 @@ export const STAFF_ROLE_CONFIG: Record<StaffRole, StaffRoleConfig> = {
     panelTitle: "Kaur Keuangan",
     loginPath: STAFF_LOGIN_PATH,
     dashboardPath: STAFF_DASHBOARD_PATH,
-    badgeClass: "bg-emerald-700 text-white",
-    headerBgClass: "bg-emerald-800",
-    buttonClass: "bg-emerald-700 hover:bg-emerald-800 text-white",
     description: "Pengelolaan APBDes, realisasi pendapatan, pelaksanaan belanja, dan pembiayaan.",
     permissions: ["profil", "anggaran"],
     canApproveFinalSurat: false,
@@ -106,9 +91,6 @@ export const STAFF_ROLE_CONFIG: Record<StaffRole, StaffRoleConfig> = {
     panelTitle: "Kaur Umum",
     loginPath: STAFF_LOGIN_PATH,
     dashboardPath: STAFF_DASHBOARD_PATH,
-    badgeClass: "bg-indigo-700 text-white",
-    headerBgClass: "bg-indigo-800",
-    buttonClass: "bg-indigo-700 hover:bg-indigo-800 text-white",
     description: "Tata usaha umum, publikasi berita desa, pengumuman resmi, dan data lembaga desa.",
     permissions: ["profil", "berita", "pengumuman", "lembaga"],
     canApproveFinalSurat: false,
@@ -119,9 +101,6 @@ export const STAFF_ROLE_CONFIG: Record<StaffRole, StaffRoleConfig> = {
     panelTitle: "Kaur Perencanaan",
     loginPath: STAFF_LOGIN_PATH,
     dashboardPath: STAFF_DASHBOARD_PATH,
-    badgeClass: "bg-cyan-700 text-white",
-    headerBgClass: "bg-cyan-800",
-    buttonClass: "bg-cyan-700 hover:bg-cyan-800 text-white",
     description: "Perencanaan APBDes/RKPDes serta dokumentasi produk hukum dan regulasi desa.",
     permissions: ["profil", "anggaran", "hukum"],
     canApproveFinalSurat: false,
@@ -132,9 +111,6 @@ export const STAFF_ROLE_CONFIG: Record<StaffRole, StaffRoleConfig> = {
     panelTitle: "Kasi Pelayanan",
     loginPath: STAFF_LOGIN_PATH,
     dashboardPath: STAFF_DASHBOARD_PATH,
-    badgeClass: "bg-desa-orange text-white",
-    headerBgClass: "bg-desa-orange",
-    buttonClass: "bg-desa-orange hover:bg-desa-orangeBright text-white",
     description: "Pelayanan loket surat warga, verifikasi persyaratan berkas, dan Lapak UMKM.",
     permissions: ["profil", "surat", "umkm"],
     canApproveFinalSurat: false,
@@ -145,9 +121,6 @@ export const STAFF_ROLE_CONFIG: Record<StaffRole, StaffRoleConfig> = {
     panelTitle: "Kasi Pemerintahan",
     loginPath: STAFF_LOGIN_PATH,
     dashboardPath: STAFF_DASHBOARD_PATH,
-    badgeClass: "bg-sky-700 text-white",
-    headerBgClass: "bg-sky-800",
-    buttonClass: "bg-sky-700 hover:bg-sky-800 text-white",
     description: "Database kependudukan (NIK/KK), produk hukum pemerintahan, dan lembaga kemasyarakatan.",
     permissions: ["profil", "penduduk", "hukum", "lembaga"],
     canApproveFinalSurat: false,
@@ -158,9 +131,6 @@ export const STAFF_ROLE_CONFIG: Record<StaffRole, StaffRoleConfig> = {
     panelTitle: "Kasi Kesejahteraan",
     loginPath: STAFF_LOGIN_PATH,
     dashboardPath: STAFF_DASHBOARD_PATH,
-    badgeClass: "bg-teal-700 text-white",
-    headerBgClass: "bg-teal-800",
-    buttonClass: "bg-teal-700 hover:bg-teal-800 text-white",
     description: "Pengelolaan data penerima bantuan sosial (bansos), UMKM warga, dan berita kesra.",
     permissions: ["profil", "bansos", "umkm", "berita"],
     canApproveFinalSurat: false,

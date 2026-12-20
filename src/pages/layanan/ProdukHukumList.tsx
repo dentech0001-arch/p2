@@ -16,11 +16,8 @@ export const ProdukHukumList: React.FC = () => {
           <button
             key={kat}
             onClick={() => setKategori(kat)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-              kategori === kat
-                ? "bg-desa-blue text-white"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-            }`}
+            aria-pressed={kategori === kat}
+            className="choice px-3 py-1.5 rounded-lg text-xs"
           >
             {kat}
           </button>
@@ -31,7 +28,7 @@ export const ProdukHukumList: React.FC = () => {
         {filtered.map((hukum) => (
           <div key={hukum._id} className="p-4 sm:px-5 flex flex-wrap justify-between items-center gap-4">
             <div className="space-y-0.5 max-w-2xl">
-              <span className="text-caption font-bold uppercase text-desa-orange">
+              <span className="text-caption font-bold uppercase text-desa-blueDeep">
                 {hukum.kategori} • {hukum.tahun}
               </span>
               <h3 className="font-bold text-desa-dark text-sm sm:text-base">

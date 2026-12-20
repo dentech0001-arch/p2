@@ -78,7 +78,7 @@ export const StaffLoginPage: React.FC = () => {
           </button>
 
           <div className="pt-2 border-t border-slate-100 flex justify-between items-center text-xs">
-            <span className="text-slate-400">Akses Internal Pemerintah Desa</span>
+            <span className="text-slate-500">Akses Internal Pemerintah Desa</span>
             <Link to="/" className="text-desa-blue hover:underline font-medium">
               ← Website Publik
             </Link>

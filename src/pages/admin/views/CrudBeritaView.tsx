@@ -144,7 +144,7 @@ export const CrudBeritaView: React.FC = () => {
             </div>
             <div className="space-x-2 whitespace-nowrap">
               <button onClick={() => handleEdit(b)} className="text-desa-blue text-xs font-semibold hover:underline">Edit</button>
-              <button onClick={() => hapusBerita(b._id)} className="text-red-600 text-xs font-semibold hover:underline">Hapus</button>
+              <button onClick={() => hapusBerita(b._id)} className="text-red-700 text-xs font-semibold hover:underline">Hapus</button>
             </div>
           </div>
         ))}

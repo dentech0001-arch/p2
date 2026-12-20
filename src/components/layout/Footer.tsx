@@ -27,17 +27,17 @@ export const Footer: React.FC = () => {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
           <div className="space-y-3 lg:col-span-1">
             <DesaLogo variant="light" />
-            <p className="text-xs text-slate-400 leading-relaxed pt-1">
+            <p className="text-xs text-slate-300 leading-relaxed pt-1">
               {desaSettings.alamatKantor}
             </p>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-300 leading-relaxed">
               {desaSettings.deskripsiKantor}
             </p>
           </div>
 
           <div className="space-y-2.5">
             <h3 className="font-heading font-semibold text-sm text-white">Pemerintahan</h3>
-            <ul className="space-y-1.5 text-xs text-slate-400">
+            <ul className="space-y-1.5 text-xs text-slate-300">
               <li><Link to="/profil" className="hover:text-white transition">Profil & Lembaga Desa</Link></li>
               <li><Link to="/data" className="hover:text-white transition">Data Demografi & APBDes</Link></li>
               <li><Link to="/layanan" className="hover:text-white transition">Produk Hukum (JDIH)</Link></li>
@@ -47,7 +47,7 @@ export const Footer: React.FC = () => {
 
           <div className="space-y-2.5">
             <h3 className="font-heading font-semibold text-sm text-white">Layanan Publik</h3>
-            <ul className="space-y-1.5 text-xs text-slate-400">
+            <ul className="space-y-1.5 text-xs text-slate-300">
               <li><Link to="/login" className="hover:text-white transition">Portal Layanan Warga</Link></li>
               <li><Link to="/layanan" className="hover:text-white transition">Panduan Syarat Surat</Link></li>
               <li><Link to="/potensi" className="hover:text-white transition">Potensi & Lapak UMKM</Link></li>
@@ -57,7 +57,7 @@ export const Footer: React.FC = () => {
 
           <div className="space-y-2.5">
             <h3 className="font-heading font-semibold text-sm text-white">Kontak & Jam Layanan</h3>
-            <div className="text-xs text-slate-400 space-y-1.5">
+            <div className="text-xs text-slate-300 space-y-1.5">
               <p>{desaSettings.jamPelayanan}</p>
               <p>Jumat: <span className="text-slate-200">{desaSettings.jamJumat}</span></p>
               <p>Hotline: <span className="text-white font-medium">{desaSettings.noHotlineDisplay}</span></p>
@@ -65,9 +65,9 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+        <div className="pt-5 border-t border-white/25 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
           <p>© {new Date().getFullYear()} Pemerintah {desaSettings.namaDesa}.</p>
-          <p className="text-slate-500">{desaSettings.kecamatan} • {desaSettings.kabupaten}</p>
+          <p className="text-slate-300">{desaSettings.kecamatan} • {desaSettings.kabupaten}</p>
         </div>
       </div>
     </footer>

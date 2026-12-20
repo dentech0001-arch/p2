@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useDesaData } from "../../../context/DesaDataContext";
 import { useAuth } from "../../../context/AuthContext";
 import { DAFTAR_JENIS_SURAT_DESA } from "../../../data/jenisSuratList";
-import { labelTahap, TAHAP_LABELS, TAHAP_NORMAL } from "../../../config/surat";
+import { labelTahap, statusClass, TAHAP_LABELS, TAHAP_NORMAL } from "../../../config/surat";
 import { PengajuanSurat, StaffRole } from "../../../types/desa";
 import { STAFF_ROLE_CONFIG } from "../../../config/staffRoles";
 import { ExportButtons } from "../../../components/ui/ExportButtons";
@@ -250,7 +250,7 @@ export const CrudSuratView: React.FC = () => {
                     aria-label={`Status surat ${s.nomorTiket}`}
                     value={s.tahap}
                     onChange={(e) => changeStatus(s, e.target.value)}
-                    className="p-2 border border-slate-300 rounded-md text-xs font-semibold bg-white"
+                    className={`p-2 border rounded-md text-xs font-semibold ${statusClass(s.tahap)}`}
                   >
                     {TAHAP_NORMAL.map((step) => (
                       <option key={step} value={step} disabled={step === 4 && !canApproveFinal}>
@@ -275,14 +275,14 @@ export const CrudSuratView: React.FC = () => {
                   {canApproveFinal && s.tahap === 3 && (
                     <button
                       onClick={() => updateTahapSurat(s._id, 4, actorLabel)}
-                      className="bg-emerald-600 text-white px-2.5 py-1 rounded text-xs font-semibold"
+                      className="bg-desa-blue hover:bg-desa-blueDeep text-white px-2.5 py-1 rounded text-xs font-semibold"
                     >
                       ACC Kades
                     </button>
                   )}
                   <button
                     onClick={() => hapusSurat(s._id)}
-                    className="text-red-600 hover:underline text-xs font-semibold"
+                    className="text-red-700 hover:underline text-xs font-semibold"
                   >
                     Hapus
                   </button>

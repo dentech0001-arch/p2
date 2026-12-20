@@ -17,21 +17,15 @@ export const LayananRegulasiPage: React.FC = () => {
       <div className="inline-flex gap-1 bg-white p-1 rounded-lg border border-slate-200">
         <button
           onClick={() => setActiveTab("surat")}
-          className={`px-4 py-1.5 rounded-md text-sm font-semibold transition ${
-            activeTab === "surat"
-              ? "bg-desa-blue text-white"
-              : "text-slate-600 hover:text-desa-dark"
-          }`}
+          aria-pressed={activeTab === "surat"}
+          className="choice px-4 py-1.5 rounded-md text-sm"
         >
           Panduan Surat
         </button>
         <button
           onClick={() => setActiveTab("regulasi")}
-          className={`px-4 py-1.5 rounded-md text-sm font-semibold transition ${
-            activeTab === "regulasi"
-              ? "bg-desa-blue text-white"
-              : "text-slate-600 hover:text-desa-dark"
-          }`}
+          aria-pressed={activeTab === "regulasi"}
+          className="choice px-4 py-1.5 rounded-md text-sm"
         >
           Regulasi Desa (JDIH)
         </button>

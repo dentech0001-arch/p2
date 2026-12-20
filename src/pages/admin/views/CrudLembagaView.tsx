@@ -151,7 +151,7 @@ export const CrudLembagaView: React.FC = () => {
             >
               Batal
             </button>
-            <button type="submit" className="bg-desa-orange hover:bg-desa-orangeBright text-white px-4 py-2 rounded-md text-xs font-semibold">
+            <button type="submit" className="bg-desa-blue hover:bg-desa-blueDeep text-white px-4 py-2 rounded-md text-xs font-semibold">
               {editLembagaId ? "Update Lembaga" : "Simpan Lembaga"}
             </button>
           </div>
@@ -174,7 +174,7 @@ export const CrudLembagaView: React.FC = () => {
               <button onClick={() => handleEdit(l)} className="text-desa-blue text-xs font-semibold hover:underline">
                 Edit
               </button>
-              <button onClick={() => hapusLembaga(l._id)} className="text-red-600 text-xs font-semibold hover:underline">
+              <button onClick={() => hapusLembaga(l._id)} className="text-red-700 text-xs font-semibold hover:underline">
                 Hapus
               </button>
             </div>

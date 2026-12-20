@@ -17,7 +17,6 @@ export const TransparansiAnggaran: React.FC = () => {
         {anggaranList.map((ang, idx) => {
           const val = parseNominal(ang.nominal);
           const pct = Math.max(8, Math.round((val / maxAnggaran) * 100));
-          const isEven = idx % 2 === 1;
           return (
             <div
               key={ang._id}
@@ -32,9 +31,7 @@ export const TransparansiAnggaran: React.FC = () => {
                     width: `${pct}%`,
                     animationDelay: `${idx * 120}ms`,
                   }}
-                  className={`animate-chart-grow-x h-full rounded-full ${
-                    isEven ? "bg-desa-orange" : "bg-desa-blue"
-                  }`}
+                  className="animate-chart-grow-x h-full rounded-full bg-desa-blue"
                 />
               </div>
               <p className="text-xs text-slate-500">{ang.desc}</p>

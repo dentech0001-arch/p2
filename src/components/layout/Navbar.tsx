@@ -35,17 +35,17 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-desa-blue text-white border-b border-desa-blueDeep shadow-sm">
+    <header className="sticky top-0 z-40 bg-white text-desa-dark border-b border-slate-200">
       {!isPortalWarga && (
-        <div className="bg-desa-blueDeep text-slate-200 text-caption hidden sm:block">
+        <div className="bg-desa-blueDeep text-blue-50 text-caption hidden sm:block">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 h-8 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
               <span className="truncate">{desaSettings.tagline}</span>
-              <span className="text-slate-500 hidden md:inline">|</span>
+              <span className="text-blue-200 hidden md:inline">|</span>
               <span className="hidden md:inline whitespace-nowrap">{desaSettings.jamPelayanan}</span>
             </div>
             <div className="flex items-center gap-4 shrink-0">
-              <span className="whitespace-nowrap text-orange-200 font-medium">
+              <span className="whitespace-nowrap text-white font-semibold">
                 Hotline: {desaSettings.noHotlineDisplay}
               </span>
             </div>
@@ -56,7 +56,7 @@ export const Navbar: React.FC = () => {
       <div className="max-w-6xl mx-auto px-3 sm:px-6 min-h-16 flex items-center justify-between gap-2 sm:gap-3">
         {isPortalWarga ? (
           <div className="min-w-0 flex-1 py-2">
-            <DesaLogo variant="light" size="sm" />
+            <DesaLogo variant="dark" size="sm" />
           </div>
         ) : (
           <Link
@@ -64,7 +64,7 @@ export const Navbar: React.FC = () => {
             aria-label={`Beranda ${desaSettings.namaDesa}`}
             className="min-w-0 flex-1 py-2 lg:flex-initial"
           >
-            <DesaLogo variant="light" size="sm" />
+            <DesaLogo variant="dark" size="sm" />
           </Link>
         )}
 
@@ -76,10 +76,11 @@ export const Navbar: React.FC = () => {
                 <Link
                   key={item.path}
                   to={item.path}
+                  aria-current={active ? "page" : undefined}
                   className={`h-full inline-flex items-center border-b-2 whitespace-nowrap transition-colors ${
                     active
-                      ? "border-desa-orangeAccent text-white font-semibold"
-                      : "border-transparent text-blue-50 hover:text-white"
+                      ? "border-desa-blue text-desa-blue font-bold"
+                      : "border-transparent text-slate-700 hover:text-desa-blue hover:border-desa-blueSky"
                   }`}
                 >
                   {item.label}
@@ -95,7 +96,7 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={handleLogoutWarga}
-              className="bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold px-3.5 sm:px-4 py-2 rounded-md text-xs sm:text-sm whitespace-nowrap transition"
+              className="bg-white hover:bg-desa-blueLight border border-desa-blue text-desa-blue font-semibold px-3.5 sm:px-4 py-2 rounded-md text-xs sm:text-sm whitespace-nowrap transition"
             >
               Keluar
             </button>
@@ -103,14 +104,14 @@ export const Navbar: React.FC = () => {
             <>
               <Link
                 to={session?.role === "warga" ? "/portal" : "/login"}
-                className="bg-desa-orangeAccent hover:bg-orange-300 text-desa-dark font-bold px-2.5 sm:px-4 h-10 inline-flex items-center rounded-lg text-xs sm:text-sm whitespace-nowrap transition"
+                className="bg-desa-blue hover:bg-desa-blueDeep text-white font-bold px-2.5 sm:px-4 h-10 inline-flex items-center rounded-lg text-xs sm:text-sm whitespace-nowrap transition"
               >
                 Portal<span className="max-[479px]:sr-only">&nbsp;Warga</span>
               </Link>
 
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="lg:hidden h-10 w-10 inline-flex items-center justify-center rounded-lg border border-white/30 hover:bg-white/15"
+                className="lg:hidden h-10 w-10 inline-flex items-center justify-center rounded-lg border border-desa-blueSky text-desa-blue hover:bg-desa-blueLight"
                 aria-label={mobileOpen ? "Tutup menu" : "Menu"}
                 aria-expanded={mobileOpen}
               >
@@ -124,16 +125,17 @@ export const Navbar: React.FC = () => {
       </div>
 
       {!isPortalWarga && mobileOpen && (
-        <div className="lg:hidden bg-desa-blueDeep border-t border-white/15 px-4 py-3 space-y-1">
+        <div className="lg:hidden bg-white shadow-lg border-t border-slate-200 px-4 py-3 space-y-1">
           {navItems.map((item) => (
             <Link
               key={item.path}
               to={item.path}
+              aria-current={isNavActive(item.path) ? "page" : undefined}
               onClick={() => setMobileOpen(false)}
               className={`block py-2 px-3 rounded-md text-sm ${
                 isNavActive(item.path)
-                  ? "bg-white/15 text-orange-200 font-semibold"
-                  : "text-blue-50 hover:bg-white/10"
+                  ? "bg-desa-blueLight text-desa-blueDeep font-bold border-l-4 border-desa-blue"
+                  : "text-slate-700 hover:bg-desa-blueLight"
               }`}
             >
               {item.label}

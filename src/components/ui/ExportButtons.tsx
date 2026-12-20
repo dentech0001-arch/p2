@@ -13,7 +13,7 @@ export const ExportButtons: React.FC<ExportButtonsProps> = ({
   onImportRows,
 }) => {
   const fileRef = useRef<HTMLInputElement>(null);
-  const [importMsg, setImportMsg] = useState<string>("");
+  const [notice, setNotice] = useState<{ ok: boolean; text: string }>();
 
   const handleFileSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -21,28 +21,25 @@ export const ExportButtons: React.FC<ExportButtonsProps> = ({
     try {
       const rows = await readCsvFile(file);
       if (rows.length === 0) {
-        setImportMsg("File CSV kosong atau format header tidak valid.");
+        setNotice({ ok: false, text: "File CSV kosong atau format header tidak valid." });
       } else {
         const count = onImportRows(rows);
-        setImportMsg(
-          typeof count === "number"
-            ? `${count} baris berhasil diimpor.`
-            : `${rows.length} baris berhasil diimpor.`
-        );
+        const imported = count ?? rows.length;
+        setNotice({ ok: imported > 0, text: `${imported} baris berhasil diimpor.` });
       }
     } catch {
-      setImportMsg("Gagal membaca file CSV.");
+      setNotice({ ok: false, text: "Gagal membaca file CSV." });
     } finally {
       e.target.value = "";
-      setTimeout(() => setImportMsg(""), 4000);
+      setTimeout(() => setNotice(undefined), 4000);
     }
   };
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      {importMsg && (
-        <span className="text-caption font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">
-          {importMsg}
+      {notice && (
+        <span role="status" className={`text-caption font-medium border px-2.5 py-1 rounded ${notice.ok ? "status-success" : "status-error"}`}>
+          {notice.text}
         </span>
       )}
 

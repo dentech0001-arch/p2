@@ -44,9 +44,9 @@ export const HighlightInfoBeranda: React.FC = () => {
       <div className="grid lg:grid-cols-12 gap-6 items-stretch">
         <div className="lg:col-span-7 flex flex-col gap-4">
           {aktifPengumuman && (
-            <div className="bg-white p-6 rounded-lg border border-slate-200 border-l-4 border-l-desa-orange space-y-2.5">
+            <div className="bg-white p-6 rounded-lg border border-slate-200 border-l-4 border-l-desa-blue space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-caption font-bold uppercase tracking-wide text-desa-orange">
+                <span className="text-caption font-bold uppercase tracking-wide text-desa-blueDeep">
                   Pengumuman Resmi
                 </span>
                 <span className="text-xs text-slate-500">{aktifPengumuman.tanggal}</span>
