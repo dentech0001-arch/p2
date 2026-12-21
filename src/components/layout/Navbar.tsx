@@ -12,7 +12,8 @@ export const Navbar: React.FC = () => {
   const { desaSettings } = useDesaData();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isPortalWarga = pathname.startsWith("/portal") && session?.role === "warga" && Boolean(session.warga);
+  const isWarga = session?.role === "warga" && Boolean(session.warga);
+  const isPortalWarga = pathname.startsWith("/portal") && isWarga;
 
   const navItems = [
     { path: "/", label: "Beranda" },
@@ -103,10 +104,12 @@ export const Navbar: React.FC = () => {
           ) : (
             <>
               <Link
-                to={session?.role === "warga" ? "/portal" : "/login"}
+                to={isWarga ? "/portal" : "/login"}
                 className="bg-desa-blue hover:bg-desa-blueDeep text-white font-bold px-2.5 sm:px-4 h-10 inline-flex items-center rounded-lg text-xs sm:text-sm whitespace-nowrap transition"
               >
-                Portal<span className="max-[479px]:sr-only">&nbsp;Warga</span>
+                {isWarga ? (
+                  <>Portal<span className="max-[479px]:sr-only">&nbsp;Warga</span></>
+                ) : "Login"}
               </Link>
 
               <button
