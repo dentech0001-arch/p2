@@ -140,7 +140,7 @@ export const STAFF_ROLE_CONFIG: Record<StaffRole, StaffRoleConfig> = {
 export const ALL_STAFF_ROLES: StaffRoleConfig[] = Object.values(STAFF_ROLE_CONFIG);
 
 export const CMS_MENU_META: Record<CmsMenuKey, { label: string; slug: string; description: string }> = {
-  profil: { label: "Profil Saya", slug: "", description: "Informasi akun dan hak akses perangkat desa" },
+  profil: { label: "Profil Saya", slug: "profil", description: "Informasi akun dan hak akses perangkat desa" },
   tampilan: { label: "Pengaturan Tampilan", slug: "tampilan", description: "Identitas desa, logo, nomor WA, alamat, dan profil" },
   surat: { label: "Layanan Surat", slug: "surat", description: "Verifikasi berkas dan antrean surat" },
   penduduk: { label: "Data Penduduk", slug: "penduduk", description: "Master data NIK, KK, dan alamat warga" },

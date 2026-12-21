@@ -1,3 +1,4 @@
+import { Foto } from "../../components/ui/Foto";
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 import { useDesaData } from "../../context/DesaDataContext";
@@ -97,8 +98,8 @@ export const DetailBeritaPage: React.FC = () => {
             </p>
           </div>
 
-          <figure className="border-y border-slate-200 bg-slate-100">
-            <img
+          <figure className="[&:not(:has(img))]:hidden border-y border-slate-200 bg-slate-100">
+            <Foto
               src={coverFoto}
               alt={berita.judul}
               className="w-full max-h-[420px] object-cover"

@@ -61,9 +61,9 @@ export const Navbar: React.FC = () => {
         ) : (
           <Link
             to="/"
-            aria-label={`Beranda ${desaSettings.namaDesa}`}
             className="min-w-0 flex-1 py-2 lg:flex-initial"
           >
+            <span className="sr-only">Beranda </span>
             <DesaLogo variant="dark" size="sm" />
           </Link>
         )}

@@ -8,12 +8,12 @@ import { BeritaLapakPreview } from "./BeritaLapakPreview";
 
 export const BerandaPage: React.FC = () => {
   return (
-    <div className="space-y-10 lg:space-y-12 pb-8">
+    <div className="space-y-10 lg:space-y-12 pb-12 bg-white">
       <div>
         <PengumumanBanner />
         <HeroSection />
+        <StatistikRingkasanSection />
       </div>
-      <StatistikRingkasanSection />
       <HighlightInfoBeranda />
       <AksesCepatSambutan />
       <BeritaLapakPreview />

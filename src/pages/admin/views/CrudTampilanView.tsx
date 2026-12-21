@@ -290,8 +290,9 @@ export const CrudTampilanView: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">URL Foto Wilayah Hero</label>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">Foto beranda (opsional)</label>
             <input
+              placeholder="Kosongkan untuk memakai ilustrasi desa"
               value={form.heroFotoUrl}
               onChange={(e) => setField("heroFotoUrl", e.target.value)}
               className="w-full p-2 border border-slate-300 rounded-md text-sm"

@@ -1,3 +1,4 @@
+import { Foto } from "../../components/ui/Foto";
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -18,10 +19,10 @@ export const AksesCepatSambutan: React.FC = () => {
 
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-      <div className="lg:col-span-5 bg-white p-6 rounded-lg border border-slate-200 flex flex-col justify-between space-y-4">
+      <div className="lg:col-span-5 bg-white flex flex-col justify-between space-y-4">
         <div className="space-y-3">
           <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-            <h2 className="font-heading text-lg font-bold text-desa-dark">Akses Cepat Layanan Surat</h2>
+            <h2 className="section-title mb-0">Layanan surat</h2>
             <Link to="/layanan" className="text-xs font-semibold text-desa-blue hover:underline">
               22 Layanan →
             </Link>
@@ -41,7 +42,7 @@ export const AksesCepatSambutan: React.FC = () => {
                     <p className="text-sm font-semibold text-desa-dark group-hover:text-desa-blue transition">
                       {item.label}
                     </p>
-                    <p className="text-caption text-slate-500">{item.desc}</p>
+                    <p className="text-sm text-slate-500">{item.desc}</p>
                   </div>
                 </div>
                 <span className="text-slate-500 group-hover:text-desa-blue text-sm">→</span>
@@ -58,10 +59,10 @@ export const AksesCepatSambutan: React.FC = () => {
         </button>
       </div>
 
-      <div className="lg:col-span-7 bg-white p-6 rounded-lg border border-slate-200 flex flex-col justify-between gap-5">
+      <div className="lg:col-span-7 p-6 sm:p-8 bg-desa-canvas flex flex-col justify-between gap-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-          <h2 className="font-heading text-lg font-bold text-desa-dark">
-            Sambutan Kepala Desa
+          <h2 className="section-title mb-0">
+            Sambutan kepala desa
           </h2>
           <Link to="/profil" className="text-xs font-semibold text-desa-blue hover:underline">
             Profil Pemerintahan →
@@ -69,14 +70,14 @@ export const AksesCepatSambutan: React.FC = () => {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
-          <img
+          <Foto
             src={desaSettings.fotoKadesUrl}
             alt={desaSettings.namaKades}
             className="w-28 h-36 rounded-lg object-cover object-top border border-slate-200 shrink-0"
           />
 
-          <p className="text-slate-700 text-sm sm:text-[15px] leading-relaxed flex-1">
-            "{desaSettings.sambutanKades}"
+          <p className="font-display text-slate-700 text-lg leading-relaxed flex-1">
+            “{desaSettings.sambutanKades}”
           </p>
         </div>
 

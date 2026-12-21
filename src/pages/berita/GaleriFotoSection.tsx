@@ -1,3 +1,4 @@
+import { Foto } from "../../components/ui/Foto";
 import React from "react";
 
 export const GaleriFotoSection: React.FC = () => {
@@ -32,9 +33,7 @@ export const GaleriFotoSection: React.FC = () => {
       <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
         {galeriItems.map((item, idx) => (
           <figure key={idx} className="rounded-card overflow-hidden border border-slate-200 bg-desa-white">
-            <div className="h-40 bg-slate-100 overflow-hidden">
-              <img src={item.foto} alt={item.judul} className="w-full h-full object-cover" />
-            </div>
+            <Foto src={item.foto} alt={item.judul} className="w-full h-40 object-cover" />
             <figcaption className="p-3.5 space-y-1">
               <p className="text-caption text-slate-500">{item.tanggal}</p>
               <p className="font-heading font-bold text-sm text-desa-dark leading-snug">{item.judul}</p>

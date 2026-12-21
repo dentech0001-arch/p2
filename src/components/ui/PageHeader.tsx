@@ -8,16 +8,16 @@ interface PageHeaderProps {
 
 export const PageHeader: React.FC<PageHeaderProps> = ({ title, subtitle, badge }) => {
   return (
-    <div className="bg-gradient-to-r from-desa-blueLight to-white p-6 rounded-lg border border-desa-blueSky border-l-4 border-l-desa-blue space-y-1.5">
+    <div className="space-y-2">
       {badge && (
-        <p className="text-caption font-bold uppercase tracking-wider text-desa-blueDeep">
-          {badge}
+        <p className="flex items-center gap-2 text-xs font-semibold tracking-wide text-desa-blueDeep">
+          <span className="w-6 h-[3px] bg-desa-orange" /> {badge}
         </p>
       )}
-      <h1 className="font-heading text-2xl sm:text-3xl leading-tight font-bold text-desa-dark">
+      <h1 className="font-display text-3xl sm:text-4xl leading-tight font-semibold text-desa-dark">
         {title}
       </h1>
-      {subtitle && <p className="text-sm sm:text-[15px] text-slate-600 max-w-2xl">{subtitle}</p>}
+      {subtitle && <p className="text-[15px] sm:text-base text-slate-600 max-w-2xl">{subtitle}</p>}
     </div>
   );
 };

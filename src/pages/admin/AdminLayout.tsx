@@ -1,4 +1,7 @@
-import React, { useState } from "react";
+import { ArrowUpRight, ChevronRight, CircleUser, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
+import { menuIcons, menuPath } from "./menu";
+import { ANTREAN_SURAT } from "../../config/surat";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useDesaData } from "../../context/DesaDataContext";
@@ -39,7 +42,7 @@ export const CmsPermissionGuard: React.FC<{
           to={STAFF_DASHBOARD_PATH}
           className="inline-block bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-md"
         >
-          Kembali ke Profil Saya
+          Kembali ke dasbor
         </Link>
       </div>
     );
@@ -48,212 +51,111 @@ export const CmsPermissionGuard: React.FC<{
   return <>{children}</>;
 };
 
+const groups: { title: string; keys: CmsMenuKey[] }[] = [
+  { title: "Pelayanan", keys: ["surat", "penduduk", "bansos", "umkm"] },
+  { title: "Informasi desa", keys: ["berita", "pengumuman", "lembaga", "hukum", "anggaran"] },
+  { title: "Pengaturan", keys: ["tampilan", "profil"] },
+];
+
+const navStyle = ({ isActive }: { isActive: boolean }) =>
+  "flex items-center gap-3 text-sm px-3 py-2.5 rounded-md " +
+  (isActive ? "bg-desa-blue font-bold text-white" : "text-blue-50 hover:bg-white/10");
+
 export const AdminDashboardShell: React.FC = () => {
   const { session, logout } = useAuth();
-  const {
-    suratList,
-    wargaList,
-    beritaList,
-    pengumumanList,
-    umkmList,
-    hukumList,
-    lembagaList,
-  } = useDesaData();
+  const { suratList } = useDesaData();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
-  if (!session || session.role === "warga" || !session.staff) {
+  useEffect(() => setOpen(false), [pathname]);
+
+  if (!session?.staff || session.role === "warga") {
     return <Navigate to={STAFF_LOGIN_PATH} replace />;
   }
 
-  const currentRole = session.staff.role;
-  const roleConfig = STAFF_ROLE_CONFIG[currentRole];
-  const isKades = currentRole === "kades";
-  const suratBaru = suratList.filter((s) => s.tahap === 1 || s.tahap === 2).length;
-  const suratAccKades = suratList.filter((s) => s.tahap === 3).length;
-  const bansosCount = wargaList.filter((w) => w.statusBansos !== "Tidak Terdaftar (Mandiri)").length;
-
-  const badgeCounts: Partial<Record<CmsMenuKey, number>> = {
-    surat: isKades ? suratAccKades : suratBaru,
-    penduduk: wargaList.length,
-    bansos: bansosCount,
-    berita: beritaList.length,
-    pengumuman: pengumumanList.length,
-    umkm: umkmList.length,
-    hukum: hukumList.length,
-    lembaga: lembagaList.length,
-  };
-
-  const activeMenu =
-    roleConfig.permissions.find((key) => {
-      const slug = CMS_MENU_META[key].slug;
-      const target = slug ? `${STAFF_DASHBOARD_PATH}/${slug}` : STAFF_DASHBOARD_PATH;
-      return pathname === target;
-    }) || "profil";
-
-  const handleLogout = () => {
-    setMobileNavOpen(false);
-    logout();
-    navigate(STAFF_LOGIN_PATH);
-  };
+  const staff = session.staff;
+  const config = STAFF_ROLE_CONFIG[staff.role];
+  const active = config.permissions.find(key => pathname === menuPath(key));
+  const queue = ANTREAN_SURAT.find(q => q.id === (config.canApproveFinalSurat ? "kades" : "verifikasi"));
+  const pending = suratList.filter(s => queue?.cocok(s.tahap)).length;
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col lg:flex-row">
-      {/* Top Navbar khusus Mode Android / Mobile (< lg) */}
-      <header className="lg:hidden sticky top-0 z-40 bg-desa-dark text-white border-b border-white/10">
-        <div className="px-4 min-h-16 py-2 flex items-center justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <DesaLogo variant="light" size="sm" />
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="hidden sm:block text-caption font-semibold px-2 py-0.5 rounded status-info border">
-              {roleConfig.label}
-            </span>
-            <button
-              type="button"
-              onClick={() => setMobileNavOpen((v) => !v)}
-              aria-label="Menu Admin"
-              className="px-2.5 py-1.5 rounded-md border border-slate-700 bg-slate-800 text-xs font-semibold text-white flex items-center gap-1.5"
-            >
-              <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4" aria-hidden="true">
-                {mobileNavOpen ? (
-                  <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                ) : (
-                  <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                )}
-              </svg>
-              <span>{mobileNavOpen ? "Tutup" : "Menu"}</span>
-            </button>
-          </div>
-        </div>
-
-        {mobileNavOpen && (
-          <div className="bg-slate-900 border-t border-slate-800 px-3 py-3 space-y-1 max-h-[75vh] overflow-y-auto">
-            {roleConfig.permissions.map((key) => {
-              const meta = CMS_MENU_META[key];
-              const to = meta.slug ? `${STAFF_DASHBOARD_PATH}/${meta.slug}` : STAFF_DASHBOARD_PATH;
-              const badge = badgeCounts[key];
-              return (
-                <NavLink
-                  key={key}
-                  to={to}
-                  end={key === "profil"}
-                  onClick={() => setMobileNavOpen(false)}
-                  className={({ isActive }) =>
-                    `w-full flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition ${
-                      isActive
-                        ? "bg-desa-blue text-white font-semibold border-l-2 border-blue-200"
-                        : "text-slate-300 hover:bg-slate-800 hover:text-white"
-                    }`
-                  }
-                >
-                  <span>{meta.label}</span>
-                  {typeof badge === "number" && (
-                    <span className="text-caption bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded font-mono">
-                      {badge}
-                    </span>
-                  )}
-                </NavLink>
-              );
-            })}
-
-            <div className="pt-2 mt-2 border-t border-slate-800 flex items-center justify-between gap-2">
-              <Link
-                to="/"
-                onClick={() => setMobileNavOpen(false)}
-                className="px-3 py-1.5 rounded-md text-xs text-slate-300 hover:bg-slate-800"
-              >
-                Website Publik
-              </Link>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="px-3 py-1.5 rounded-md text-xs font-semibold bg-white/10 text-white border border-white/40"
-              >
-                Keluar (Logout)
-              </button>
-            </div>
-          </div>
-        )}
-      </header>
-
-      {/* Sidebar Kiri khusus Desktop (lg ke atas) */}
-      <aside className="hidden lg:flex lg:w-60 bg-desa-dark text-slate-200 flex-col justify-between shrink-0">
-        <div>
-          <div className="p-4 border-b border-slate-800 space-y-2.5">
-            <DesaLogo variant="light" size="sm" />
-            <div className="pt-2 border-t border-slate-800 space-y-0.5">
-              <p className="text-caption font-semibold uppercase text-blue-200">
-                {roleConfig.panelTitle}
-              </p>
-              <p className="text-xs font-medium text-white truncate">{session.staff.nama}</p>
-            </div>
-          </div>
-
-          <nav className="p-2.5 space-y-0.5">
-            {roleConfig.permissions.map((key) => {
-              const meta = CMS_MENU_META[key];
-              const to = meta.slug ? `${STAFF_DASHBOARD_PATH}/${meta.slug}` : STAFF_DASHBOARD_PATH;
-              const badge = badgeCounts[key];
-              return (
-                <NavLink
-                  key={key}
-                  to={to}
-                  end={key === "profil"}
-                  className={({ isActive }) =>
-                    `w-full flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition ${
-                      isActive
-                        ? "bg-desa-blue text-white font-semibold border-l-2 border-blue-200"
-                        : "text-slate-300 hover:bg-slate-800 hover:text-white"
-                    }`
-                  }
-                >
-                  <span>{meta.label}</span>
-                  {typeof badge === "number" && (
-                    <span className="text-caption bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded font-mono">
-                      {badge}
-                    </span>
-                  )}
-                </NavLink>
-              );
-            })}
-          </nav>
-        </div>
-
-        <div className="p-3 border-t border-slate-800 space-y-1.5 text-xs">
-          <Link
-            to="/"
-            className="block px-3 py-1.5 rounded-md text-slate-300 hover:bg-slate-800 hover:text-white transition"
-          >
-            Lihat Website Publik
+    <div className="min-h-screen lg:flex">
+      <aside
+        onKeyDown={e => {
+          if (e.key === "Escape" && open) {
+            setOpen(false);
+            toggleRef.current?.focus();
+          }
+        }}
+        onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
+        className="sticky top-0 z-40 bg-desa-dark text-white lg:w-64 lg:h-screen lg:overflow-y-auto lg:flex lg:flex-col shrink-0"
+      >
+        <div className="flex items-center justify-between gap-3 min-h-16 lg:min-h-[76px] py-2 px-4 lg:px-5 border-b border-white/15">
+          <Link to={STAFF_DASHBOARD_PATH} onClick={() => setOpen(false)} className="min-w-0">
+            <DesaLogo size="sm" variant="light" subtitle="Administrasi desa" />
           </Link>
           <button
-            onClick={handleLogout}
-            className="w-full text-left px-3 py-1.5 rounded-md text-slate-200 hover:bg-white/10 hover:text-white transition"
+            ref={toggleRef}
+            aria-label="Menu Admin" aria-expanded={open} aria-controls="menu-admin"
+            onClick={() => setOpen(!open)} className="lg:hidden p-2"
           >
-            Keluar (Logout)
+            {open ? <X /> : <Menu />}
           </button>
         </div>
-      </aside>
-
-      <div className="flex-1 flex flex-col min-w-0">
-        <header className="bg-white border-b border-slate-200 px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-semibold text-base sm:text-lg text-desa-dark">
-              {CMS_MENU_META[activeMenu].label}
-            </h2>
-            <p className="text-xs text-slate-500">
-              {session.staff.jabatan} • NIP {session.staff.nip}
-            </p>
+        <nav
+          id="menu-admin" aria-label="Administrasi"
+          className={`${open ? "flex" : "hidden"} lg:flex flex-col flex-1 max-lg:absolute max-lg:w-full max-lg:shadow-lg max-lg:max-h-[75dvh] max-lg:overflow-y-auto bg-desa-dark`}
+        >
+          <div className="p-3 lg:pt-5 flex-1">
+            <NavLink to={STAFF_DASHBOARD_PATH} end onClick={() => setOpen(false)} className={navStyle}>
+              <LayoutDashboard size={18} /> Dasbor
+            </NavLink>
+            {groups.map(({ title, keys }) => {
+              const visible = keys.filter(key => hasCmsPermission(staff.role, key));
+              if (!visible.length) return null;
+              return (
+                <div key={title} className="mt-5">
+                  <p className="px-3 mb-1.5 text-caption uppercase font-semibold tracking-widest text-desa-blueSky">{title}</p>
+                  {visible.map(key => {
+                    const Icon = menuIcons[key];
+                    return (
+                      <NavLink key={key} to={menuPath(key)} onClick={() => setOpen(false)} className={navStyle}>
+                        <Icon size={18} />{CMS_MENU_META[key].label}
+                        {key === "surat" && pending > 0 && (
+                          <span className="ml-auto bg-desa-orange text-desa-dark font-bold text-xs rounded px-1.5">{pending}</span>
+                        )}
+                      </NavLink>
+                    );
+                  })}
+                </div>
+              );
+            })}
           </div>
-          <span className="hidden sm:inline-block text-xs font-semibold px-2.5 py-1 rounded status-info border">
-            {roleConfig.label}
-          </span>
+          <div className="border-t border-white/15 p-3">
+            <Link to="/" className={navStyle({ isActive: false })}><ArrowUpRight size={18} /> Lihat situs desa</Link>
+            <button className={navStyle({ isActive: false }) + " w-full"} onClick={() => { logout(); navigate(STAFF_LOGIN_PATH); }}>
+              <LogOut size={18} /> Keluar
+            </button>
+          </div>
+        </nav>
+      </aside>
+      <div className="flex-1 min-w-0">
+        <header className="hidden lg:flex items-center justify-between px-8 border-b border-slate-200 bg-white min-h-[76px] text-sm">
+          <div className="flex items-center gap-3">
+            <Link to={STAFF_DASHBOARD_PATH} className="text-slate-500 hover:underline">Administrasi</Link>
+            <ChevronRight size={16} className="text-slate-500" />
+            {active ? <h1 className="font-bold">{CMS_MENU_META[active].label}</h1> : <strong>Dasbor</strong>}
+          </div>
+          <Link to={menuPath("profil")} className="flex items-center gap-3 hover:text-desa-blue">
+            <CircleUser strokeWidth={1.5} className="text-desa-blue" size={32} />
+            <div><strong>{staff.nama}</strong><p className="text-slate-500 text-xs">{config.label}</p></div>
+          </Link>
         </header>
-
-        <main className="p-4 sm:p-5 max-w-7xl w-full mx-auto space-y-5">
+        <main className="p-4 sm:p-6 xl:p-8 max-w-7xl mx-auto space-y-5">
+          {active && <h1 className="lg:hidden text-2xl font-display font-bold">{CMS_MENU_META[active].label}</h1>}
           <Outlet />
         </main>
       </div>

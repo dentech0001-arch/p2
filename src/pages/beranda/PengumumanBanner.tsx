@@ -2,7 +2,10 @@ import React from "react";
 import { useDesaData } from "../../context/DesaDataContext";
 
 export const PengumumanBanner: React.FC = () => {
-  const { pengumumanText } = useDesaData();
+  const { pengumumanText, pengumumanList } = useDesaData();
+
+  const headline = pengumumanList.find(item => item.aktif)?.judul;
+  if (!pengumumanText && !headline) return null;
 
   return (
     <div className="bg-desa-blueLight border-b border-desa-blueSky py-2.5">
@@ -14,8 +17,8 @@ export const PengumumanBanner: React.FC = () => {
             </svg>
             <span className="hidden sm:inline">Pengumuman</span>
           </span>
-          <p className="text-desa-dark text-xs sm:text-sm line-clamp-2 sm:truncate sm:block">
-            {pengumumanText}
+          <p className="text-desa-dark text-xs sm:text-sm font-medium">
+            {headline || pengumumanText}
           </p>
         </div>
         <a href="#highlight-desa" className="text-desa-blue font-semibold hover:underline text-xs shrink-0">

@@ -23,3 +23,9 @@ export function statusClass(tahap: TahapSurat) {
     default: return "status-info";
   }
 }
+
+export const ANTREAN_SURAT = [
+  { id: "verifikasi", label: "Verifikasi", cocok: (t: TahapSurat) => t === 1 || t === 2 },
+  { id: "kades", label: "Persetujuan", cocok: (t: TahapSurat) => t === 3 },
+  { id: "selesai", label: "Selesai", cocok: (t: TahapSurat) => t === 4 },
+] as const;

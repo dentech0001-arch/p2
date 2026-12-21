@@ -1,3 +1,4 @@
+import { Foto } from "../../components/ui/Foto";
 import React from "react";
 import { Link } from "react-router-dom";
 import { useDesaData } from "../../context/DesaDataContext";
@@ -22,7 +23,7 @@ export const BeritaLapakPreview: React.FC = () => {
       <div className="space-y-4">
         <div className="flex flex-wrap justify-between items-end gap-2">
           <div>
-            <h2 className="font-heading text-xl sm:text-2xl font-bold text-desa-dark">
+            <h2 className="section-title mb-0">
               Berita & Kegiatan Desa
             </h2>
             <p className="text-xs sm:text-sm text-slate-500">Publikasi terbaru kegiatan pemerintahan dan masyarakat.</p>
@@ -36,15 +37,15 @@ export const BeritaLapakPreview: React.FC = () => {
           {beritaList.slice(0, 3).map((item, idx) => (
             <article
               key={item._id}
-              className="bg-white rounded-lg border border-slate-200 hover:border-slate-300 transition overflow-hidden flex flex-col justify-between"
+              className="bg-white border-t border-slate-200 overflow-hidden flex flex-col justify-between"
             >
               <div>
-                <img
+                <Foto
                   src={item.gambar || beritaFotos[idx % beritaFotos.length]}
                   alt={item.judul}
                   className="w-full h-44 object-cover bg-slate-100 border-b border-slate-100"
                 />
-                <div className="p-5 space-y-2">
+                <div className="py-4 space-y-2">
                   <p className="text-xs text-slate-500">
                     <span className="font-semibold text-desa-blue">{item.kategori}</span> • {item.tanggal}
                   </p>
@@ -56,7 +57,7 @@ export const BeritaLapakPreview: React.FC = () => {
                   <p className="text-sm text-slate-600 line-clamp-2">{item.ringkasan}</p>
                 </div>
               </div>
-              <div className="px-5 pb-4 pt-2 border-t border-slate-100">
+              <div className="pt-1">
                 <Link to={`/berita/${item._id}`} className="text-xs font-semibold text-desa-blue hover:underline">
                   Baca selengkapnya →
                 </Link>
@@ -69,7 +70,7 @@ export const BeritaLapakPreview: React.FC = () => {
       <div className="space-y-4">
         <div className="flex flex-wrap justify-between items-end gap-2">
           <div>
-            <h2 className="font-heading text-xl sm:text-2xl font-bold text-desa-dark">
+            <h2 className="section-title mb-0">
               Produk UMKM Warga
             </h2>
             <p className="text-xs sm:text-sm text-slate-500">Etalase usaha mikro dan hasil komoditas desa.</p>
@@ -83,15 +84,15 @@ export const BeritaLapakPreview: React.FC = () => {
           {umkmList.slice(0, 3).map((produk, idx) => (
             <div
               key={produk._id}
-              className="bg-white rounded-lg border border-slate-200 hover:border-slate-300 transition overflow-hidden flex flex-col justify-between"
+              className="bg-white border-t border-slate-200 overflow-hidden flex flex-col justify-between"
             >
               <div>
-                <img
+                <Foto
                   src={umkmFotos[idx % umkmFotos.length]}
                   alt={produk.nama}
                   className="w-full h-40 object-cover bg-slate-100 border-b border-slate-100"
                 />
-                <div className="p-5 space-y-1.5">
+                <div className="py-4 space-y-1.5">
                   <p className="text-xs font-medium text-slate-500">{produk.kategori}</p>
                   <h3 className="font-heading text-base font-bold text-desa-dark">{produk.nama}</h3>
                   <p className="text-desa-blueDeep font-bold text-base">{produk.harga}</p>

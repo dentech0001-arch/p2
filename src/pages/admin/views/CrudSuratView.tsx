@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { useDesaData } from "../../../context/DesaDataContext";
 import { useAuth } from "../../../context/AuthContext";
 import { DAFTAR_JENIS_SURAT_DESA } from "../../../data/jenisSuratList";
-import { labelTahap, statusClass, TAHAP_LABELS, TAHAP_NORMAL } from "../../../config/surat";
+import { Link, useSearchParams } from "react-router-dom";
+import { ANTREAN_SURAT, labelTahap, statusClass, TAHAP_LABELS, TAHAP_NORMAL } from "../../../config/surat";
 import { PengajuanSurat, StaffRole } from "../../../types/desa";
 import { STAFF_ROLE_CONFIG } from "../../../config/staffRoles";
 import { ExportButtons } from "../../../components/ui/ExportButtons";
@@ -50,7 +51,12 @@ export const CrudSuratView: React.FC = () => {
 
   const categories = ["Kependudukan", "Usaha & Ekonomi", "Sosial & Kesejahteraan", "Pertanahan & Umum"] as const;
 
-  const filtered = suratList.filter(
+  const [params, setParams] = useSearchParams();
+  const ticket = params.get("tiket");
+  const queue = ANTREAN_SURAT.find(q => q.id === params.get("antrean"));
+  const filtered = suratList.filter(s =>
+    (!ticket || s.nomorTiket === ticket) && (!queue || queue.cocok(s.tahap))
+  ).filter(
     (s) =>
       s.pemohon.nama.toLowerCase().includes(search.toLowerCase()) ||
       s.nomorTiket.toLowerCase().includes(search.toLowerCase()) ||
@@ -73,6 +79,8 @@ export const CrudSuratView: React.FC = () => {
         terpenuhi: true,
       })),
     });
+    setParams({}, { replace: true });
+    setSearch("");
     setPemohonNama("");
     setPemohonNik("");
     setKeperluan("");
@@ -96,12 +104,18 @@ export const CrudSuratView: React.FC = () => {
 
   return (
     <div className="bg-white p-5 rounded-lg border border-slate-200 space-y-4">
+      {(ticket || queue) && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3 text-sm">
+          <strong className="break-all">{ticket || queue?.label}</strong>
+          <Link to="." onClick={() => setSearch("")} className="text-desa-blue underline">Semua surat</Link>
+        </div>
+      )}
       <div className="flex flex-wrap justify-between items-center gap-3">
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Cari No. Tiket, Nama Pemohon, atau Jenis Surat..."
+          aria-label="Cari surat" placeholder="Cari tiket, nama, atau jenis surat"
           className="px-3.5 py-2 border border-slate-300 rounded-md text-sm flex-1 min-w-[200px]"
         />
         <div className="flex flex-wrap items-center gap-2">
@@ -201,7 +215,8 @@ export const CrudSuratView: React.FC = () => {
       )}
 
       <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse text-sm">
+        {!filtered.length && <p className="py-5 text-sm text-slate-600">Tidak ada surat yang sesuai.</p>}
+        <table className="surat-table w-full text-left border-collapse text-sm">
           <thead>
             <tr className="bg-slate-50 text-slate-700 border-y border-slate-200 text-xs uppercase">
               <th className="p-3">Tiket & Tanggal</th>
@@ -275,14 +290,14 @@ export const CrudSuratView: React.FC = () => {
                   {canApproveFinal && s.tahap === 3 && (
                     <button
                       onClick={() => updateTahapSurat(s._id, 4, actorLabel)}
-                      className="bg-desa-blue hover:bg-desa-blueDeep text-white px-2.5 py-1 rounded text-xs font-semibold"
+                      className="bg-desa-blue hover:bg-desa-blueDeep text-white px-3 py-2.5 rounded text-sm font-semibold"
                     >
-                      ACC Kades
+                      Setujui surat
                     </button>
                   )}
                   <button
                     onClick={() => hapusSurat(s._id)}
-                    className="text-red-700 hover:underline text-xs font-semibold"
+                    className="px-2 py-2 text-red-700 hover:underline text-xs font-semibold"
                   >
                     Hapus
                   </button>

@@ -32,28 +32,28 @@ export const AdminProfilView: React.FC = () => {
             <span className="inline-block text-caption font-semibold px-2.5 py-0.5 rounded status-info border">
               {config.label}
             </span>
-            <h3 className="font-heading text-xl font-bold text-desa-dark">{staff.nama}</h3>
-            <p className="text-xs text-slate-500">
+            <h3 className="font-display text-2xl font-semibold text-desa-dark">{staff.nama}</h3>
+            <p className="text-sm text-slate-500">
               {staff.jabatan} — Pemerintah {desaSettings.namaDesa}
             </p>
           </div>
         </div>
 
         <dl className="p-6 grid sm:grid-cols-2 gap-4 text-sm">
-          <div className="p-3.5 bg-slate-50 rounded-md border border-slate-200">
-            <dt className="text-xs text-slate-500">Nama Lengkap</dt>
+          <div className="py-2 border-b border-slate-200">
+            <dt className="text-sm text-slate-500">Nama Lengkap</dt>
             <dd className="font-semibold text-desa-dark mt-0.5">{staff.nama}</dd>
           </div>
-          <div className="p-3.5 bg-slate-50 rounded-md border border-slate-200">
-            <dt className="text-xs text-slate-500">Jabatan</dt>
+          <div className="py-2 border-b border-slate-200">
+            <dt className="text-sm text-slate-500">Jabatan</dt>
             <dd className="font-semibold text-desa-dark mt-0.5">{staff.jabatan}</dd>
           </div>
-          <div className="p-3.5 bg-slate-50 rounded-md border border-slate-200">
-            <dt className="text-xs text-slate-500">NIP / Nomor Induk Perangkat</dt>
+          <div className="py-2 border-b border-slate-200">
+            <dt className="text-sm text-slate-500">NIP / Nomor Induk Perangkat</dt>
             <dd className="font-mono font-semibold text-desa-dark mt-0.5">{staff.nip}</dd>
           </div>
-          <div className="p-3.5 bg-slate-50 rounded-md border border-slate-200">
-            <dt className="text-xs text-slate-500">Username Akun</dt>
+          <div className="py-2 border-b border-slate-200">
+            <dt className="text-sm text-slate-500">Username Akun</dt>
             <dd className="font-mono font-semibold text-desa-dark mt-0.5">{staff.username}</dd>
           </div>
         </dl>
@@ -62,7 +62,7 @@ export const AdminProfilView: React.FC = () => {
           <p className="text-xs font-semibold text-slate-500 uppercase">
             Kewenangan & Modul Kerja
           </p>
-          <p className="text-xs text-slate-600">{config.description}</p>
+          <p className="text-sm text-slate-600">{config.description}</p>
           <div className="flex flex-wrap gap-2 pt-1">
             {modulList.map((key) => {
               const meta = CMS_MENU_META[key];
@@ -70,7 +70,7 @@ export const AdminProfilView: React.FC = () => {
                 <Link
                   key={key}
                   to={`${STAFF_DASHBOARD_PATH}/${meta.slug}`}
-                  className="text-xs font-semibold bg-desa-blueLight hover:bg-blue-100 text-desa-blue hover:text-desa-blueDeep px-3 py-1.5 rounded-md transition"
+                  className="text-sm font-semibold bg-desa-blueLight hover:bg-blue-100 text-desa-blue hover:text-desa-blueDeep px-3 py-1.5 rounded-md transition"
                 >
                   {meta.label}
                 </Link>

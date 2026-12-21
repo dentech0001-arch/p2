@@ -732,11 +732,9 @@ export const initialDesaSettings: DesaSettings = {
   noHotlineDisplay: "0812-0000-0000",
   jamPelayanan: "Senin – Kamis: 08.00 – 15.00 WIB",
   jamJumat: "08.00 – 11.30 WIB",
-  heroJudul: "Pelayanan Desa Lebih Cepat, Terbuka, dan Terjangkau untuk Warga",
-  heroSubjudul:
-    "Urus 22 jenis surat administrasi dari rumah, pantau realisasi anggaran APBDes, dan temukan produk unggulan UMKM warga desa.",
-  heroFotoUrl:
-    "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=900&q=80",
+  heroJudul: "Kabar dan layanan desa",
+  heroSubjudul: "Urus surat dari rumah, lihat jadwal kegiatan warga, dan pantau penggunaan anggaran desa.",
+  heroFotoUrl: "",
   jumlahDusun: "3 Dusun",
   jumlahRw: "12 RW",
   jumlahRt: "48 RT",

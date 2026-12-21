@@ -7,7 +7,8 @@ export default {
         slate: { 500: "#52647A" },
         desa: {
           white: "#FFFFFF",
-          canvas: "#F5F8FC",
+          canvas: "#F6F8FB",
+          laut: "#124989",
           dark: "#102845",
           blue: "#1255AF",
           blueDeep: "#10396F",
@@ -24,11 +25,12 @@ export default {
         xs: ["0.8125rem", "1.2rem"],
       },
       fontFamily: {
-        heading: ['"Bricolage Grotesque"', "sans-serif"],
+        heading: ['"Public Sans"', "sans-serif"],
+        display: ['"Source Serif 4"', "Georgia", "serif"],
         sans: ['"Public Sans"', "sans-serif"],
       },
       borderRadius: {
-        card: "12px",
+        card: "8px",
       },
     },
   },

@@ -1,3 +1,4 @@
+import { Foto } from "../../components/ui/Foto";
 import React, { useState } from "react";
 import { useDesaData } from "../../context/DesaDataContext";
 
@@ -62,7 +63,7 @@ export const LapakUmkmGrid: React.FC = () => {
               className="bg-white rounded-lg border border-slate-200 hover:border-slate-300 transition overflow-hidden flex flex-col justify-between"
             >
               <div>
-                <img
+                <Foto
                   src={fotoMap[produk.kategori] || fotoMap.Kuliner}
                   alt={produk.nama}
                   className="w-full h-44 object-cover bg-slate-100 border-b border-slate-100"

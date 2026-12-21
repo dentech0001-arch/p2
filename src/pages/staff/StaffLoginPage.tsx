@@ -27,45 +27,45 @@ export const StaffLoginPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-desa-canvas flex items-center justify-center px-4 py-10">
       <div className="max-w-md w-full bg-white rounded-lg border border-slate-200 overflow-hidden shadow-xs">
-        <div className="bg-desa-dark p-6 text-white space-y-3 border-b-2 border-desa-blue">
+        <div className="bg-desa-laut p-6 text-white space-y-3 border-b-[3px] border-desa-orange">
           <DesaLogo variant="light" size="md" />
           <div className="pt-2 space-y-1">
-            <h1 className="font-heading text-lg font-bold">Portal Administrasi Perangkat Desa</h1>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Masuk menggunakan akun perangkat desa yang terdaftar. Menu sistem menyesuaikan kewenangan jabatan.
+            <h1 className="font-display text-2xl font-semibold">Masuk sebagai perangkat desa</h1>
+            <p className="text-sm text-blue-50 leading-relaxed">
+              Gunakan akun yang terdaftar sesuai jabatan Anda.
             </p>
           </div>
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {errorMsg && (
-            <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-xs">
+            <div role="alert" className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-xs">
               {errorMsg}
             </div>
           )}
 
           <div>
-            <label className="block text-sm font-semibold text-desa-dark mb-1">
+            <label htmlFor="username" className="block text-sm font-semibold text-desa-dark mb-1">
               Username
             </label>
             <input
               type="text"
-              value={username}
+              id="username" autoComplete="username" value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Masukkan username akun"
-              className="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-desa-blue"
+              className="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-base focus:outline-desa-blue"
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-desa-dark mb-1">Kata Sandi</label>
+            <label htmlFor="password" className="block text-sm font-semibold text-desa-dark mb-1">Kata Sandi</label>
             <input
               type="password"
-              value={password}
+              id="password" autoComplete="current-password" value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Masukkan kata sandi"
-              className="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-desa-blue"
+              className="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-base focus:outline-desa-blue"
               required
             />
           </div>

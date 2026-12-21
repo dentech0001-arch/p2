@@ -1,13 +1,29 @@
-# Website Desa Digital (Full CRUD & Separated Role Routes)
+# Website Desa Digital
 
-## Rute Login Terpisah
-- **Warga** -> `/login` (Tombol "Login Warga" di Navbar) -> masuk ke `/portal`
-- **Perangkat Desa** -> `/pdes` (Link khusus internal) -> masuk ke `/pdes/dashboard`
-- **Kepala Desa (Kades)** -> `/kdes` (Link khusus internal) -> masuk ke `/kdes/dashboard`
+Prototipe statis portal desa dengan React, TypeScript, dan Vite. Akun serta data yang ditampilkan merupakan contoh. Pengajuan surat tersimpan di `sessionStorage` selama sesi tab browser. Gunakan tab yang sama untuk mencoba alur warga dan petugas. Prototipe ini belum terhubung ke basis data.
 
-## Cara Menjalankan
+## Akses
+
+| Pengguna | Masuk | Halaman utama |
+| --- | --- | --- |
+| Warga | `/login` | `/portal` |
+| Perangkat desa, termasuk kepala desa | `/admin` | `/admin/dashboard` |
+
+Dasbor menampilkan modul sesuai peran. Petugas layanan dapat memilih antrean surat atau membuka satu pengajuan melalui nomor tiket. Informasi akun tersedia di **Profil Saya** pada `/admin/dashboard/profil`.
+
+## Dasbor kepala desa
+
+[Versi HP](docs/dasbor-hp.png) · [Versi desktop](docs/dasbor-desktop.png)
+
+![Dasbor kepala desa dengan antrean surat dan pengajuan terbaru](docs/dasbor-desktop.png)
+
+## Menjalankan proyek
+
+Jalankan dari direktori utama repositori.
+
 ```bash
-cd website-desa
-npm install
+npm ci
 npm run dev
 ```
+
+Jalankan `npm run build` untuk memeriksa TypeScript dan memperbarui hasil build di `dist/`.

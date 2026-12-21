@@ -17,6 +17,7 @@ import { PortalWargaPage } from "./pages/portal";
 import { StaffLoginPage } from "./pages/staff/StaffLoginPage";
 import { AdminDashboardShell, CmsPermissionGuard } from "./pages/admin/AdminLayout";
 import { AdminProfilView } from "./pages/admin/views/AdminProfilView";
+import { AdminOverview } from "./pages/admin/views/AdminOverview";
 import { CrudTampilanView } from "./pages/admin/views/CrudTampilanView";
 import { CrudSuratView } from "./pages/admin/views/CrudSuratView";
 import { CrudPendudukView } from "./pages/admin/views/CrudPendudukView";
@@ -84,7 +85,8 @@ export function App() {
             {/* Satu Portal Login & CMS Perangkat Desa (Hak Akses Otomatis Sesuai Akun) */}
             <Route path="/admin" element={<StaffLoginPage />} />
             <Route path="/admin/dashboard" element={<AdminDashboardShell />}>
-              <Route index element={<AdminProfilView />} />
+              <Route index element={<AdminOverview />} />
+              <Route path="profil" element={<AdminProfilView />} />
               <Route
                 path="tampilan"
                 element={
