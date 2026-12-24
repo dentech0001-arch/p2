@@ -52,7 +52,6 @@ interface DesaDataContextType {
   hukumList: ProdukHukum[];
   lembagaList: LembagaDesa[];
   desaSettings: DesaSettings;
-  pengumumanText: string;
 
   // CRUD Surat
   ajukanSuratBaru: (item: AjukanSuratInput) => string;
@@ -172,9 +171,6 @@ export const DesaDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       return initialDesaSettings;
     }
   });
-
-  const aktifPengumuman = pengumumanList.find((p) => p.aktif) || pengumumanList[0];
-  const pengumumanText = aktifPengumuman ? aktifPengumuman.isi : "Belum ada pengumuman resmi.";
 
   // --- SURAT ---
   const ajukanSuratBaru = (item: AjukanSuratInput) => {
@@ -525,6 +521,7 @@ export const DesaDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         _id: r._id || generateObjectId("umkm"),
         nama: r.nama,
         harga: r.harga,
+        gambar: r.gambar || undefined,
         penjual: r.penjual || "Pelaku UMKM",
         wa: r.wa || desaSettings.noWa,
         kategori: r.kategori || "Kuliner",
@@ -689,7 +686,6 @@ export const DesaDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         hukumList,
         lembagaList,
         desaSettings,
-        pengumumanText,
         ajukanSuratBaru,
         updateTahapSurat,
         hapusSurat,

@@ -27,8 +27,25 @@ body {
 }
 
 @layer components {
+  .page-width {
+    @apply max-w-6xl mx-auto px-4 sm:px-6;
+  }
+
   .section-title {
-    @apply font-display text-2xl sm:text-3xl font-semibold leading-tight mb-4;
+    @apply font-display text-[1.7rem] sm:text-[2rem] font-semibold leading-tight tracking-tight;
+  }
+
+  .section-heading {
+    @apply flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pb-4 mb-5 border-b-2 border-desa-dark;
+  }
+
+  .section-link {
+    @apply inline-flex items-center gap-2 font-semibold text-sm text-desa-blue underline-offset-4 hover:underline;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .section-link svg { transition: transform 180ms ease-out; }
+    .section-link:hover svg { transform: translateX(3px); }
   }
 
   /* Oranye solid dikhususkan untuk memulai atau mengirim pengajuan warga. */

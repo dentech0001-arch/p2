@@ -117,6 +117,7 @@ export interface PengajuanSurat extends NoSqlDocument {
 }
 
 export interface ProdukUMKM extends NoSqlDocument {
+  gambar?: string;
   nama: string;
   harga: string;
   penjual: string;

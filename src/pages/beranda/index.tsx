@@ -1,22 +1,21 @@
-import React from "react";
 import { PengumumanBanner } from "./PengumumanBanner";
 import { HeroSection } from "./HeroSection";
 import { StatistikRingkasanSection } from "./StatistikRingkasanSection";
 import { HighlightInfoBeranda } from "./HighlightInfoBeranda";
 import { AksesCepatSambutan } from "./AksesCepatSambutan";
-import { BeritaLapakPreview } from "./BeritaLapakPreview";
+import { LapakPreview } from "./LapakPreview";
 
-export const BerandaPage: React.FC = () => {
+export function BerandaPage() {
   return (
-    <div className="space-y-10 lg:space-y-12 pb-12 bg-white">
+    <div className="space-y-10 lg:space-y-14 pb-12 bg-white">
       <div>
-        <PengumumanBanner />
         <HeroSection />
-        <StatistikRingkasanSection />
+        <PengumumanBanner />
       </div>
       <HighlightInfoBeranda />
       <AksesCepatSambutan />
-      <BeritaLapakPreview />
+      <StatistikRingkasanSection />
+      <LapakPreview />
     </div>
   );
-};
+}

@@ -442,6 +442,7 @@ export const initialProdukUMKM: ProdukUMKM[] = [
   {
     _id: "umkm_674c40000000000000000001",
     nama: "Keripik Singkong Balado",
+    gambar: "/ilustrasi/singkong.webp",
     harga: "Rp 15.000",
     penjual: "Ibu Yanti",
     wa: "6281234567890",
@@ -453,6 +454,7 @@ export const initialProdukUMKM: ProdukUMKM[] = [
   {
     _id: "umkm_674c40000000000000000002",
     nama: "Madu Hutan Murni 500ml",
+    gambar: "/ilustrasi/madu.webp",
     harga: "Rp 85.000",
     penjual: "Pak Hendra",
     wa: "6281234567891",
@@ -464,6 +466,7 @@ export const initialProdukUMKM: ProdukUMKM[] = [
   {
     _id: "umkm_674c40000000000000000003",
     nama: "Anyaman Bambu Dekorasi",
+    gambar: "/ilustrasi/anyaman.webp",
     harga: "Rp 45.000",
     penjual: "Kelompok Tani Karya",
     wa: "6281234567892",
@@ -515,7 +518,7 @@ export const initialBeritaDesa: BeritaItem[] = [
     tanggal: "20 November 2026",
     kategori: "Pemerintahan",
     penulis: "Kaur Perencanaan & BPD",
-    gambar: "https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=1000&q=80",
+    gambar: "/ilustrasi/musyawarah.webp",
     ringkasan: "Pemerintah desa bersama BPD dan perwakilan masyarakat menyepakati prioritas pembangunan infrastruktur dan pemberdayaan ekonomi.",
     isi: [
       "Pemerintah desa bersama Badan Permusyawaratan Desa (BPD), tokoh masyarakat, kader PKK, serta perwakilan Karang Taruna resmi menyelenggarakan Musyawarah Desa (Musdes) dalam rangka penetapan Rencana Kerja Pemerintah Desa (RKPDes) Tahun Anggaran 2026.",
@@ -532,7 +535,7 @@ export const initialBeritaDesa: BeritaItem[] = [
     tanggal: "14 November 2026",
     kategori: "Ekonomi",
     penulis: "Kasi Kesejahteraan",
-    gambar: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80",
+    gambar: "/ilustrasi/pelatihan.webp",
     ringkasan: "Sebanyak 45 pelaku usaha mikro dibekali keterampilan foto produk dan pemasaran daring melalui Lapak Desa.",
     isi: [
       "Sebanyak 45 pelaku usaha mikro dan kecil (UMKM) mengikuti pelatihan pemasaran digital yang digelar oleh Kasi Kesejahteraan bekerja sama dengan BUMDes dan Karang Taruna di Balai Desa.",
@@ -549,7 +552,7 @@ export const initialBeritaDesa: BeritaItem[] = [
     tanggal: "08 November 2026",
     kategori: "Kesehatan",
     penulis: "Kader PKK & Kasi Pelayanan",
-    gambar: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80",
+    gambar: "/ilustrasi/posyandu.webp",
     ringkasan: "Pemeriksaan kesehatan rutin dan pemberian makanan tambahan berjalan lancar dengan partisipasi warga mencapai 92%.",
     isi: [
       "Kegiatan Posyandu Terpadu untuk balita, ibu hamil, dan lansia dilaksanakan serentak di 12 RW dengan dukungan kader PKK dan bidan desa.",
@@ -739,8 +742,7 @@ export const initialDesaSettings: DesaSettings = {
   jumlahRw: "12 RW",
   jumlahRt: "48 RT",
   namaKades: "H. Rahmat Hidayat, S.Sos",
-  fotoKadesUrl:
-    "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+  fotoKadesUrl: "",
   sambutanKades:
     "Selamat datang di portal resmi desa kami. Melalui platform ini, warga dapat memantau keterbukaan APBDes, data kependudukan, serta mengurus surat keterangan secara transparan tanpa harus antre berulang kali.",
   sejarahDesa:

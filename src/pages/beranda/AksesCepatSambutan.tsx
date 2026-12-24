@@ -1,101 +1,65 @@
+import { ArrowRight, ChevronRight, House, IdCard, Store, Users } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Foto } from "../../components/ui/Foto";
-import React from "react";
-import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useDesaData } from "../../context/DesaDataContext";
+import { DAFTAR_JENIS_SURAT_DESA } from "../../data/jenisSuratList";
 
-export const AksesCepatSambutan: React.FC = () => {
-  const navigate = useNavigate();
+const layanan = [
+  { kode: "SP-KTP", label: "Pengantar e-KTP", icon: IdCard },
+  { kode: "SP-KK", label: "Perubahan kartu keluarga", icon: Users },
+  { kode: "SKD", label: "Surat keterangan domisili", icon: House },
+  { kode: "SKU", label: "Surat keterangan usaha", icon: Store },
+];
+
+export function AksesCepatSambutan() {
   const { session } = useAuth();
-  const { desaSettings } = useDesaData();
-  const baseSuratRoute = session?.role === "warga" ? "/portal" : "/login";
-
-  const quickLinks = [
-    { kode: "SP-KTP", label: "Pengantar e-KTP", desc: "Pembuatan & perpanjangan KTP" },
-    { kode: "SP-KK", label: "Perubahan Kartu Keluarga", desc: "Penambahan anggota / pisah KK" },
-    { kode: "SKD", label: "Surat Keterangan Domisili", desc: "Domisili tempat tinggal warga" },
-    { kode: "SKU", label: "Surat Keterangan Usaha", desc: "Syarat pengajuan KUR & usaha" },
-  ];
+  const { desaSettings: desa } = useDesaData();
+  const tujuan = session?.role === "warga" ? "/portal" : "/login";
 
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-      <div className="lg:col-span-5 bg-white flex flex-col justify-between space-y-4">
-        <div className="space-y-3">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-            <h2 className="section-title mb-0">Layanan surat</h2>
-            <Link to="/layanan" className="text-xs font-semibold text-desa-blue hover:underline">
-              22 Layanan →
+    <div className="bg-desa-canvas border-y border-slate-200">
+      <div className="page-width grid lg:grid-cols-2 py-9 lg:py-12 items-center gap-9 lg:gap-20">
+        <section>
+          <div className="section-heading mb-0">
+            <h2 className="section-title">Layanan surat</h2>
+            <Link to="/layanan" className="section-link">
+              {DAFTAR_JENIS_SURAT_DESA.length} layanan <ArrowRight size={17} />
             </Link>
           </div>
-          <div className="divide-y divide-slate-100">
-            {quickLinks.map((item) => (
-              <button
-                key={item.kode}
-                onClick={() => navigate(`${baseSuratRoute}?surat=${item.kode}`)}
-                className="w-full py-2.5 text-left flex items-center justify-between gap-3 group transition"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className="font-mono text-caption font-semibold bg-slate-100 border border-slate-200 text-desa-dark px-2 py-0.5 rounded shrink-0">
-                    {item.kode}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-desa-dark group-hover:text-desa-blue transition">
-                      {item.label}
-                    </p>
-                    <p className="text-sm text-slate-500">{item.desc}</p>
-                  </div>
-                </div>
-                <span className="text-slate-500 group-hover:text-desa-blue text-sm">→</span>
-              </button>
+          <ul className="divide-y divide-slate-200">
+            {layanan.map(({ kode, label, icon: Icon }) => (
+              <li key={kode}>
+                <Link to={`${tujuan}?surat=${kode}`} className="flex items-center py-3.5 gap-3 font-medium hover:text-desa-blue">
+                  <Icon size={20} className="text-desa-blue shrink-0" /> {label}
+                  <ChevronRight size={18} className="ml-auto shrink-0 text-slate-500" />
+                </Link>
+              </li>
             ))}
-          </div>
-        </div>
-
-        <button
-          onClick={() => navigate(baseSuratRoute)}
-          className="w-full action-surat py-2.5 px-4 rounded-md text-sm transition"
-        >
-          Ajukan Surat Online
-        </button>
-      </div>
-
-      <div className="lg:col-span-7 p-6 sm:p-8 bg-desa-canvas flex flex-col justify-between gap-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-          <h2 className="section-title mb-0">
-            Sambutan kepala desa
+          </ul>
+          <Link to={tujuan} className="action-surat mt-3 inline-flex items-center justify-center gap-3 max-sm:w-full py-3 px-5 rounded-md text-sm">
+            Ajukan surat online <ArrowRight size={18} />
+          </Link>
+        </section>
+        <section className="border-t lg:border-t-0 lg:border-l border-slate-300 pt-7 lg:pt-0 lg:pl-12">
+          <h2 className="flex items-center gap-3 text-sm font-bold text-desa-blueDeep">
+            <span className="w-8 h-[3px] bg-desa-orange" aria-hidden="true" /> Sambutan kepala desa
           </h2>
-          <Link to="/profil" className="text-xs font-semibold text-desa-blue hover:underline">
-            Profil Pemerintahan →
-          </Link>
-        </div>
-
-        <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
-          <Foto
-            src={desaSettings.fotoKadesUrl}
-            alt={desaSettings.namaKades}
-            className="w-28 h-36 rounded-lg object-cover object-top border border-slate-200 shrink-0"
-          />
-
-          <p className="font-display text-slate-700 text-lg leading-relaxed flex-1">
-            “{desaSettings.sambutanKades}”
-          </p>
-        </div>
-
-        <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <p className="font-heading text-base font-bold text-desa-dark">
-              {desaSettings.namaKades}
-            </p>
-            <p className="text-xs text-slate-500">Kepala {desaSettings.namaDesa}</p>
+          <blockquote className="mt-5 font-display text-xl sm:text-2xl leading-relaxed sm:leading-normal text-desa-dark">
+            “{desa.sambutanKades}”
+          </blockquote>
+          <div className="mt-6 flex items-center gap-4">
+            <Foto src={desa.fotoKadesUrl} alt="" className="w-16 h-20 object-cover object-top" />
+            <div>
+              <p className="font-bold">{desa.namaKades}</p>
+              <p className="text-sm text-slate-600">Kepala {desa.namaDesa}</p>
+            </div>
           </div>
-          <Link
-            to="/profil"
-            className="text-xs font-semibold border border-slate-300 hover:bg-slate-50 text-desa-dark px-3 py-1.5 rounded-md transition"
-          >
-            Struktur & Lembaga Desa
+          <Link to="/profil" className="section-link mt-5">
+            Profil pemerintahan desa <ArrowRight size={17} />
           </Link>
-        </div>
+        </section>
       </div>
-    </section>
+    </div>
   );
-};
+}

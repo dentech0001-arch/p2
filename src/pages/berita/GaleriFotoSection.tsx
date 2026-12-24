@@ -6,37 +6,38 @@ export const GaleriFotoSection: React.FC = () => {
     {
       judul: "Musyawarah Perencanaan Pembangunan Desa (Musrenbangdes)",
       tanggal: "14 Oktober 2026",
-      foto: "https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=600&q=80",
+      foto: "/ilustrasi/musyawarah.webp",
     },
     {
       judul: "Panen Raya Padi Organik Kelompok Tani Makmur",
       tanggal: "02 Oktober 2026",
-      foto: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80",
+      foto: "/ilustrasi/sawah.webp",
     },
     {
       judul: "Pelayanan Kesehatan Posyandu Balita & Lansia",
       tanggal: "25 September 2026",
-      foto: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80",
+      foto: "/ilustrasi/posyandu.webp",
     },
     {
       judul: "Bazar Produk Unggulan UMKM & BUMDes",
       tanggal: "18 September 2026",
-      foto: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=600&q=80",
+      foto: "/ilustrasi/pelatihan.webp",
     },
   ];
 
   return (
-    <section className="space-y-4">
-      <div className="border-b border-slate-200 pb-2">
-        <h2 className="font-heading text-[26px] font-bold text-desa-dark">Dokumentasi Kegiatan Desa</h2>
+    <section>
+      <div className="section-heading">
+        <h2 className="section-title">Galeri kegiatan</h2>
+        <span className="text-sm text-slate-500">Ilustrasi kegiatan warga</span>
       </div>
-      <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
-        {galeriItems.map((item, idx) => (
-          <figure key={idx} className="rounded-card overflow-hidden border border-slate-200 bg-desa-white">
-            <Foto src={item.foto} alt={item.judul} className="w-full h-40 object-cover" />
-            <figcaption className="p-3.5 space-y-1">
-              <p className="text-caption text-slate-500">{item.tanggal}</p>
-              <p className="font-heading font-bold text-sm text-desa-dark leading-snug">{item.judul}</p>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-6">
+        {galeriItems.map(item => (
+          <figure key={item.judul}>
+            <Foto src={item.foto} alt="" className="w-full aspect-[3/2] object-cover" />
+            <figcaption className="mt-3 space-y-1">
+              <p className="text-xs text-slate-500">{item.tanggal}</p>
+              <p className="font-semibold text-sm sm:text-base leading-snug">{item.judul}</p>
             </figcaption>
           </figure>
         ))}

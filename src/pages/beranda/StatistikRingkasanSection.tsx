@@ -1,12 +1,12 @@
-import React from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, FileText, Landmark } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useDesaData } from "../../context/DesaDataContext";
 
-export const StatistikRingkasanSection: React.FC = () => {
-  const { wargaList, anggaranList, desaSettings } = useDesaData();
+export function StatistikRingkasanSection() {
+  const { wargaList, anggaranList, desaSettings, hukumList } = useDesaData();
   const totalPenduduk = desaSettings.jumlahPendudukDasar + Math.max(0, wargaList.length - 3);
-  const pagu = anggaranList[0];
+  const [pagu, , realisasi] = anggaranList;
+  const [regulasi] = hukumList;
   const stats = [
     ["Penduduk", totalPenduduk.toLocaleString("id-ID")],
     ["Kepala keluarga", desaSettings.jumlahKkDasar.toLocaleString("id-ID")],
@@ -16,20 +16,39 @@ export const StatistikRingkasanSection: React.FC = () => {
   ];
 
   return (
-    <section className="border-b border-slate-200 bg-white" aria-label="Data pokok desa">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap lg:flex-nowrap items-center gap-y-4">
-        <dl className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-[1fr_1fr_1fr_1fr_1.4fr] gap-y-4 w-full">
-          {stats.map(([label, value]) => (
-            <div key={label} className="last:col-span-2 lg:last:col-span-1 even:border-l even:pl-4 sm:[&:nth-child(3)]:border-l sm:[&:nth-child(3)]:pl-4 lg:pl-5 lg:border-l first:pl-0 first:border-0 border-slate-200">
-              <dt className="text-sm text-slate-600">{label}</dt>
-              <dd className="mt-1 text-xl sm:text-2xl font-bold text-desa-blueDeep">{value}</dd>
+    <section className="page-width">
+      <div className="section-heading">
+        <h2 className="section-title">Desa dalam angka</h2>
+        <Link to="/data" className="section-link">Lihat data <ArrowRight size={17} /></Link>
+      </div>
+      <dl className="grid grid-cols-2 gap-y-5 md:grid-cols-4 lg:grid-cols-[1fr_1fr_1fr_1fr_1.5fr] py-2">
+        {stats.map(([label, value]) => (
+          <div key={label} className="last:col-span-2 lg:last:col-span-1 border-slate-200 even:border-l even:pl-4 md:[&:nth-child(3)]:border-l md:[&:nth-child(3)]:pl-4 lg:last:border-l lg:last:pl-4">
+            <dt className="text-sm text-slate-600">{label}</dt>
+            <dd className="mt-1 text-2xl sm:text-[1.65rem] font-bold text-desa-blueDeep">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-5 grid md:grid-cols-2 gap-5 md:gap-8 pt-6 border-t border-slate-200">
+        {regulasi && (
+          <Link to="/layanan?tab=regulasi" className="flex gap-3 items-start group text-sm">
+            <FileText size={20} className="text-desa-blue shrink-0" />
+            <div>
+              <strong className="block text-desa-blue group-hover:underline mb-1">{regulasi.kategori}</strong>
+              {regulasi.nomor} — {regulasi.judul}
             </div>
-          ))}
-        </dl>
-        <Link to="/data" className="flex items-center gap-2 shrink-0 text-desa-blue text-sm font-semibold hover:underline">
-          Lihat data <ArrowRight size={17} />
-        </Link>
+          </Link>
+        )}
+        {realisasi && (
+          <Link to="/data#anggaran" className="flex gap-3 items-start group text-sm">
+            <Landmark size={20} className="text-desa-blue shrink-0" />
+            <div>
+              <strong className="block text-desa-blue group-hover:underline mb-1">{realisasi.title}</strong>
+              {realisasi.nominal} ({realisasi.desc})
+            </div>
+          </Link>
+        )}
       </div>
     </section>
   );
-};
+}

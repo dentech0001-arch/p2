@@ -1,4 +1,4 @@
-import { Foto } from "../../components/ui/Foto";
+import { DaftarProduk } from "./DaftarProduk";
 import React, { useState } from "react";
 import { useDesaData } from "../../context/DesaDataContext";
 
@@ -6,13 +6,6 @@ export const LapakUmkmGrid: React.FC = () => {
   const { umkmList } = useDesaData();
   const [search, setSearch] = useState("");
   const [kategoriFilter, setKategoriFilter] = useState("Semua");
-
-  const fotoMap: Record<string, string> = {
-    Kuliner: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80",
-    Herbal: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80",
-    Kerajinan: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80",
-    Pertanian: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80",
-  };
 
   const categories = ["Semua", "Kuliner", "Herbal", "Kerajinan", "Pertanian"];
 
@@ -27,12 +20,13 @@ export const LapakUmkmGrid: React.FC = () => {
 
   return (
     <section className="space-y-5">
-      <div className="bg-white p-4 rounded-lg border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <h2 className="sr-only">Katalog produk warga</h2>
+      <div className="pb-5 border-b-2 border-desa-dark flex flex-wrap items-center justify-between gap-3">
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Cari nama produk atau pelaku UMKM..."
+          aria-label="Cari produk atau pelaku UMKM" placeholder="Cari produk atau pelaku UMKM"
           className="px-3.5 py-2 border border-slate-300 rounded-md text-sm w-full sm:w-72 focus:outline-desa-blue"
         />
 
@@ -43,7 +37,7 @@ export const LapakUmkmGrid: React.FC = () => {
               type="button"
               onClick={() => setKategoriFilter(cat)}
               aria-pressed={kategoriFilter === cat}
-              className="choice px-3 py-1.5 rounded-md text-xs"
+              className="choice px-3 py-2 rounded-md text-sm"
             >
               {cat}
             </button>
@@ -56,42 +50,7 @@ export const LapakUmkmGrid: React.FC = () => {
           Belum ada produk UMKM yang sesuai dengan pencarian Anda.
         </div>
       ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filtered.map((produk) => (
-            <div
-              key={produk._id}
-              className="bg-white rounded-lg border border-slate-200 hover:border-slate-300 transition overflow-hidden flex flex-col justify-between"
-            >
-              <div>
-                <Foto
-                  src={fotoMap[produk.kategori] || fotoMap.Kuliner}
-                  alt={produk.nama}
-                  className="w-full h-44 object-cover bg-slate-100 border-b border-slate-100"
-                />
-                <div className="p-5 space-y-1.5">
-                  <p className="text-xs font-medium text-slate-500">{produk.kategori}</p>
-                  <h3 className="font-heading text-lg font-bold text-desa-dark">{produk.nama}</h3>
-                  <p className="text-base font-bold text-desa-blueDeep">{produk.harga}</p>
-                  {produk.deskripsi && <p className="text-xs text-slate-600 line-clamp-2">{produk.deskripsi}</p>}
-                  <p className="text-xs text-slate-500 pt-1">
-                    Unit Usaha: <strong>{produk.penjual}</strong>
-                  </p>
-                </div>
-              </div>
-
-              <div className="px-5 pb-5">
-                <a
-                  href={`https://wa.me/${produk.wa}?text=Halo%20${encodeURIComponent(produk.penjual)},%20saya%20tertarik%20membeli%20${encodeURIComponent(produk.nama)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="block text-center border border-slate-300 hover:border-desa-blue hover:text-desa-blue text-desa-dark font-semibold py-2 rounded-md text-xs transition"
-                >
-                  Hubungi Penjual via WhatsApp
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
+        <DaftarProduk produk={filtered} />
       )}
     </section>
   );

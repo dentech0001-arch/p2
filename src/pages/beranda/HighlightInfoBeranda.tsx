@@ -1,82 +1,54 @@
-import React from "react";
+import { ArrowRight, Clock3, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useDesaData } from "../../context/DesaDataContext";
+import { RingkasanBerita } from "../berita/RingkasanBerita";
 
-export const HighlightInfoBeranda: React.FC = () => {
-  const { pengumumanList, hukumList, anggaranList } = useDesaData();
+const agenda = [
+  { tanggal: "2026-11-28", jam: "07.00", kegiatan: "Kerja Bakti Saluran Irigasi Dusun II", lokasi: "Dusun II Mekarsari" },
+  { tanggal: "2026-12-05", jam: "08.30", kegiatan: "Penyaluran BLT Dana Desa Tahap IV", lokasi: "Balai Desa" },
+  { tanggal: "2026-12-10", jam: "08.00", kegiatan: "Posyandu Terpadu Balita & Lansia", lokasi: "Balai RW 01 – RW 12" },
+];
+const bulan = new Intl.DateTimeFormat("id-ID", { month: "short", timeZone: "Asia/Jakarta" });
 
-  const aktifPengumuman = pengumumanList.find((p) => p.aktif) || pengumumanList[0];
-  const pengumumanLainnya = pengumumanList.filter((p) => p._id !== aktifPengumuman?._id);
-  const regulasiTerbaru = hukumList[0];
-  const realisasiAnggaran = anggaranList[2] || anggaranList[0];
-
-  const agendaList = [
-    {
-      tanggal: "28 Nov 2026",
-      kegiatan: "Kerja Bakti Saluran Irigasi Dusun II",
-      lokasi: "Dusun II Mekarsari • 07.00 WIB",
-    },
-    {
-      tanggal: "05 Des 2026",
-      kegiatan: "Penyaluran BLT Dana Desa Tahap IV",
-      lokasi: "Balai Desa • 08.30 WIB",
-    },
-    {
-      tanggal: "10 Des 2026",
-      kegiatan: "Posyandu Terpadu Balita & Lansia",
-      lokasi: "Balai RW 01 – RW 12 • 08.00 WIB",
-    },
-  ];
-
-  const notices = aktifPengumuman ? [aktifPengumuman, ...pengumumanLainnya] : [];
+export function HighlightInfoBeranda() {
+  const { beritaList } = useDesaData();
+  const [utama, ...lainnya] = beritaList.slice(0, 3);
 
   return (
-    <section id="highlight-desa" className="max-w-6xl mx-auto px-4 sm:px-6">
-      <div className="grid lg:grid-cols-[1.35fr_1fr] gap-8 lg:gap-16">
-        <div>
-          <h2 className="section-title">Pengumuman</h2>
-          {notices.length === 0 && <p className="text-slate-500 py-5">Belum ada pengumuman.</p>}
-          {notices.map(item => (
-            <article key={item._id} className="py-5 border-t border-slate-200 space-y-1.5">
-              <p className="text-sm text-slate-500">{item.tanggal}</p>
-              <h3 className="text-lg font-bold leading-snug">{item.judul}</h3>
-              <p className="text-slate-700 leading-relaxed">{item.isi}</p>
-            </article>
-          ))}
+    <div className="page-width grid gap-9 lg:gap-12 lg:grid-cols-[1.85fr_1fr]">
+      <section>
+        <div className="section-heading">
+          <h2 className="section-title">Berita desa</h2>
+          <Link className="section-link" to="/berita">Semua berita <ArrowRight size={17} /></Link>
         </div>
-        <div>
-          <h2 className="section-title">Agenda desa</h2>
-          {agendaList.map(ag => {
-            const [day, month, year] = ag.tanggal.split(" ");
-            return (
-              <div key={ag.kegiatan} className="py-5 flex items-center gap-4 border-t border-slate-200">
-                <p className="text-center shrink-0 leading-none font-semibold text-desa-blue">
-                  <span className="block text-2xl leading-tight">{day}</span>
-                  <span className="text-xs uppercase">{month} {year}</span>
-                </p>
-                <div>
-                  <h3 className="font-semibold">{ag.kegiatan}</h3>
-                  <p className="text-sm text-slate-500 mt-1">{ag.lokasi}</p>
-                </div>
+        {utama ? <RingkasanBerita berita={utama} utama /> : <p>Belum ada berita.</p>}
+        {lainnya.length > 0 && (
+          <div className="mt-6 pt-5 border-t border-slate-200 grid sm:grid-cols-2 gap-5">
+            {lainnya.map(item => <RingkasanBerita key={item._id} berita={item} />)}
+          </div>
+        )}
+      </section>
+      <section>
+        <div className="section-heading">
+          <h2 className="section-title">Agenda warga</h2>
+          <span className="text-sm text-slate-600">{agenda[0].tanggal.slice(0, 4)}</span>
+        </div>
+        <ol className="divide-y divide-slate-200">
+          {agenda.map(({ tanggal, jam, kegiatan, lokasi }) => (
+            <li key={tanggal} className="py-5 first:pt-0 last:pb-0 flex items-start gap-4">
+              <time dateTime={tanggal} className="text-center w-14 shrink-0 border-t-[3px] border-desa-orange pt-1 font-semibold text-desa-blueDeep">
+                <span className="block font-display text-[2rem] leading-none">{tanggal.slice(-2)}</span>
+                <span className="text-sm uppercase">{bulan.format(new Date(tanggal))}</span>
+              </time>
+              <div>
+                <h3 className="font-bold text-base leading-snug text-balance">{kegiatan}</h3>
+                <p className="mt-2 flex items-center gap-2 text-sm text-slate-600"><MapPin size={15} />{lokasi}</p>
+                <p className="mt-1 flex items-center gap-2 text-sm text-slate-600"><Clock3 size={15} />{jam} WIB</p>
               </div>
-            );
-          })}
-        </div>
-      </div>
-      <div className="mt-4 grid md:grid-cols-2 gap-6 p-5 bg-desa-blueLight text-sm">
-        {regulasiTerbaru && (
-          <Link to="/layanan" className="hover:underline">
-            <strong className="block text-desa-blue mb-1">{regulasiTerbaru.kategori} →</strong>
-            {regulasiTerbaru.nomor} — {regulasiTerbaru.judul}
-          </Link>
-        )}
-        {realisasiAnggaran && (
-          <Link to="/data" className="hover:underline">
-            <strong className="block text-desa-blue mb-1">{realisasiAnggaran.title} →</strong>
-            {realisasiAnggaran.nominal} ({realisasiAnggaran.desc})
-          </Link>
-        )}
-      </div>
-    </section>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
   );
-};
+}

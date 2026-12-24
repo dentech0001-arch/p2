@@ -1,3 +1,4 @@
+import { Clock3, Phone } from "lucide-react";
 import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -38,23 +39,22 @@ export const Navbar: React.FC = () => {
   return (
     <header className="sticky top-0 z-40 bg-white text-desa-dark border-b border-slate-200">
       {!isPortalWarga && (
-        <div className="bg-desa-blueDeep text-blue-50 text-caption hidden sm:block">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 h-8 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3 min-w-0">
-              <span className="truncate">{desaSettings.tagline}</span>
-              <span className="text-blue-200 hidden md:inline">|</span>
-              <span className="hidden md:inline whitespace-nowrap">{desaSettings.jamPelayanan}</span>
-            </div>
-            <div className="flex items-center gap-4 shrink-0">
-              <span className="whitespace-nowrap text-white font-semibold">
-                Hotline: {desaSettings.noHotlineDisplay}
+        <div className="bg-desa-dark text-blue-50 text-xs hidden sm:block">
+          <div className="page-width min-h-9 flex items-center justify-between gap-4 py-1">
+            <span>{desaSettings.tagline}</span>
+            <div className="flex items-center gap-5 shrink-0">
+              <span className="hidden md:flex items-center gap-2">
+                <Clock3 size={15} className="text-desa-orange" /> {desaSettings.jamPelayanan}
               </span>
+              <a href={`tel:${desaSettings.noHotlineDisplay.replace(/[^+0-9]/g, "")}`} className="flex items-center gap-2 text-white font-semibold hover:underline">
+                <Phone size={14} className="text-desa-orange" /> {desaSettings.noHotlineDisplay}
+              </a>
             </div>
           </div>
         </div>
       )}
 
-      <div className="max-w-6xl mx-auto px-3 sm:px-6 min-h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 min-h-16 sm:min-h-[72px] flex items-center justify-between gap-2 sm:gap-3">
         {isPortalWarga ? (
           <div className="min-w-0 flex-1 py-2">
             <DesaLogo variant="dark" size="sm" />
@@ -78,9 +78,9 @@ export const Navbar: React.FC = () => {
                   key={item.path}
                   to={item.path}
                   aria-current={active ? "page" : undefined}
-                  className={`h-full inline-flex items-center border-b-2 whitespace-nowrap transition-colors ${
+                  className={`h-full inline-flex items-center border-b-[3px] whitespace-nowrap transition-colors ${
                     active
-                      ? "border-desa-blue text-desa-blue font-bold"
+                      ? "border-desa-orange text-desa-blue font-bold"
                       : "border-transparent text-slate-700 hover:text-desa-blue hover:border-desa-blueSky"
                   }`}
                 >
@@ -105,7 +105,7 @@ export const Navbar: React.FC = () => {
             <>
               <Link
                 to={isWarga ? "/portal" : "/login"}
-                className="bg-desa-blue hover:bg-desa-blueDeep text-white font-bold px-2.5 sm:px-4 h-10 inline-flex items-center rounded-lg text-xs sm:text-sm whitespace-nowrap transition"
+                className="bg-desa-blue hover:bg-desa-blueDeep text-white font-bold px-2.5 sm:px-5 h-10 inline-flex items-center rounded-md text-xs sm:text-sm whitespace-nowrap transition"
               >
                 {isWarga ? (
                   <>Portal<span className="max-[479px]:sr-only">&nbsp;Warga</span></>

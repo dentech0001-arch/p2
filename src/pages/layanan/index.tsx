@@ -1,10 +1,17 @@
-import React, { useState } from "react";
+import React from "react";
+import { useSearchParams } from "react-router-dom";
 import { PageHeader } from "../../components/ui/PageHeader";
 import { PanduanAdministrasi } from "./PanduanAdministrasi";
 import { ProdukHukumList } from "./ProdukHukumList";
 
 export const LayananRegulasiPage: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<"surat" | "regulasi">("surat");
+  const [params, setParams] = useSearchParams();
+  const activeTab = params.get("tab") === "regulasi" ? "regulasi" : "surat";
+  const setActiveTab = (tab: "surat" | "regulasi") => {
+    const next = new URLSearchParams(params);
+    next.set("tab", tab);
+    setParams(next, { replace: true });
+  };
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">

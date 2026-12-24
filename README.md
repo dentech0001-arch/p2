@@ -11,6 +11,12 @@ Prototipe statis portal desa dengan React, TypeScript, dan Vite. Akun serta data
 
 Dasbor menampilkan modul sesuai peran. Petugas layanan dapat memilih antrean surat atau membuka satu pengajuan melalui nomor tiket. Informasi akun tersedia di **Profil Saya** pada `/admin/dashboard/profil`.
 
+## Beranda
+
+[Lihat tampilan lengkap di HP](docs/beranda-hp.jpg) · [Lihat tampilan lengkap di desktop](docs/beranda-desktop.jpg)
+
+Ilustrasi contoh ada di `public/ilustrasi/`. Untuk mengganti gambar utama dengan foto desa, buka **Pengaturan Tampilan** dan isi **Foto beranda**. Kosongkan kolom tersebut untuk memakai ilustrasi kembali.
+
 ## Dasbor kepala desa
 
 [Versi HP](docs/dasbor-hp.png) · [Versi desktop](docs/dasbor-desktop.png)

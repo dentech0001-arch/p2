@@ -1,39 +1,45 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { MapPin } from "lucide-react";
 import { useDesaData } from "../../context/DesaDataContext";
 
-export const HeroSection: React.FC = () => {
+export function HeroSection() {
   const { desaSettings: desa } = useDesaData();
   const [failedPhoto, setFailedPhoto] = useState<string>();
-  const showPhoto = desa.heroFotoUrl && failedPhoto !== desa.heroFotoUrl;
+  const photo = desa.heroFotoUrl && desa.heroFotoUrl !== failedPhoto;
 
   return (
-    <section aria-labelledby="judul-beranda" className="relative overflow-hidden bg-desa-laut text-white">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:flex items-center gap-10">
-        <div className="pt-8 md:py-14 lg:py-16 space-y-4 md:w-1/2 [overflow-wrap:anywhere]">
-          <p className="flex items-center gap-2 text-sm text-blue-50">
-            <MapPin size={17} className="text-desa-orange" />{desa.kecamatan}, {desa.kabupaten}
+    <section aria-labelledby="judul-beranda" className="relative bg-desa-blueDeep text-white overflow-hidden">
+      <div className="page-width">
+        <div className="py-7 md:py-10 lg:py-12 md:w-[45%] [overflow-wrap:anywhere]">
+          <p className="flex items-center gap-2 text-sm font-medium text-blue-50">
+            <MapPin size={17} className="text-desa-orange shrink-0" />
+            {desa.kecamatan}, {desa.kabupaten}
           </p>
-          <h1 id="judul-beranda" className="font-display font-semibold text-balance leading-[1.08] text-4xl md:text-5xl lg:text-[3.5rem]">
+          <h1 id="judul-beranda" className="mt-4 font-display font-semibold text-balance leading-[1.04] text-[2.55rem] sm:text-5xl lg:text-[3.75rem] xl:text-[4.1rem] tracking-tight">
             {desa.heroJudul}
           </h1>
-          <p className="text-blue-50 max-w-md text-base lg:text-lg leading-relaxed">{desa.heroSubjudul}</p>
-          <p className="text-sm font-semibold flex items-center gap-3 pt-1">
-            {desa.jumlahDusun}<span className="h-1 w-1 bg-desa-orange rounded-full" />
-            {desa.jumlahRw}<span className="h-1 w-1 bg-desa-orange rounded-full" />{desa.jumlahRt}
+          <p className="mt-4 text-blue-50 max-w-md text-base lg:text-lg leading-relaxed">
+            {desa.heroSubjudul}
+          </p>
+          <p className="mt-5 lg:mt-7 text-sm font-semibold flex flex-wrap items-center gap-3">
+            {desa.jumlahDusun}<span className="w-1 h-1 rounded-full bg-desa-orange" />
+            {desa.jumlahRw}<span className="w-1 h-1 rounded-full bg-desa-orange" />{desa.jumlahRt}
           </p>
         </div>
-        {showPhoto && (
-          <img
-            src={desa.heroFotoUrl} onError={() => setFailedPhoto(desa.heroFotoUrl)}
-            alt={`Wilayah ${desa.namaDesa}`}
-            className="my-8 w-full md:w-[45%] aspect-video rounded-lg object-cover"
-          />
-        )}
       </div>
-      {!showPhoto && (
-        <img src="/bentang-desa.svg" alt="" className="ml-auto w-full max-w-[680px] md:absolute md:max-w-[1000px] md:w-[56%] md:h-full right-0 bottom-0 object-contain object-right-bottom" />
-      )}
+      <div className="relative md:absolute md:inset-y-0 md:right-0 md:w-1/2">
+        <div aria-hidden="true" className="hidden md:block absolute right-full w-7 h-full bg-[url('/kawung.svg')] bg-[length:28px] opacity-45" />
+        <img
+          src={photo ? desa.heroFotoUrl : "/ilustrasi/sawah.webp"}
+          srcSet={photo ? undefined : "/ilustrasi/sawah-kecil.webp 896w, /ilustrasi/sawah.webp 1672w"}
+          sizes="(min-width: 768px) 50vw, 100vw"
+          onError={() => setFailedPhoto(desa.heroFotoUrl)}
+          alt={photo ? `Wilayah ${desa.namaDesa}` : "Ilustrasi petani berjalan melintasi sawah menuju desa di kaki gunung"}
+          className="w-full aspect-[16/9] md:h-full md:absolute object-cover"
+          width={1672}
+          height={941}
+        />
+      </div>
     </section>
   );
-};
+}

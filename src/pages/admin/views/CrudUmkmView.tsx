@@ -9,6 +9,7 @@ export const CrudUmkmView: React.FC = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [nama, setNama] = useState("");
+  const [gambar, setGambar] = useState("");
   const [harga, setHarga] = useState("");
   const [penjual, setPenjual] = useState("");
   const [wa, setWa] = useState("6281234567890");
@@ -19,6 +20,7 @@ export const CrudUmkmView: React.FC = () => {
     setEditingId(null);
     setNama("");
     setHarga("");
+    setGambar("");
     setPenjual("");
     setWa("6281234567890");
     setKategori("Kuliner");
@@ -34,6 +36,7 @@ export const CrudUmkmView: React.FC = () => {
     setEditingId(u._id);
     setNama(u.nama);
     setHarga(u.harga);
+    setGambar(u.gambar || "");
     setPenjual(u.penjual);
     setWa(u.wa);
     setKategori(u.kategori);
@@ -43,7 +46,7 @@ export const CrudUmkmView: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const payload = { nama, harga, penjual, wa, kategori, deskripsi: deskripsi.trim() || undefined };
+    const payload = { nama, harga, penjual, wa, kategori, gambar: gambar.trim() || undefined, deskripsi: deskripsi.trim() || undefined };
     if (editingId) {
       editUmkm(editingId, payload);
     } else {
@@ -58,6 +61,7 @@ export const CrudUmkmView: React.FC = () => {
     nama: u.nama,
     kategori: u.kategori,
     harga: u.harga,
+    gambar: u.gambar ?? "",
     penjual: u.penjual,
     wa: u.wa,
     deskripsi: u.deskripsi || "-",
@@ -88,6 +92,13 @@ export const CrudUmkmView: React.FC = () => {
       >
         <form onSubmit={handleSubmit} className="space-y-3">
           <input value={nama} onChange={(e) => setNama(e.target.value)} placeholder="Nama Produk" className="w-full p-2.5 border border-slate-300 rounded-md text-sm" required />
+          <input
+            aria-label="URL gambar produk"
+            value={gambar}
+            onChange={e => setGambar(e.target.value)}
+            placeholder="URL gambar produk (opsional)"
+            className="w-full p-2.5 border border-slate-300 rounded-md text-sm"
+          />
           <input value={harga} onChange={(e) => setHarga(e.target.value)} placeholder="Harga (mis: Rp 20.000)" className="w-full p-2.5 border border-slate-300 rounded-md text-sm" required />
           <input value={penjual} onChange={(e) => setPenjual(e.target.value)} placeholder="Nama Pelaku UMKM" className="w-full p-2.5 border border-slate-300 rounded-md text-sm" required />
           <input value={wa} onChange={(e) => setWa(e.target.value)} placeholder="No WhatsApp (628...)" className="w-full p-2.5 border border-slate-300 rounded-md text-sm font-mono" required />

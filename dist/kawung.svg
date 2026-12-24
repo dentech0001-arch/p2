@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56" fill="none">
+  <g id="kelopak" stroke="#86b3e1" stroke-width="1.4">
+    <path d="M5 5Q24 4 24 24Q4 24 5 5Z"/>
+    <path d="M9 9Q20 10 20 20Q10 20 9 9Z"/>
+    <path d="M28 0l3 6-3 6-3-6Z"/>
+    <circle cx="28" cy="17" r="1.25" fill="#86b3e1"/>
+  </g>
+  <use href="#kelopak" transform="rotate(90 28 28)"/>
+  <use href="#kelopak" transform="rotate(180 28 28)"/>
+  <use href="#kelopak" transform="rotate(270 28 28)"/>
+  <path d="M28 24l4 4-4 4-4-4Z" fill="#ffac55"/>
+</svg>
